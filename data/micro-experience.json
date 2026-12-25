@@ -1,0 +1,125 @@
+{
+  "id": "major-to-search-terms",
+  "prompt_title": {
+    "zh": "我只知道自己的专业，不知道能搜什么",
+    "en": "I only know my major — what can I even search for?"
+  },
+  "disclaimer": {
+    "zh": "这些只是帮你打开搜索视野的真实起点，不是性格画像，也不是任何岗位的录用承诺。",
+    "en": "These are real starting points to widen what you search—not a personality profile, and never a hiring promise."
+  },
+  "abilities": [
+    {
+      "id": "observing-movement",
+      "label": { "zh": "观察动作", "en": "Observing movement" },
+      "sample_task": {
+        "zh": "记录一个人在疲劳前后走路或抬手时，最先变慢、变歪的那个小细节。",
+        "en": "Notice the very first detail that shifts in someone's stride or reach when they get tired or change surfaces."
+      },
+      "search_terms": {
+        "zh": ["步态分析（gait analysis）", "人因工程 / 辅助技术（ergonomics / assistive tech）"],
+        "en": ["gait analysis (步态分析)", "human factors / assistive technology co-design"]
+      },
+      "verified_case": {
+        "zh": {
+          "title": "西交利物浦大学学生团队：为脑瘫患儿设计的“打地鼠”智能康复地毯",
+          "url": "https://www.xjtlu.edu.cn/zh/news/2025/07/youxijiancewulianwangkangfu",
+          "region_note": "中文高校真实竞赛案例（另可看瑞士 ETH Zurich 辅具挑战赛）"
+        },
+        "en": {
+          "title": "ETH Zurich Assistive Technology Challenge: 4-student teams co-designing daily-use devices with a real user",
+          "url": "https://learning-teaching-fair-2026.ethz.ch/project/interdisciplinary-teams-tackling-real-world-problems/",
+          "region_note": "Non-US European university case (Switzerland)"
+        }
+      },
+      "follow_up_question": {
+        "zh": "如果把你专业里最常观察的一个现象写成“动作”，医院和课堂之外还有谁在乎它？",
+        "en": "If you describe what your major trains you to observe as an everyday action, who outside a clinic or classroom cares about it?"
+      }
+    },
+    {
+      "id": "organizing-evidence",
+      "label": { "zh": "整理证据", "en": "Organizing evidence" },
+      "sample_task": {
+        "zh": "读一条“某习惯能显著提升结果”的热门结论时，顺手画出可能同时影响两者的第三个因素。",
+        "en": "Take one viral claim that 'Habit X causes Result Y' and sketch one hidden third factor that could drive both."
+      },
+      "search_terms": {
+        "zh": ["循证评估 / 混杂偏倚（evidence synthesis / confounding）", "事实核查与研究方法（research methodology）"],
+        "en": ["evidence synthesis / confounding bias", "fact-checking & research evaluation"]
+      },
+      "verified_case": {
+        "zh": {
+          "title": "牛津大学循证医学中心 Catalog of Bias：用一张三角图拆穿伪因果",
+          "url": "https://catalogofbias.org/biases/confounding/",
+          "region_note": "英国牛津大学开放资源（免登录）"
+        },
+        "en": {
+          "title": "University of Oxford Catalog of Bias: unpacking confounding with Figure 1",
+          "url": "https://catalogofbias.org/biases/confounding/",
+          "region_note": "UK non-US open academic reference"
+        }
+      },
+      "follow_up_question": {
+        "zh": "你最近刷到过哪条让你差点转发的“研究显示……”，它最可能漏掉了哪个第三因素？",
+        "en": "Which recent 'a study shows...' headline almost made you share it—and what third factor might it have skipped?"
+      }
+    },
+    {
+      "id": "explaining-concepts",
+      "label": { "zh": "解释概念", "en": "Explaining concepts" },
+      "sample_task": {
+        "zh": "把一段 100 字的专业黑话，改写成站在展柜前 15 秒就能看懂的 60 字说明。",
+        "en": "Rewrite a 100-word jargon paragraph from your course into a 60-word museum label a stranger can grasp in 15 seconds."
+      },
+      "search_terms": {
+        "zh": ["博物馆教育 / 展览阐释（museum interpretation）", "技术写作 / 科学传播（technical writing / science communication）"],
+        "en": ["museum interpretation / gallery text writing", "technical writing / science communication"]
+      },
+      "verified_case": {
+        "zh": {
+          "title": "湖南省博物馆《如何为亲子观众撰写展签》：把抽象名词换成人与动作",
+          "url": "https://www.hnmuseum.com/zh-hans/aboutus/%E5%A6%82%E4%BD%95%E4%B8%BA%E4%BA%B2%E5%AD%90%E8%A7%82%E4%BC%97%E6%92%B0%E5%86%99%E5%B1%95%E7%AD%BE",
+          "region_note": "中文博物馆官方指南（英文可对照英国 V&A 博物馆展签十条准则）"
+        },
+        "en": {
+          "title": "V&A Museum (UK) 'Getting it write!': 10 open guidelines for gallery text",
+          "url": "https://www.vam.ac.uk/blog/museum-life/getting-it-write",
+          "region_note": "UK non-US museum interpretation guide"
+        }
+      },
+      "follow_up_question": {
+        "zh": "你专业里哪一个概念，每次给爸妈或高中同学讲都卡壳？如果不能用任何专业词，第一句你会怎么开头？",
+        "en": "Which idea from your major always stalls when you explain it to family—and how would you open if jargon were banned?"
+      }
+    },
+    {
+      "id": "coordinating-people",
+      "label": { "zh": "组织活动", "en": "Coordinating people & events" },
+      "sample_task": {
+        "zh": "把一次混乱的小组讨论或社团活动，整理成“目标、分工、截止时间、卡点”四行清单。",
+        "en": "Turn a messy group chat or club meeting into a 4-line checklist: goal, owner, deadline, and blocker."
+      },
+      "search_terms": {
+        "zh": ["社区运营 / 开源活动策划（community management / event planning）", "公众科学项目协调（public engagement coordination）"],
+        "en": ["open-source community management", "public engagement & event coordination"]
+      },
+      "verified_case": {
+        "zh": {
+          "title": "Open Source Guides（简体中文）：非代码贡献里的活动策划与社区整理",
+          "url": "https://opensource.guide/zh-hans/how-to-contribute/",
+          "region_note": "全球开源协作指南（直达“是否热衷于规划事件？”与“你喜欢组织活动吗？”）"
+        },
+        "en": {
+          "title": "Open Source Guides: 'Do you like planning events?' & 'Do you like organizing?'",
+          "url": "https://opensource.guide/how-to-contribute/",
+          "region_note": "Global open-access guide"
+        }
+      },
+      "follow_up_question": {
+        "zh": "在一次团队合作里，你最擅长帮大家理清哪一步——定议程、跟进度，还是让新来的人快速融入？",
+        "en": "In a group project, which part do people naturally lean on you for—setting the agenda, tracking follow-ups, or onboarding newcomers?"
+      }
+    }
+  ]
+}

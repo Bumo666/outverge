@@ -1,0 +1,203 @@
+[
+  {
+    "order": 4,
+    "concept_id": "opp-email-lab",
+    "card_id": "v4-opp-email-lab",
+    "replaces_legacy_topic": false,
+    "change_type": "保留并修正（改“第一封短信”为“第一封邮件”；按有无本科科研项目制度做地区行动分流）",
+    "category": "opportunity",
+    "has_practice": true,
+    "non_stem_friendly": true,
+    "question": {
+      "zh": "本科生怎么给陌生老师或课题组写第一封邮件，才不会像群发模板？",
+      "en": "How do you write your first email to a professor or lab so it doesn't read like a mass copy-paste?"
+    },
+    "why_worth_looking": {
+      "zh": "很多学生以为必须先发过论文、满绩点才配联系老师；其实大多数老师先看的不是你有多厉害，而是你有没有真的看过他们在做什么。",
+      "en": "Many students wait until they feel 'qualified enough' to reach out; in practice, most faculty first check whether you actually looked at their work before emailing."
+    },
+    "search_terms": {
+      "zh": ["本科生进组 邮件", "套磁邮件 本科科研", "课题组 项目介绍"],
+      "en": ["cold email professor undergraduate research", "how to join a university research lab", "UROP undergraduate research"]
+    },
+    "practice": {
+      "quick_3min": {
+        "zh": "对比这两句开头，判断哪一句能看出做过功课：A.“老师您好，我对您的研究很感兴趣，希望进组学习。” B.“老师您好，我读了您课题组主页上关于步态监测的项目简介，对传感器怎么处理儿童跑动误差很好奇。”",
+        "en": "Compare two openers—which shows real homework? A: 'I am very interested in your research and would love to join your lab.' B: 'I read your lab page on gait monitoring and was curious how your team handles noisy data when kids run.'"
+      },
+      "deep_15min": {
+        "zh": "找一位你本校老师的主页（找不到论文就看课题组项目介绍或课程简介），只写一封 5 句以内的邮件草稿留在备忘录里——今天不要求发送。",
+        "en": "Open one faculty member's page at your school (project summaries work fine if papers feel dense) and draft a 5-sentence email in your notes—no pressure to send it today."
+      },
+      "region_variants": {
+        "global": {
+          "zh": { "label": "全球通用", "steps": ["先查学校是否已有官方本科科研/助研申请入口；如果没有，再从学院师资主页、公开课题简介或授课老师课后交流入手。", "第一版只写草稿，不要求当天发出。"] },
+          "en": { "label": "Global", "steps": ["Check first if your university has a formal undergraduate research portal; if not, start from faculty project pages, public course syllabi, or office hours.", "Draft only—no requirement to hit send today."] }
+        },
+        "cn-campus": {
+          "zh": { "label": "中文高校环境", "steps": ["多数中文高校没有统一的 UROP 入口，可优先看学院官网“师资队伍/课题组介绍”、大创（大学生创新创业训练计划）导师名单，或直接从本学期专业课老师的公开研究方向入手。"] },
+          "en": { "label": "CN Campus Context", "steps": ["Where no central UROP portal exists, look at department faculty directories, national/provincial undergrad innovation project (大创) advisor lists, or professors currently teaching your courses."] }
+        },
+        "en-non-us": {
+          "zh": { "label": "英联邦/欧洲高校环境", "steps": ["先搜本校是否有 UROP / Summer Research Studentship / Honours research project 入口；没有统一入口时，再用 5 句邮件联系导师或博士后。"] },
+          "en": { "label": "UK / EU / Commonwealth Campus", "steps": ["Search your university site for UROP, Summer Research Studentships, or dissertation supervisor lists first; if none apply, email a lecturer or postdoc with a specific question about their project page."] }
+        }
+      }
+    },
+    "caveat": {
+      "zh": "来源指南来自美国伊利诺伊大学香槟分校（UIUC）工程学院，但其中“具体提及研究内容、简短礼貌、附件规范”的邮件原则全球通用；是否走官方项目入口因校而异。",
+      "en": "The source guide is from UIUC (US), though its core email habits—specificity, brevity, polite follow-up—travel well; formal application rules vary by university."
+    },
+    "sources": [
+      {
+        "url": "https://ursa.grainger.illinois.edu/emailing-professors/",
+        "source_name": "UIUC URSA (Undergraduate Research Support)",
+        "source_language": "en",
+        "access_status": "open_no_login",
+        "where_to_look_first": {
+          "zh": "先看“Crafting The Email”和“Email Formatting and Etiquette”两节，重点看第一段如何交代你为什么联系这位老师。",
+          "en": "Read 'Crafting The Email' and 'Email Formatting and Etiquette', focusing on how the opening lines connect your curiosity to the professor's work."
+        },
+        "region_scope": "us-reference",
+        "verified_date": "2026-12-25",
+        "verification_note": "Verified open UIUC URSA guide with sections: Crafting The Email, Email Attachments, Email Formatting and Etiquette, Timing of the Email, Expectations for Replies.",
+        "low_bandwidth_fallback": {
+          "zh": "【离线摘要】写给老师的第一封邮件只需四块：1) 简短自我介绍（年级与专业）；2) 一句具体说明你看过对方哪个项目/方向；3) 你想请教或参与的具体小问题；4) 礼貌结尾并附上简历（如有）。先写草稿，不要求马上发送。",
+          "en": "[Offline summary] A strong first email to a professor has 4 short parts: (1) who you are (year & major), (2) one specific line showing you read their project page or paper, (3) what you're curious to learn or help with, and (4) a polite close. Draft in notes first—no need to send immediately."
+        },
+        "role": "primary_both"
+      }
+    ]
+  },
+  {
+    "order": 5,
+    "concept_id": "opp-opensource-first",
+    "card_id": "v4-opp-opensource-first",
+    "replaces_legacy_topic": false,
+    "change_type": "保留并本地化（中文直达简体中文指南；练习改为用手机给刚体验过的 Outverge 写三行反馈，无需 GitHub 账号）",
+    "category": "opportunity",
+    "has_practice": true,
+    "non_stem_friendly": true,
+    "question": {
+      "zh": "不会写代码，也能给开源项目做出真正有用的第一次贡献吗？",
+      "en": "Can you make a genuinely useful first open-source contribution without writing a single line of code?"
+    },
+    "why_worth_looking": {
+      "zh": "开源项目最缺的往往不是炫技代码，而是有人把卡住新手的地方、模糊的说明或出错的步骤如实写清楚。",
+      "en": "Open-source projects rarely suffer from too many clear bug reports, readable guides, or thoughtful translations—first-time users spot friction that maintainers no longer notice."
+    },
+    "search_terms": {
+      "zh": ["开源 非代码贡献", "文档改进 开源", "问题反馈 复现步骤"],
+      "en": ["non-code open source contribution", "good first issue documentation", "how to write a bug report"]
+    },
+    "practice": {
+      "quick_3min": {
+        "zh": "在刚才浏览 Outverge 的过程中，挑一处让你停顿或没看懂的地方，用手机备忘录记下来。",
+        "en": "Pick one spot in Outverge you just used where you paused or felt unsure, and jot it down in your phone notes."
+      },
+      "deep_15min": {
+        "zh": "把那处体验改写成标准三行反馈：① 我做了什么操作；② 我原本预期看到什么；③ 实际发生了什么。无需 GitHub 账号，也不强制公开提交。",
+        "en": "Rewrite that moment into a 3-line issue draft: (1) What I did, (2) What I expected, (3) What actually happened. No GitHub account or public submission required."
+      }
+    },
+    "caveat": {
+      "zh": "这份练习只在本地帮你熟悉开源协作的表达方式，不需要注册账号或公开发布。",
+      "en": "This exercise works completely offline in your notes—no account creation or public posting is required."
+    },
+    "sources": [
+      {
+        "url": "https://opensource.guide/zh-hans/how-to-contribute/",
+        "source_name": "Open Source Guides（简体中文版）",
+        "source_language": "zh",
+        "access_status": "open_no_login",
+        "where_to_look_first": {
+          "zh": "直接滑到“贡献意味着什么”→“你不具备编码的能力”，看看策划活动、设计、写作和整理分别能做什么。",
+          "en": "Scroll to '贡献意味着什么' → '你不具备编码的能力' for non-code contribution examples."
+        },
+        "region_scope": "global",
+        "verified_date": "2026-12-25",
+        "verification_note": "Verified Simplified Chinese Open Source Guide with sections: '贡献意味着什么', '你不具备编码的能力', '是否热衷于规划事件？', '是否偏向于设计？', '你是否热衷于写作？', '你喜欢组织活动吗？'.",
+        "low_bandwidth_fallback": {
+          "zh": "【离线摘要】Open Source Guides 明确指出：开源贡献远不止写代码，还包括写文档、翻译、整理问题、设计界面、策划活动与测试复现。一条清楚写明“操作 / 预期 / 实际”的三行反馈，就是标准的第一次开源贡献。",
+          "en": "[Offline summary] Open Source Guides highlights that contributions include writing, design, event planning, organizing, and testing—not just coding. A clear 3-line report (Action / Expected / Actual) is a real first contribution."
+        },
+        "role": "primary_zh"
+      },
+      {
+        "url": "https://opensource.guide/how-to-contribute/",
+        "source_name": "Open Source Guides (GitHub)",
+        "source_language": "en",
+        "access_status": "open_no_login",
+        "where_to_look_first": {
+          "zh": "直接看“What it means to contribute”下的“You don’t have to contribute code”。",
+          "en": "Jump to 'What it means to contribute' → 'You don’t have to contribute code' (planning events, design, writing, organizing)."
+        },
+        "region_scope": "global",
+        "verified_date": "2026-12-25",
+        "verification_note": "Verified English Open Source Guide with sections: 'You don’t have to contribute code', 'Do you like planning events?', 'Do you like to design?', 'Do you like to write?', 'Do you like organizing?'.",
+        "low_bandwidth_fallback": {
+          "zh": "【离线摘要】英文原版开源指南专门列出了非代码贡献路径：活动策划、界面设计、文档写作与社区整理。",
+          "en": "[Offline summary] The English Open Source Guide devotes dedicated subsections to non-code contributions: planning events, designing, writing, and organizing."
+        },
+        "role": "primary_en"
+      }
+    ]
+  },
+  {
+    "order": 6,
+    "concept_id": "opp-git-version-control",
+    "card_id": "v4-opp-git-version-control",
+    "replaces_legacy_topic": true,
+    "change_type": "换问题与精准入口（从泛课程目录改为作业改坏回溯具体困境，直达 Version Control (Git) 单讲；手机端先辨认差异不强制终端）",
+    "category": "opportunity",
+    "has_practice": true,
+    "non_stem_friendly": true,
+    "question": {
+      "zh": "“作业_最终版_真最终版.docx”改坏了，能只找回昨天的一处修改吗？",
+      "en": "When 'Essay_FINAL_v3_really_final.docx' breaks, how do people recover just yesterday's change?"
+    },
+    "why_worth_looking": {
+      "zh": "版本控制（Git）听起来像程序员专属黑话，其实它解决的是每个人写论文、改报告、做小组作业都会遇到的“不敢删、不敢改、合并打架”。",
+      "en": "Version control (Git) sounds like hardcore programmer jargon, but it solves a universal headache: editing a paper or group project without losing yesterday's working draft."
+    },
+    "search_terms": {
+      "zh": ["版本控制 快照", "Git 入门 论文协作", "差异对比 diff"],
+      "en": ["version control snapshots", "git data model explained", "text diff comparison"]
+    },
+    "practice": {
+      "quick_3min": {
+        "zh": "只用手机看这两个版本的段落，圈出“真正变了的 1 处”：v1「实验共招募 16 名大一新生，在手机上完成。」→ v2「实验共招募 16 名无明确方向的新生，仅用手机完成。」",
+        "en": "On your phone, compare these two lines and spot the exact diff: v1 '16 first-year students completed the test on mobile.' → v2 '16 undecided first-year students completed the test using mobile only.'"
+      },
+      "deep_15min": {
+        "zh": "打开 MIT Missing Semester 的 Version Control (Git) 一讲，只读“Git’s data model”里的“Snapshots”小节，用自己的话写一句：为什么记录“每次快照+说明”比复制 10 个“最终版”文件更省心？",
+        "en": "Open MIT's Missing Semester lecture on Version Control (Git), read only 'Git’s data model' → 'Snapshots', and write one sentence in your own words on why named snapshots beat 10 copies of 'FINAL_v3'."
+      }
+    },
+    "caveat": {
+      "zh": "手机端完全不需要装软件或敲命令行；先把“快照”和“差异”两个概念看懂，等有电脑时再试命令行即可。",
+      "en": "No terminal or installation is needed on mobile—grasping 'snapshots' and 'diffs' first makes the command line far less intimidating later."
+    },
+    "replacement_log": "Narrowed from generic MIT Missing Semester home page (missing.csail.mit.edu) to the exact live Version Control (Git) lecture URL (https://missing.csail.mit.edu/2020/version-control/) with a mobile-first diff exercise.",
+    "sources": [
+      {
+        "url": "https://missing.csail.mit.edu/2020/version-control/",
+        "source_name": "MIT CSAIL — The Missing Semester of Your CS Education",
+        "source_language": "en",
+        "access_status": "open_no_login",
+        "where_to_look_first": {
+          "zh": "先读开篇前两段，再看“Git’s data model”下的“Snapshots”小节，不必一口气背下面的命令。",
+          "en": "Read the opening two paragraphs and 'Git’s data model' → 'Snapshots' first; skip the CLI cheatsheet until you have a laptop."
+        },
+        "region_scope": "global",
+        "verified_date": "2026-12-25",
+        "verification_note": "Verified live MIT CSAIL Missing Semester 2020 lecture ('Version Control (Git)'): explains VCSs as tracking changes in a series of snapshots with metadata (who, when, why), with headings 'Git’s data model', 'Snapshots', 'Modeling history: relating snapshots'.",
+        "low_bandwidth_fallback": {
+          "zh": "【离线摘要】MIT 这门公开课把版本控制（VCS）解释得很直白：它把整个文件夹的历史存成一连串“快照”，每次快照都记着谁在什么时候改了什么、为什么改。这样哪怕改坏了，也能精准回到昨天的那一版，而不用满桌面建“最终版1/2/3”。",
+          "en": "[Offline summary] MIT's Missing Semester explains version control as a series of folder 'snapshots' with metadata (who changed what and why)—so you can inspect or restore yesterday's state without juggling ten 'FINAL' files."
+        },
+        "role": "primary_both"
+      }
+    ]
+  }
+]

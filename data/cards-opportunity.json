@@ -1,0 +1,274 @@
+[
+  {
+    "order": 1,
+    "concept_id": "opp-rehab-product",
+    "card_id": "v4-opp-rehab-product",
+    "replaces_legacy_topic": true,
+    "change_type": "重做（替换 Outreachy 泛岗位主张；中文用西浦学生康复地毯，英文/全球补充瑞士 ETH Zurich 非美国跨学科辅具项目）",
+    "category": "opportunity",
+    "has_practice": true,
+    "non_stem_friendly": true,
+    "question": {
+      "zh": "学康复的人，能在一张“会打地鼠”的智能地毯里负责哪一部分？",
+      "en": "If you don't write code, what part of an assistive device team still depends on you?"
+    },
+    "why_worth_looking": {
+      "zh": "很多产品和工程项目卡住的地方，不是代码写不出来，而是没人懂得观察真实使用者的身体动作、疲劳感和坚持不下去的瞬间。",
+      "en": "Many real-world hardware and health projects stall not because the code is hard, but because nobody understands the user's daily movement, frustration, or real constraints."
+    },
+    "search_terms": {
+      "zh": ["康复工程", "辅助技术 协同设计", "医工融合 学生项目", "用户需求分析 医疗器械"],
+      "en": ["assistive technology co-design", "rehabilitation engineering student project", "human factors healthcare", "clinical usability testing"]
+    },
+    "practice": {
+      "quick_3min": {
+        "zh": "选一个你熟悉的日常动作（如孩子做下肢训练、老人拧瓶盖），写下一件“不懂人体动作或生活情境就一定会做歪”的细节。",
+        "en": "Pick one everyday physical task (like a child repeating leg exercises or someone opening a jar with one hand) and name one detail an engineer without user observation would easily get wrong."
+      },
+      "deep_15min": {
+        "zh": "把刚才那个细节改写成两条：1) 一句具体产品需求（例如“每次踩踏误差可接受范围或提示节奏”）；2) 一种不用写代码就能现场检验它好不好用的方法。",
+        "en": "Turn that single detail into two concrete lines: (1) one product requirement, and (2) one low-tech way to test whether a prototype actually works for a real user—no code needed."
+      },
+      "region_variants": {
+        "global": {
+          "zh": { "label": "全球通用", "steps": ["先从校园里的跨学科竞赛、创客空间或医院/社区合作课题入手，寻找需要懂人、懂场景的团队。", "把你对使用者痛点的观察写成 1 页需求草稿，再联系团队。"] },
+          "en": { "label": "Global", "steps": ["Look for interdisciplinary design challenges, campus makerspaces, or community health projects that need user-research and testing roles.", "Write a 1-page user-observation note before reaching out to a team."] }
+        },
+        "cn-campus": {
+          "zh": { "label": "中文高校环境", "steps": ["在学校教务处、创新创业学院或生物医学工程/工业设计学院公告里搜索“生物医学工程创新设计竞赛”“医工交叉”“助残辅具”。", "注意：西浦学生地毯为竞赛获奖项目案例，不代表正在招生或招聘。"] },
+          "en": { "label": "CN Campus Context", "steps": ["Search university innovation notices for biomedical engineering design contests or interdisciplinary rehab-tech teams.", "Note: the XJTLU mat is a student competition case study, not an open job posting."] }
+        },
+        "en-non-us": {
+          "zh": { "label": "英语非美高校环境（如欧洲/英联邦）", "steps": ["参考瑞士 ETH Zurich 的 Assistive Technology Challenge 模式，搜索本校是否有 co-design / assistive technology / human-centered design 跨学科项目课。"] },
+          "en": { "label": "Non-US English Campus (EU / UK / Commonwealth)", "steps": ["Check whether your university runs co-design, assistive technology, or interdisciplinary challenge modules (like ETH Zurich's Assistive Technology Challenge, where 4-student teams co-design with a real user)."] }
+        }
+      }
+    },
+    "caveat": {
+      "zh": "西交利物浦大学智能康复地毯与 ETH Zurich 辅具挑战赛均为真实学生项目/课程案例，不声称正在招聘或面向校外开放报名。",
+      "en": "Both the XJTLU smart rehab mat and ETH Zurich's Assistive Technology Challenge are real university project/course cases, not open hiring postings."
+    },
+    "replacement_log": "Replaced legacy Outreachy applicant guide (https://www.outreachy.org/docs/applicant/), which is an eligibility-gated open-source internship program and does not support a broad hardware/product/research job claim. Added XJTLU student project (ZH/CN-campus) and ETH Zurich Assistive Technology Challenge (EN non-US, Switzerland).",
+    "sources": [
+      {
+        "url": "https://www.xjtlu.edu.cn/zh/news/2025/07/youxijiancewulianwangkangfu",
+        "source_name": "西交利物浦大学新闻网（智能工程学院）",
+        "source_language": "zh",
+        "access_status": "open_no_login",
+        "where_to_look_first": {
+          "zh": "先看“儿童康复难题：如何让孩子主动训练？”小节，留意“打地鼠”和“压力控制”游戏及误差 5% 以内的步态评估描述。",
+          "en": "Read the section on children's rehabilitation ('儿童康复难题') describing the interactive whack-a-mole mat and gait evaluation."
+        },
+        "region_scope": "cn-campus",
+        "verified_date": "2026-12-25",
+        "verification_note": "Verified 2025-07-28 XJTLU news report: student team ('星梦童行——可定制化儿童下肢康复地毯') won Grand Prize at the 6th Jiangsu Biomedical Engineering Innovation Design Competition; embeds '打地鼠' and '压力控制' games, captures foot pressure/knee angle/gait cycle within 5% error, tested preliminarily at Suzhou BenQ Hospital.",
+        "low_bandwidth_fallback": {
+          "zh": "【离线摘要】西交利物浦大学学生团队为脑瘫患儿做了“星梦童行”智能康复地毯：因为传统重复训练太枯燥，团队把下肢踩踏做成“打地鼠”和“压力控制”游戏，同时采集足底压力与步态周期数据并在医院完成初步测试。直接思考：如果由你负责“怎么让孩子愿意玩完 10 分钟”，你会先观察什么？",
+          "en": "[Offline summary] An XJTLU student team built an interactive rehab mat for children with cerebral palsy, turning repetitive leg exercises into 'whack-a-mole' and pressure-control games while logging gait data. Prompt: If you were responsible for making a 10-minute session feel doable rather than exhausting, what would you observe first?"
+        },
+        "role": "primary_zh"
+      },
+      {
+        "url": "https://learning-teaching-fair-2026.ethz.ch/project/interdisciplinary-teams-tackling-real-world-problems/",
+        "source_name": "ETH Zurich — Learning & Teaching Fair (Assistive Technology Challenge)",
+        "source_language": "en",
+        "access_status": "open_no_login",
+        "where_to_look_first": {
+          "zh": "先看开篇介绍和“Implementation of the Course”一段，注意 4 人跨学科小组如何与残障人士（challenger）共同走完 5 个设计阶段。",
+          "en": "Read the opening paragraph and 'Implementation of the Course', focusing on how 4-student interdisciplinary teams co-design with a person with a physical disability ('challenger') across 5 phases."
+        },
+        "region_scope": "en-non-us",
+        "verified_date": "2026-12-25",
+        "verification_note": "Verified ETH Zurich (Switzerland, non-US) page: Assistive Technology Challenge puts students in interdisciplinary groups of four working directly with a person with a physical disability ('challenger') across empathizing, defining, ideating, prototyping, and evaluating so the challenger can keep and use the solution in daily life.",
+        "low_bandwidth_fallback": {
+          "zh": "【离线摘要】瑞士苏黎世联邦理工学院（ETH Zurich）的 Assistive Technology Challenge 让 4 人跨学科学生小组与一位有肢体障碍的真实使用者（challenger）合作，经历共情、定义、构思、原型、评估五步，做出对方在日常生活中真正能留下来用的辅助装置。思考：这五步里哪三步完全不需要先会写代码？",
+          "en": "[Offline summary] In ETH Zurich's Assistive Technology Challenge (Switzerland), interdisciplinary teams of 4 students partner with a person with a physical disability ('challenger') through empathizing, defining, ideating, prototyping, and evaluating—so the challenger keeps and uses the device daily. Prompt: Which of those 5 phases rely more on listening and observation than coding?"
+        },
+        "role": "primary_en"
+      },
+      {
+        "url": "https://relab.ethz.ch/education/assistive-technology-challenge.html",
+        "source_name": "ETH Zurich — Rehabilitation Engineering Laboratory",
+        "source_language": "en",
+        "access_status": "open_no_login",
+        "where_to_look_first": {
+          "zh": "查看“Course”与“For students from other curricula”小节，了解跨专业学生如何加入。",
+          "en": "Check the 'Course' overview and 'For students from other curricula' section."
+        },
+        "region_scope": "en-non-us",
+        "verified_date": "2026-12-25",
+        "verification_note": "Verified official ETH Zurich ReLab course page (376-1224-00L) listing hands-on project structure and enrolment pathways for students from other curricula.",
+        "low_bandwidth_fallback": {
+          "zh": "【离线摘要】ETH Zurich 康复工程实验室公开课程页（376-1224-00L）专门列出了非本专业学生的加入方式，说明跨学科项目课往往需要不同背景成员互补。",
+          "en": "[Offline summary] ETH Zurich's ReLab course page (376-1224-00L) explicitly includes an enrolment section for students from other curricula, illustrating how assistive-tech projects welcome diverse backgrounds."
+        },
+        "role": "non_us_en"
+      }
+    ]
+  },
+  {
+    "order": 2,
+    "concept_id": "opp-dorm-prototype",
+    "card_id": "v4-opp-dorm-prototype",
+    "replaces_legacy_topic": true,
+    "change_type": "重做（替换泛作品集教程，改用 MIT 宿舍洗衣机状态网页历史案例，给出手机可画的最小作品起点）",
+    "category": "opportunity",
+    "has_practice": true,
+    "non_stem_friendly": true,
+    "question": {
+      "zh": "怎样让同学少白跑四层楼？",
+      "en": "How could you save a dorm floor from walking down four flights of stairs for nothing?"
+    },
+    "why_worth_looking": {
+      "zh": "很多新生以为“作品”必须是一整套高大上系统；其实最容易让人记住的小作品，往往从解决宿舍或教学楼里一个真实的小麻烦开始。",
+      "en": "Many students think a 'portfolio project' has to be a massive app; in reality, the most memorable first projects often solve one annoying five-minute campus hassle."
+    },
+    "search_terms": {
+      "zh": ["最小可行原型", "校园痛点 小工具", "界面草图 线框图"],
+      "en": ["minimum viable prototype", "campus utility student project", "low-fidelity paper wireframe"]
+    },
+    "practice": {
+      "quick_3min": {
+        "zh": "拿纸或手机备忘录，只画两个状态：洗衣机（或自习室座位）“空闲”和“占用”，让一个赶时间的人 2 秒看懂。",
+        "en": "On paper or in your phone's notes app, sketch just two states—'free' and 'in use'—for a campus washer or study seat so someone in a rush understands in 2 seconds."
+      },
+      "deep_15min": {
+        "zh": "用手机备忘录画完一整页状态草图（时间、楼层、状态），拿给身边一位同学看，只问一个问题：“看到这一页，你现在会出门吗？”记下他的犹豫点。",
+        "en": "Sketch a one-screen status page in your phone notes (location, status, last updated time), show it to one classmate, and ask only: 'Looking at this, would you walk over right now?' Note what makes them hesitate."
+      }
+    },
+    "caveat": {
+      "zh": "MIT 宿舍洗衣机状态页为 2005 年发表的历史案例，旨在展示“小问题也能做成作品”的思路，不承诺原网站目前仍在线可用。",
+      "en": "The MIT dorm laundry status page is a historical case published in September 2005—included as a prototype inspiration, not a live service today."
+    },
+    "replacement_log": "Replaced generic Python portfolio tutorial (ehmatthes.github.io) with MIT News 2005 historical dorm laundry status page story so first-time builders have a tiny, concrete, non-code-first prototype to imitate.",
+    "sources": [
+      {
+        "url": "https://news.mit.edu/2005/only-at-mit-0914",
+        "source_name": "MIT News",
+        "source_language": "en",
+        "access_status": "open_no_login",
+        "where_to_look_first": {
+          "zh": "在文中搜索“laundry”或“four flights of stairs”，直接读学生把洗衣房空位做成网页的那两段。",
+          "en": "Search the page for 'laundry' or 'four flights of stairs' to read the two paragraphs on the dorm washer status page."
+        },
+        "region_scope": "us-reference",
+        "verified_date": "2026-12-25",
+        "verification_note": "Verified 2005-09-14 MIT News article ('Innovation is a hallmark of the Institute'): describes a student-built website showing whether a dorm washer is available before students carry laundry down four flights of stairs, still used years later.",
+        "low_bandwidth_fallback": {
+          "zh": "【离线摘要】2005 年 MIT 新闻记录了一位学生做的宿舍洗衣房网页：在抱衣服下四层楼之前，先看一眼有没有空闲洗衣机；这个极简小工具上线后被宿舍同学持续用了好几年。现在想一个你宿舍或教学楼里最常让人“白跑一趟”的场景。",
+          "en": "[Offline summary] A 2005 MIT News story documents a student-built dorm webpage showing whether a washing machine was free before carrying laundry down four flights of stairs—simple enough to stay in use for years. Prompt: What is the most common wasted trip on your campus?"
+        },
+        "role": "primary_both"
+      }
+    ]
+  },
+  {
+    "order": 3,
+    "concept_id": "opp-beyond-major-keywords",
+    "card_id": "v4-opp-beyond-major-keywords",
+    "replaces_legacy_topic": false,
+    "change_type": "保留主题并补齐中间一步（中文首张候选卡；增加同济真实研究场景 + 英国 Prospects 非美职业探索，O*NET 明确标为美国分类拓展）",
+    "category": "opportunity",
+    "has_practice": true,
+    "default_first_card_candidate": { "zh": true, "en": true },
+    "non_stem_friendly": true,
+    "question": {
+      "zh": "会观察一个人怎么走路，除了“医院”，还能搜什么？",
+      "en": "If you know how to observe how someone moves, what else can you search besides 'hospital'?"
+    },
+    "why_worth_looking": {
+      "zh": "很多人觉得自己“没出路”，往往不是没有能力，而是只知道用“专业名称”去搜岗位，不知道同一项能力在别的行业叫什么名字。",
+      "en": "Feeling boxed in by your major often isn't a lack of ability—it's only searching by your degree title instead of the words other fields use for the same skill."
+    },
+    "search_terms": {
+      "zh": ["步态分析", "运动捕捉", "康复工程", "人因工程", "运动生物力学"],
+      "en": ["gait analysis", "motion capture", "rehabilitation engineering", "ergonomics", "exercise physiology"]
+    },
+    "practice": {
+      "quick_3min": {
+        "zh": "拿你这学期一门课里反复做过的具体动作（如观察、访谈、画图、整理表格），试着把“专业名”去掉，改写成 1 句动作描述。",
+        "en": "Take one concrete action you repeat in a current class (observing, interviewing, diagramming, checking data) and describe it in one sentence without mentioning your major."
+      },
+      "deep_15min": {
+        "zh": "打开同济课题组简介或英国 Prospects 专业去向页，挑出 2 个你以前没搜过的词，去你常用的搜索引擎或招聘/高校网站试搜一次，记下看到的 1 个新场景。",
+        "en": "Open the UK Prospects degree options page (or O*NET skills browse), pick 2 role or skill terms you've never searched before, run one search, and jot down 1 unfamiliar workplace you find."
+      },
+      "region_variants": {
+        "global": {
+          "zh": { "label": "全球通用", "steps": ["同时用本地语言和通行英文搜索技能词（例如“步态分析 / gait analysis”），对比高校实验室和企业研发岗的用词差异。"] },
+          "en": { "label": "Global", "steps": ["Search both local-language and English skill terms side by side to compare how university labs and industry teams name the same work."] }
+        },
+        "cn-campus": {
+          "zh": { "label": "中文高校环境", "steps": ["先读同济大学医学院康复工程与生物力学课题组简介，提取“智能运动评估、步态测试、辅具临床研究”等真实关键词，再去查本校或周边高校相近课题组。"] },
+          "en": { "label": "CN Campus Context", "steps": ["Read the Tongji Rehabilitation Engineering & Biomechanics lab profile to see how Chinese universities combine clinical rehab with engineering keywords."] }
+        },
+        "en-non-us": {
+          "zh": { "label": "英国/英联邦及非美英语环境", "steps": ["打开英国 Prospects 的 Physiotherapy 去向页，重点看 'Jobs where your degree would be useful' 列表（如运动生理、假肢矫形、健康服务管理等）。"] },
+          "en": { "label": "UK / Non-US English Context", "steps": ["Open UK Prospects' Physiotherapy degree guide and scan 'Jobs where your degree would be useful' (e.g., Exercise physiologist, Prosthetist/orthotist, Health improvement practitioner)."] }
+        }
+      }
+    },
+    "caveat": {
+      "zh": "技能词迁移只帮你扩大搜索视野，不是任何方向的录用承诺；O*NET 为美国职业技能分类，不可直接当成本地招聘清单。",
+      "en": "Translating your skills into new search terms widens what you can discover—it is never a hiring promise. O*NET is a US occupational taxonomy, not a local job board."
+    },
+    "replacement_log": "Kept topic and added intermediate concrete scene (Tongji Lab for ZH/CN-campus) plus verified UK Prospects Physiotherapy page for EN non-US (EU ESCO skill_main returned 'There is a temporary issue on this page' on 2026-12-25, so UK Prospects was selected instead). Retained O*NET clearly labeled as US taxonomy reference.",
+    "sources": [
+      {
+        "url": "https://medgroup.tongji.edu.cn/Content.aspx?id=2758",
+        "source_name": "同济大学医学院 · 康复工程与生物力学课题组",
+        "source_language": "zh",
+        "access_status": "open_no_login",
+        "where_to_look_first": {
+          "zh": "直接读“课题组简介”最后一段的“主要研究方向”，圈出你原本没搜过的词。",
+          "en": "Read the final paragraph of '课题组简介' listing research directions (smart movement assessment, gait analysis, assistive devices)."
+        },
+        "region_scope": "cn-campus",
+        "verified_date": "2026-12-25",
+        "verification_note": "Verified live Tongji University School of Medicine lab profile (PI: 牛文鑫): explicitly bridges Biomedical Engineering and Rehabilitation Physical Therapy with Affiliated Yangzhi Rehab Hospital; lists smart movement assessment, assistive rehab devices, and gait/human motion analysis.",
+        "low_bandwidth_fallback": {
+          "zh": "【离线摘要】同济大学医学院康复工程与生物力学课题组由生物医学工程与康复物理治疗联合建设，研究方向包括：智能运动评估、辅助康复训练系统、辅具临床研究、步态和人体运动测试分析。把你专业里最常做的一件事，对照着换 3 个跨学科词搜搜看。",
+          "en": "[Offline summary] Tongji University's Laboratory of Rehabilitation Engineering and Biomechanics bridges biomedical engineering and physical therapy around smart movement assessment, assistive devices, and gait analysis."
+        },
+        "role": "primary_zh"
+      },
+      {
+        "url": "https://www.prospects.ac.uk/careers-advice/what-can-i-do-with-my-degree/physiotherapy",
+        "source_name": "Prospects.ac.uk (UK Graduate Careers)",
+        "source_language": "en",
+        "access_status": "open_no_login",
+        "where_to_look_first": {
+          "zh": "先看“Job options”下的第二个列表“Jobs where your degree would be useful”，并读紧随其后的那句提示。",
+          "en": "Jump straight to 'Job options' → 'Jobs where your degree would be useful' and the note right below it."
+        },
+        "region_scope": "en-non-us",
+        "verified_date": "2026-12-25",
+        "verification_note": "Verified May 2025 UK Prospects guide (Lynsey Brosnan): lists non-hospital roles where a physiotherapy degree is useful (Exercise physiologist, Prosthetist/orthotist, Health service manager, Dance movement psychotherapist, Sports development officer) and notes many employers accept graduates from any degree subject.",
+        "low_bandwidth_fallback": {
+          "zh": "【离线摘要】英国高校就业指南 Prospects 的物理治疗去向页列出了医院之外的相关方向：运动生理学家、假肢/矫形师、健康改善从业者、舞蹈动作心理治疗师、体育发展专员等，并提醒很多雇主接受不限专业背景的申请者。",
+          "en": "[Offline summary] UK Prospects' Physiotherapy degree guide lists roles beyond standard hospital clinics—including Exercise physiologist, Prosthetist/orthotist, Health improvement practitioner, and Sports development officer—and notes many employers accept graduates from any subject."
+        },
+        "role": "primary_en"
+      },
+      {
+        "url": "https://www.onetonline.org/find/descriptor/browse/2.B/",
+        "source_name": "O*NET OnLine (US Department of Labor)",
+        "source_language": "en",
+        "access_status": "open_no_login",
+        "where_to_look_first": {
+          "zh": "展开页面里的“Transferable Skills”文件夹，点开任意一项技能看它关联到哪些陌生职业。",
+          "en": "Open any folder under 'Browse by Transferable Skills' (e.g., Complex Problem Solving or Systems Skills) to see unexpected occupations linked to it."
+        },
+        "region_scope": "us-reference",
+        "verified_date": "2026-12-25",
+        "verification_note": "Verified O*NET OnLine 'Browse by Transferable Skills' (2.B): open interactive taxonomy linking transferable skills to detailed US occupation ratings.",
+        "low_bandwidth_fallback": {
+          "zh": "【离线摘要】O*NET 是美国劳工部的职业技能分类库，按“可迁移技能”（如复杂问题解决、沟通、系统分析）把技能反向映射到不同职业，适合用来找英文搜索词，但仅反映美国分类体系。",
+          "en": "[Offline summary] O*NET (US) organizes occupations by transferable skills rather than college majors—useful for finding new English search terms, though its taxonomy is US-specific."
+        },
+        "role": "extension"
+      }
+    ]
+  }
+]

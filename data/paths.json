@@ -1,0 +1,175 @@
+[
+  {
+    "path_id": "v4-path-step-cadence",
+    "status": "teaching_example",
+    "status_notice": {
+      "zh": "教学示例（非创始人亲身经历）——可独立试做；真实过来人路径待创始人补充一手事实后再发布。",
+      "en": "Teaching Example (not founder biography) — ready to try tonight; founder's own real path will be added only after first-hand facts are filled in."
+    },
+    "domain": "cross_disciplinary_stem",
+    "title": {
+      "zh": "两晚搞懂一个“步频计算”小算法（手机可做第一晚）",
+      "en": "Two Nights to Build & Check a Step-Cadence Rule (Mobile-Ready Night 1)"
+    },
+    "first_screen_summary": {
+      "zh": {
+        "what_tonight": "用 4 个脚落地时刻算清每分钟步数，并找出最容易算错的边界情况。",
+        "tools": "第 1 晚只需手机备忘录；第 2 晚有电脑可跑现成 C++ 小程序，只有手机用表格复核。",
+        "duration": "每晚约 20–30 分钟（教学示例建议用时，非作者实测工时）",
+        "deliverable": "1 份含边界情况的测试样例表 + 1 条简短复现说明。",
+        "how_to_know_right": "输入 [0.0, 0.5, 1.0, 1.5] 秒时得到 120 步/分钟（3 个间隔而非 4 次除以 1.5）；输入只有 1 个时间点时提示“数据不足”。"
+      },
+      "en": {
+        "what_tonight": "Compute steps per minute from 4 foot-landing timestamps and catch the classic off-by-one mistake.",
+        "tools": "Night 1: phone notes only. Night 2: optional desktop C++ snippet, or any mobile spreadsheet.",
+        "duration": "~20–30 min per night (suggested teaching estimate, not recorded author hours)",
+        "deliverable": "1 verified test-case table (including edge cases) + 1 short reproducibility note.",
+        "how_to_know_right": "Input [0.0, 0.5, 1.0, 1.5] s outputs 120 steps/min (3 intervals of 0.5 s, NOT 4 / 1.5); a single timestamp returns 'insufficient data'."
+      }
+    },
+    "verifiable_example": {
+      "inputs": [0, 0.5, 1, 1.5],
+      "landings": 4,
+      "intervals": 3,
+      "average_interval_sec": 0.5,
+      "cadence_steps_per_min": 120,
+      "wrong_naive_formula": "4 / 1.5 * 60 = 160 (counts 4 points across only 3 intervals!)",
+      "edge_case_single_point": { "input": [0], "expected": "数据不足 / insufficient data" }
+    },
+    "nights": [
+      {
+        "night": 1,
+        "mobile_doable": true,
+        "title": {
+          "zh": "第 1 晚（纯手机）：列输入、算预期、写清为什么不能用 4 ÷ 1.5",
+          "en": "Night 1 (Mobile Only): List inputs, compute expected answer, explain why 4 ÷ 1.5 is wrong"
+        },
+        "steps": {
+          "zh": [
+            "已知脚落地时刻：0.0、0.5、1.0、1.5 秒，共 4 次落地、3 个间隔，平均间隔 0.5 秒 → 60 ÷ 0.5 = 120 步/分钟。",
+            "在手机备忘录里写下 1 句话：为什么不能直接按“4 次 ÷ 1.5 秒 × 60 = 160”来算？（提示：第 1 次落地在 0.0 秒，4 个点之间只有 3 段间隔。）",
+            "补写两条边界输入：只有 1 个时间点 [0.5] → 提示“数据不足”；间隔不均匀 [0.0, 0.4, 1.0] → 2 个间隔共 1.0 秒，平均 0.5 秒 → 120 步/分钟。"
+          ],
+          "en": [
+            "Given foot-landing timestamps 0.0, 0.5, 1.0, 1.5 s: that's 4 landings and 3 intervals, averaging 0.5 s → 60 / 0.5 = 120 steps/min.",
+            "Write 1 sentence in your notes explaining why '4 / 1.5 × 60 = 160' is wrong (hint: 4 timestamps span only 3 intervals).",
+            "Add two edge cases: single point [0.5] → 'insufficient data'; uneven steps [0.0, 0.4, 1.0] → 2 intervals over 1.0 s → average 0.5 s → 120 steps/min."
+          ]
+        }
+      },
+      {
+        "night": 2,
+        "mobile_doable": true,
+        "desktop_optional_note": {
+          "zh": "手机用户用表格公式复核即可完整交付；有电脑者可运行 C++ 小程序并修改输入（独立编译 C++ 需本地编译器或在线工具）。",
+          "en": "Mobile users can finish completely with a spreadsheet check; desktop users can run and modify the C++ snippet (compiling C++ requires a compiler or online runner)."
+        },
+        "title": {
+          "zh": "第 2 晚（电脑 C++ 或手机表格二选一）：验证样例并写 1 条复现说明",
+          "en": "Night 2 (Desktop C++ or Mobile Spreadsheet): Verify test cases & write 1 reproducibility note"
+        },
+        "steps": {
+          "zh": [
+            "手机路线：在表格软件填入 4 个时间点，计算相邻差值平均值与 60/平均间隔，核对是否等于 120，并测试 1 个时间点时的提示。",
+            "电脑路线：运行现成 C++ 步频计算小程序，依次代入 [0.0, 0.5, 1.0, 1.5] 与 [0.5] 验证输出。",
+            "输出 1 条 3 行复现说明：输入数据、计算规则、实际验证结果。"
+          ],
+          "en": [
+            "Mobile option: enter the 4 timestamps in a spreadsheet, compute adjacent differences and 60 / avg_interval, confirm 120, and test the 1-point edge case.",
+            "Desktop option: run the starter C++ snippet with [0.0, 0.5, 1.0, 1.5] and [0.5] and verify both outputs.",
+            "Write a 3-line reproducibility note: inputs, rule used, and verified result."
+          ]
+        }
+      }
+    ],
+    "source_urls": ["https://www.fizziq.org/en/post/5-projects-in-biomechanics-with-a-smartphone/"]
+  },
+  {
+    "path_id": "v4-path-nonstem-museum-label",
+    "status": "teaching_example",
+    "status_notice": {
+      "zh": "非工科教学示例（零编程、全程手机可做）——基于湖南省博物馆与英国 V&A 博物馆公开展签指南整理。",
+      "en": "Non-STEM Teaching Example (zero coding, 100% mobile-doable) — built on open gallery-text guides from Hunan Museum and the UK V&A Museum."
+    },
+    "domain": "non_stem_communication",
+    "title": {
+      "zh": "两晚把一段专业黑话改写成“60 字博物馆展签”（零代码、纯手机）",
+      "en": "Two Nights to Rewrite a Jargon Paragraph into a 60-Word Museum Label (No Code, Mobile Only)"
+    },
+    "first_screen_summary": {
+      "zh": {
+        "what_tonight": "把一段外行人看不懂的专业定义，改写成一张站在展柜前 15 秒就能读懂的 60 字展签。",
+        "tools": "只需手机备忘录，两晚都无需电脑、账号或编程。",
+        "duration": "每晚约 15–25 分钟（教学示例建议用时）",
+        "deliverable": "1 份“原文 vs 60 字展签”对照稿 + 1 条外行朋友试读后的修改记录。",
+        "how_to_know_right": "满足 4 条硬检查：① 不超过 60 字（英文 60 词）；② 出现具体的人或动作；③ 零未解释的专业缩写/行话；④ 找 1 位外专业同学读完后，能用自己的话复述出它在讲什么。"
+      },
+      "en": {
+        "what_tonight": "Turn one jargon-heavy textbook paragraph into a 60-word museum gallery label someone can grasp in 15 seconds.",
+        "tools": "Phone notes only—zero coding, zero laptop, zero accounts across both nights.",
+        "duration": "~15–25 min per night (suggested teaching estimate)",
+        "deliverable": "1 before/after label draft + 1 short revision log after a 1-minute test with a friend.",
+        "how_to_know_right": "Passes 4 concrete checks: (1) ≤ 60 words, (2) includes a concrete person or action, (3) zero unexplained jargon, (4) a friend from another major can restate the point in their own words."
+      }
+    },
+    "verifiable_example": {
+      "zh": {
+        "before": "该展品体现了早期美索不达米亚的农业经济。（湖南省博物馆指南反例）",
+        "after": "几千年前，美索不达米亚的农民用这个工具种庄稼。（湖南省博物馆指南正例）",
+        "why_better": "把抽象名词“农业经济”换成了具体的人（农民）和动作（用这个工具种庄稼），零居高临下感。"
+      },
+      "en": {
+        "before": "This artifact exemplifies the socioeconomic transition of early Mesopotamian agrarian systems.",
+        "after": "Thousands of years ago, farmers in Mesopotamia used this tool to grow crops.",
+        "why_better": "Replaces abstract nouns with concrete people and action—following V&A rules #2 (Write as you would speak) and #7 (Bring in the human element)."
+      }
+    },
+    "nights": [
+      {
+        "night": 1,
+        "mobile_doable": true,
+        "title": {
+          "zh": "第 1 晚（纯手机）：选一段你的专业课黑话，按博物馆展签四条尺子改写成 60 字",
+          "en": "Night 1 (Mobile Only): Pick one jargon paragraph from your own course and rewrite it to ≤ 60 words"
+        },
+        "steps": {
+          "zh": [
+            "从你这学期的课本、课件或维基百科里抄出 1 段外行人看一眼就头疼的 100 字定义（历史、文学、法学、生物、经济皆可）。",
+            "读湖南省博物馆展签指南第 1 条（或 V&A 第 1–4、7 条），圈出原文里最抽象的 2 个名词。",
+            "在手机备忘录里把它改写成不超过 60 字的一张展签：必须写出“谁在做什么”，删掉没解释的行话，末尾留 1 个让人想多看一眼的小问题。"
+          ],
+          "en": [
+            "Copy one 80–120 word jargon-heavy paragraph from any course you're taking (history, literature, law, biology, economics—anything).",
+            "Skim V&A's gallery-text rules #1–4 and #7 (audience, conversational tone, active voice, short & snappy, human element), and circle the 2 most abstract words in your original.",
+            "Rewrite it in your phone notes in ≤ 60 words: put a real person or action in the first sentence, cut unexplained jargon, and end with one detail worth noticing."
+          ]
+        }
+      },
+      {
+        "night": 2,
+        "mobile_doable": true,
+        "title": {
+          "zh": "第 2 晚（纯手机）：找 1 位外专业同学做 60 秒盲测并改出第二版",
+          "en": "Night 2 (Mobile Only): Run a 60-second blind read with 1 friend and revise"
+        },
+        "steps": {
+          "zh": [
+            "把你的 60 字展签发给或当面拿给 1 位不同专业的同学（不提前解释），请他在 30 秒内读完。",
+            "只问两个问题：①“刚才这段话你用自己的话会怎么转述？” ②“哪一个词让你停顿了一下？”",
+            "根据他停顿的那个词改出第 2 版，在备忘录末尾写 1 句记录：“原词 X 让读者停顿，改成 Y 后能直接复述。”——这就是一份可展示给博物馆教育、科学传播或技术写作岗的微型作品样本。"
+          ],
+          "en": [
+            "Show your 60-word label to 1 friend from another major without explaining it beforehand; let them read for 30 seconds.",
+            "Ask just two questions: (1) 'How would you explain that in your own words?' (2) 'Which single word made you pause?'",
+            "Revise that exact sticking point and log 1 line: 'Changed X → Y because my reader paused.' You now have a real micro-sample for museum education, science communication, or technical writing."
+          ]
+        }
+      }
+    ],
+    "source_urls": [
+      "https://www.hnmuseum.com/zh-hans/aboutus/%E5%A6%82%E4%BD%95%E4%B8%BA%E4%BA%B2%E5%AD%90%E8%A7%82%E4%BC%97%E6%92%B0%E5%86%99%E5%B1%95%E7%AD%BE",
+      "https://www.vam.ac.uk/blog/museum-life/getting-it-write",
+      "https://www.writethedocs.org/guide/writing/docs-principles/"
+    ]
+  }
+]

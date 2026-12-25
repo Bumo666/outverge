@@ -1,0 +1,319 @@
+[
+  {
+    "order": 7,
+    "concept_id": "cross-confounding",
+    "card_id": "v4-cross-confounding",
+    "replaces_legacy_topic": true,
+    "change_type": "改标题与例子（删去未兑现的“两种方式”，改为虚构图书馆/成绩练习并直指 Figure 1）",
+    "category": "cross_disciplinary",
+    "has_practice": true,
+    "non_stem_friendly": true,
+    "question": {
+      "zh": "常去图书馆的人期末分数更高，能直接推出“多去图书馆就会提分”吗？",
+      "en": "Students who visit the library more often get higher grades—does that prove sitting in the library raises your score?"
+    },
+    "why_worth_looking": {
+      "zh": "不管是看医学新闻、教育报告还是社媒热帖，“两个东西一起出现”经常被偷偷说成“一个导致了另一个”。学会找“第三个藏在背后的因素”，能立刻看穿大量误导结论。",
+      "en": "From health headlines to education studies, two things moving together are constantly sold as cause and effect. Spotting the hidden third factor protects you in every discipline."
+    },
+    "search_terms": {
+      "zh": ["混杂因素", "相关性与因果性", "Catalog of Bias"],
+      "en": ["confounding variable", "correlation vs causation", "Catalog of Bias confounding"]
+    },
+    "practice": {
+      "quick_3min": {
+        "zh": "针对上面这个虚构例子，想出至少 1 个“既让人更常去图书馆、又让人分数更高”的第三因素（比如学习动机、课余时间或选课难度）。",
+        "en": "For this fictional example, name at least 1 third factor that could independently drive both library visits and higher grades (e.g., motivation, free time, or course load)."
+      },
+      "deep_15min": {
+        "zh": "打开牛津循证医学中心的 Catalog of Bias，直接看 Figure 1（混杂因素三角关系图），把你刚想到的第三因素填进图里的“Confounder”位置，再找一条你最近在社媒看到的“研究称……”标题做同样检查。",
+        "en": "Open Oxford's Catalog of Bias, look straight at Figure 1, plug your third factor into the 'Confounder' box, and test one recent headline you saw online with the same triangle."
+      }
+    },
+    "caveat": {
+      "zh": "“常去图书馆与分数更高”是本站设计的虚构入门练习，不是真实统计调查结论。",
+      "en": "The library-and-grades scenario is a fictional warm-up exercise created for this card, not an empirical study."
+    },
+    "replacement_log": "Fixed misleading legacy title ('一项医学研究骗到你的两种方式') that promised two mechanisms while only teaching confounding. Replaced with a clearly labeled fictional exercise pointing directly to Figure 1.",
+    "sources": [
+      {
+        "url": "https://catalogofbias.org/biases/confounding/",
+        "source_name": "Catalogue of Bias (Centre for Evidence-Based Medicine, University of Oxford)",
+        "source_language": "en",
+        "access_status": "open_no_login",
+        "where_to_look_first": {
+          "zh": "直接看“Background”里的 Figure 1（展示 Confounder 如何同时连向 Exposure 和 Outcome）。",
+          "en": "Go straight to Figure 1 in 'Background' showing how a confounder links independently to both exposure and outcome."
+        },
+        "region_scope": "en-non-us",
+        "verified_date": "2026-12-25",
+        "verification_note": "Verified University of Oxford CEBM page: defines confounding as a distortion modifying an association between exposure and outcome because a third factor is independently associated with both; Figure 1 illustrates 'The principle of confounding'.",
+        "low_bandwidth_fallback": {
+          "zh": "【离线摘要】牛津大学 Catalog of Bias 的 Figure 1 画出了一个三角形：混杂因素（Confounder）同时指向“暴露/行为（如去图书馆）”和“结果（如高分）”。当第三因素同时影响两者时，行为和结果之间就会出现看似有关、实则未必有因果的假象。",
+          "en": "[Offline summary] Oxford's Catalog of Bias Figure 1 draws a triangle: a Confounder independently influences both the Exposure (e.g., library visits) and the Outcome (e.g., grades), creating an apparent association even when no direct cause exists."
+        },
+        "role": "primary_both"
+      }
+    ]
+  },
+  {
+    "order": 8,
+    "concept_id": "cross-smartphone-gait",
+    "card_id": "v4-cross-smartphone-gait",
+    "replaces_legacy_topic": false,
+    "change_type": "恢复具体对照（直接定位 FizziQ 计步章节；明确标注“手里 vs 口袋”对照是本站提出的问题）",
+    "category": "cross_disciplinary",
+    "has_practice": true,
+    "non_stem_friendly": true,
+    "question": {
+      "zh": "同样走 20 步，手机拿在手里和放进裤袋里，计步结果会一样吗？",
+      "en": "If you walk the exact same 20 steps with your phone in your hand versus your pocket, will it count the same number?"
+    },
+    "why_worth_looking": {
+      "zh": "你口袋里的手机其实自带一块微型生物力学传感器（加速度计）。理解“波峰怎么变成步数”，就能理解为什么所有传感器数据都既有用又会犯错。",
+      "en": "Your phone already carries a tiny biomechanics lab—an accelerometer. Seeing how noisy spikes get turned into 'steps' shows both the power and blind spots of real-world measurement."
+    },
+    "search_terms": {
+      "zh": ["手机加速度计 计步原理", "步态周期 波峰检测", "FizziQ 生物力学"],
+      "en": ["smartphone accelerometer step counter", "peak detection gait", "FizziQ biomechanics"]
+    },
+    "practice": {
+      "quick_3min": {
+        "zh": "先不看答案猜一猜：人在走路时，加速度曲线里哪一类“峰”会被算法当成一步？如果手拿着手机边走边回消息，算法更容易多算还是少算？",
+        "en": "Guess before checking: on an acceleration graph, which spikes count as a step—and if you text while walking, is your phone more likely to overcount or undercount?"
+      },
+      "deep_15min": {
+        "zh": "打开 FizziQ 文章里的“How does my smartphone calculate daily steps count and distance?”一节；然后实际数着走 20 步，对比一次拿手里、一次放裤袋的手机计步数，记下差值。",
+        "en": "Read the section 'How does my smartphone calculate daily steps count and distance?' on FizziQ; then walk 20 counted steps twice—once in your hand, once in your pocket—and log the difference."
+      }
+    },
+    "caveat": {
+      "zh": "“手机拿手里 vs 放口袋”的 20 步对照实验是 Outverge 提出的延伸观察，FizziQ 原文重点介绍用手机加速度计理解计步原理，并未给出这一对照的固定结论。",
+      "en": "The hand-vs-pocket 20-step comparison is Outverge's own prompt; the FizziQ article explains how smartphone accelerometers count steps and does not claim a fixed outcome for that comparison."
+    },
+    "sources": [
+      {
+        "url": "https://www.fizziq.org/en/post/5-projects-in-biomechanics-with-a-smartphone/",
+        "source_name": "FizziQ (Trapèze.digital, France)",
+        "source_language": "en",
+        "access_status": "open_no_login",
+        "where_to_look_first": {
+          "zh": "直接定位小节“How does my smartphone calculate daily steps count and distance?”，其余 4 个实验可按兴趣选看。",
+          "en": "Scroll straight to 'How does my smartphone calculate daily steps count and distance?' (the other 4 projects are optional)."
+        },
+        "region_scope": "en-non-us",
+        "verified_date": "2026-12-25",
+        "verification_note": "Verified Feb 23, 2023 FizziQ article with exact heading '## How does my smartphone calculate daily steps count and distance?' among 5 smartphone biomechanics experiments.",
+        "low_bandwidth_fallback": {
+          "zh": "【离线摘要】手机计步靠内置加速度计捕捉每一步落地时的周期性加速度波峰，再按阈值把波峰数成步数。正因如此，拿在手里晃动或端稳不动，都可能让波峰变乱或变平，从而产生误算。现在就能原地数 20 步实测对比。",
+          "en": "[Offline summary] A smartphone pedometer uses its built-in accelerometer to detect rhythmic acceleration peaks each time your foot strikes the ground. Holding the phone steady or swinging it changes those peaks—try counting 20 real steps in your hand vs. pocket right now."
+        },
+        "role": "primary_both"
+      }
+    ]
+  },
+  {
+    "order": 9,
+    "concept_id": "cross-mne-ssp-blink",
+    "card_id": "v4-cross-mne-ssp-blink",
+    "replaces_legacy_topic": false,
+    "change_type": "升级主入口（将 MNE SSP 去伪迹实例 50 放前面并提示查 EOG 看图，45 投影基础降为数学拓展）",
+    "category": "cross_disciplinary",
+    "has_practice": true,
+    "non_stem_friendly": false,
+    "question": {
+      "zh": "把眨眼造成的脑电波动减掉时，我们可能顺手也丢掉了什么？",
+      "en": "When you subtract eye blinks out of a brainwave recording, what might you accidentally throw away too?"
+    },
+    "why_worth_looking": {
+      "zh": "记录脑电（EEG）时，一次眨眼的电信号比大脑本身强得多。去噪从来不是“免费变干净”——每一次滤掉干扰，都是在信号保真与去噪之间做权衡。",
+      "en": "In EEG recordings, a single eye blink is vastly louder than brain activity. Cleaning data is never free—every denoising method trades off removing noise against distorting real signal."
+    },
+    "search_terms": {
+      "zh": ["脑电 去伪迹 SSP", "EOG 眼电干扰", "信号空间投影 MNE"],
+      "en": ["EEG artifact removal SSP", "EOG blink correction MNE-Python", "signal-space projection"]
+    },
+    "practice": {
+      "quick_3min": {
+        "zh": "先凭直觉回答：如果把所有和“眨眼方向”相似的波形都压扁，在哪些电极位置（前额还是后脑）最容易误伤真实脑电？",
+        "en": "Before looking: if you flatten every pattern that looks like an eye blink, which scalp region—forehead or back of the head—is most likely to lose real brain signal too?"
+      },
+      "deep_15min": {
+        "zh": "打开 MNE 教程 50，页面内搜索“EOG”跳到“Repairing EOG artifacts with SSP”，只对比加投影前后的波形图（不必运行 Python 代码）；想看几何原理再点数学拓展 45。",
+        "en": "Open MNE Tutorial 50, search the page for 'EOG' to reach 'Repairing EOG artifacts with SSP', and compare the before/after plots (no Python setup needed). Open Tutorial 45 only if you want the linear-algebra intuition."
+      }
+    },
+    "caveat": {
+      "zh": "入门阶段只需看懂前后对比图和“去噪有代价”的权衡，不需要在手机上安装 MNE-Python。",
+      "en": "You only need to inspect the before/after plots to grasp the denoising trade-off—no Python installation needed."
+    },
+    "sources": [
+      {
+        "url": "https://mne.tools/stable/auto_tutorials/preprocessing/50_artifact_correction_ssp.html",
+        "source_name": "MNE-Python Official Documentation",
+        "source_language": "en",
+        "access_status": "open_no_login",
+        "where_to_look_first": {
+          "zh": "页面内搜索“EOG”，直接看“Example: EOG and ECG artifact repair”→“Repairing EOG artifacts with SSP”的前后对比图。",
+          "en": "Search the page for 'EOG' and jump to 'Example: EOG and ECG artifact repair' → 'Repairing EOG artifacts with SSP' to view the before/after plots."
+        },
+        "region_scope": "global",
+        "verified_date": "2026-12-25",
+        "verification_note": "Verified MNE 1.13.2 stable tutorial ('Repairing artifacts with SSP') containing exact headings '## Example: EOG and ECG artifact repair' and '### Repairing EOG artifacts with SSP'.",
+        "low_bandwidth_fallback": {
+          "zh": "【离线摘要】MNE-Python 用信号空间投影（SSP）去除眼电（EOG）眨眼伪迹：它先把眨眼对应的空间分布找出来，再把脑电数据投影到与之正交的子空间里。这样能大幅压低眨眼尖峰，但如果真实前额脑电与眨眼空间分布重叠，也会被一起削弱。",
+          "en": "[Offline summary] MNE-Python uses Signal-Space Projection (SSP) to remove EOG eye-blink artifacts by projecting brain data orthogonal to the blink's spatial pattern—greatly reducing blink spikes, at the cost of attenuating any real frontal brain signal sharing that spatial pattern."
+        },
+        "role": "primary_both"
+      },
+      {
+        "url": "https://mne.tools/stable/auto_tutorials/preprocessing/45_projectors_background.html",
+        "source_name": "MNE-Python Documentation (Math Extension)",
+        "source_language": "en",
+        "access_status": "open_no_login",
+        "where_to_look_first": {
+          "zh": "看“What is a projection?”里的三维向量投影到 x,y 平面的几何示意图。",
+          "en": "Look at 'What is a projection?' showing a 3D vector projected onto the x,y plane."
+        },
+        "region_scope": "global",
+        "verified_date": "2026-12-25",
+        "verification_note": "Verified MNE 1.13.2 background tutorial ('Background on projectors and projections') with '## What is a projection?' and '### Example: projection as noise reduction'.",
+        "low_bandwidth_fallback": {
+          "zh": "【离线摘要】数学直觉：把三维空间里的向量 (3, 2, 5) 投影到 x-y 平面得到 (3, 2, 0)，相当于彻底丢掉 z 轴方向——如果噪声主要沿 z 轴，你就消掉了噪声，但也丢掉了原来在 z 轴上的那一点真实信息。",
+          "en": "[Offline summary] Geometric intuition: projecting (3, 2, 5) onto the x-y plane gives (3, 2, 0)—erasing the z-axis noise along with any real signal that happened to point along z."
+        },
+        "role": "extension"
+      }
+    ]
+  },
+  {
+    "order": 10,
+    "concept_id": "cross-fourier-sound",
+    "card_id": "v4-cross-fourier-sound",
+    "replaces_legacy_topic": false,
+    "change_type": "保留并本地化（中文直达简体交互版；标注可静音观察并指明具体播放按钮位置）",
+    "category": "cross_disciplinary",
+    "has_practice": true,
+    "non_stem_friendly": true,
+    "question": {
+      "zh": "把声音里的高频部分关掉以后，你还能认出原来的声音吗？",
+      "en": "If you switch off the high frequencies in a sound, can you still recognize what it is?"
+    },
+    "why_worth_looking": {
+      "zh": "傅里叶变换在教材里往往是一页密密麻麻的积分公式，但它干的事其实特别直观：把一条乱七八糟的波，拆成几个不同快慢的纯音（正弦波）。",
+      "en": "Textbooks introduce Fourier transforms as a wall of integrals, yet the core idea is something your ears already do: splitting one messy wave into simpler pure tones."
+    },
+    "search_terms": {
+      "zh": ["傅里叶变换 交互可视化", "频域 时域 声音滤波", "JPEG 频域压缩"],
+      "en": ["interactive Fourier transform", "frequency domain sound filter", "JPEG high frequency compression"]
+    },
+    "practice": {
+      "quick_3min": {
+        "zh": "打开交互页的“傅里叶变换是什么”一节，依次点击“播放整个波形”和“播放高频成分”（在安静场合可静音直接观察上方波形叠加动画）。",
+        "en": "Open 'So what is this thing?' and click 'Play Full Wave', 'Play High Frequency', and 'Play Low Frequency' (or keep sound muted and watch the animated wave decomposition)."
+      },
+      "deep_15min": {
+        "zh": "继续往下滑到“JPEGs”一节，看“删掉高频细节”怎么让图片体积变小却仍能认出画面，记下 1 个你在日常照片压缩里见过的类似现象。",
+        "en": "Scroll down to 'JPEGs' to see how dropping high-frequency detail shrinks images while keeping them recognizable, and note 1 compression artifact you've noticed in everyday photos."
+      }
+    },
+    "caveat": {
+      "zh": "在图书馆或宿舍不方便开声音时，全程静音观察波形与周转圆动画同样有效。",
+      "en": "If you're in a library or quiet room, you can mute audio and still follow every visual wave animation."
+    },
+    "sources": [
+      {
+        "url": "https://www.jezzamon.com/fourier/zh-cn.html",
+        "source_name": "Jez Swanson（杜尚明 简体中文译版）",
+        "source_language": "zh",
+        "access_status": "open_no_login",
+        "where_to_look_first": {
+          "zh": "在“傅里叶变换是什么”一节找到“播放整个波形”“播放高频成分”按钮（可静音看波形动画）。",
+          "en": "In '傅里叶变换是什么', look for the '播放整个波形' and '播放高频成分' interactive buttons."
+        },
+        "region_scope": "global",
+        "verified_date": "2026-12-25",
+        "verification_note": "Verified Simplified Chinese interactive page ('傅里叶变换交互式入门') with headings '傅里叶变换是什么', '周转圆', 'JPEGs' and interactive sound controls '播放整个波形', '播放高频成分'.",
+        "low_bandwidth_fallback": {
+          "zh": "【离线摘要】任何复杂波形（包括声音和图片里的明暗变化）都可以拆成一组不同频率的正弦波叠加：低频决定大轮廓/低音基调，高频决定细节/尖锐音色。JPEG 图片压缩正是优先舍弃人眼不太敏感的高频细节。",
+          "en": "[Offline summary] Any complex wave—sound or image brightness—can be split into sine waves of different frequencies: low frequencies carry the rough shape, high frequencies carry sharp detail. JPEG compression shrinks files by discarding high-frequency detail first."
+        },
+        "role": "primary_zh"
+      },
+      {
+        "url": "https://www.jezzamon.com/fourier/",
+        "source_name": "Jez Swanson — Interactive Introduction to Fourier Transforms",
+        "source_language": "en",
+        "access_status": "open_no_login",
+        "where_to_look_first": {
+          "zh": "看“So what is this thing?”里的“Play Full Wave / Play High Frequency / Play Low Frequency”控件。",
+          "en": "Start at 'So what is this thing?' with the 'Play Full Wave', 'Play High Frequency', and 'Play Low Frequency' buttons (visuals work muted too)."
+        },
+        "region_scope": "global",
+        "verified_date": "2026-12-25",
+        "verification_note": "Verified English interactive page with headings 'So what is this thing?', 'Epicycles', 'JPEGs' and interactive controls 'Play Full Wave', 'Play High Frequency', 'Play Low Frequency'.",
+        "low_bandwidth_fallback": {
+          "zh": "【离线摘要】英文交互原版，同样通过声音频率拆分与 JPEG 压缩直观展示傅里叶变换。",
+          "en": "[Offline summary] Jez Swanson's interactive essay splits sound waves into low and high sine components and shows how JPEG drops high-frequency detail."
+        },
+        "role": "primary_en"
+      }
+    ]
+  },
+  {
+    "order": 11,
+    "concept_id": "cross-powered-prosthesis",
+    "card_id": "v4-cross-powered-prosthesis",
+    "replaces_legacy_topic": false,
+    "change_type": "补情境与精确图号（明确限定下肢电动假肢，直指 Figure 1 控制框架与 Figure 3 步态有限状态图）",
+    "category": "cross_disciplinary",
+    "has_practice": true,
+    "non_stem_friendly": false,
+    "question": {
+      "zh": "从平路走到楼梯前，一条电动下肢假肢应该在哪一步切换模式？",
+      "en": "When walking from flat ground onto stairs, on which exact step should a powered lower-limb prosthesis switch modes?"
+    },
+    "why_worth_looking": {
+      "zh": "电动假肢难的不是把电机做有力，而是“猜对你想干什么”——早切半步或晚切半步，都可能让人绊倒。这个问题把人体步态、传感器和控制工程绑在了一起。",
+      "en": "Building a strong motor is only half the problem—switching gait modes half a step too early or too late can trip the wearer. It's where human biomechanics meets control engineering."
+    },
+    "search_terms": {
+      "zh": ["动力下肢假肢 意图识别", "步态相位 有限状态机", "外骨骼 分层控制"],
+      "en": ["active lower limb prosthesis intent recognition", "finite-state gait control", "powered prosthesis review Tucker"]
+    },
+    "practice": {
+      "quick_3min": {
+        "zh": "闭眼模拟从平路迈上第一级台阶：在脚真正踩上台阶之前，假肢上的传感器可能观测到哪 2 种线索？（例如大腿角度、脚底压力、肌电信号）",
+        "en": "Imagine stepping from flat ground onto a first stair: before your foot lands on the step, what 2 signals could a lower-limb prosthesis sense to guess your intent?"
+      },
+      "deep_15min": {
+        "zh": "打开综述论文，不必通读全文——只看 Figure 1（分层控制总图）和 Figure 3（平路步态有限状态机），用 1 句话写下：上层“猜意图”和下层“推电机”为什么要拆成两层？",
+        "en": "Open the review and skip the dense text—look only at Figure 1 (generalized control framework) and Figure 3 (finite-state gait phases). Write 1 sentence on why high-level 'intent guessing' is separated from low-level motor control."
+      }
+    },
+    "caveat": {
+      "zh": "本卡限定为下肢主动/电动假肢与矫形器（lower-limb），新手无需通读整篇综述，看懂 Figure 1 和 Figure 3 即可。",
+      "en": "Scoped specifically to active lower-limb prostheses/orthoses. You do not need to read the full review—Figures 1 and 3 carry the core idea."
+    },
+    "sources": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4326520/",
+        "source_name": "Journal of NeuroEngineering and Rehabilitation (PMC Open Access)",
+        "source_language": "en",
+        "access_status": "open_no_login",
+        "where_to_look_first": {
+          "zh": "直接点开 Figure 1（Generalized control framework）和 Figure 3（Finite-state decomposition of level human gait），不必通读正文。",
+          "en": "Open Figure 1 (Generalized control framework) and Figure 3 (Finite-state decomposition of level human gait); no need to read the whole paper."
+        },
+        "region_scope": "global",
+        "verified_date": "2026-12-25",
+        "verification_note": "Verified open-access 2015 review by Michael R. Tucker et al. (ETH Zurich Rehabilitation Engineering Lab & EPFL, Switzerland): Figure 1 shows generalized hierarchical control framework; Figure 3 shows finite-state decomposition of level human gait.",
+        "low_bandwidth_fallback": {
+          "zh": "【离线摘要】ETH Zurich 团队的这篇综述把下肢电动假肢控制拆成三层：高层识别用户意图（平路/上楼/坐下），中层把每一步拆成有限状态（脚跟落地、支撑、蹬离、摆动），底层驱动电机输出力矩。思考：如果高层误判了一次“上楼”，哪一状态最危险？",
+          "en": "[Offline summary] Tucker et al.'s review splits powered lower-limb prosthesis control into 3 layers: high-level intent recognition (level walk vs. stairs), mid-level gait phase states (heel strike, stance, push-off, swing), and low-level motor control. Prompt: Which gait phase is riskiest if intent is misclassified?"
+        },
+        "role": "primary_both"
+      }
+    ]
+  }
+]

@@ -1,0 +1,163 @@
+{
+  "route_id": "non-stem-explain-clearly",
+  "theme": {
+    "zh": "把复杂事情解释给别人听",
+    "en": "Explaining complex ideas clearly to someone outside your field"
+  },
+  "core_promise": {
+    "zh": "一条完全不引向写代码的探索路线：从写作、语言、人文、社科、艺术或日常表达出发，延伸到博物馆教育、科学传播与技术写作。",
+    "en": "A complete exploration route with zero steering toward coding—starting from writing, languages, humanities, social sciences, or everyday communication, branching into museum education, science communication, and technical writing."
+  },
+  "branches": [
+    {
+      "id": "museum-education",
+      "title": { "zh": "博物馆教育与展签写作", "en": "Museum Education & Exhibition Interpretation" },
+      "what_you_actually_do": {
+        "zh": "在 50–80 字的展签里，把一件藏品或一段历史讲给第一次路过的普通观众，既不掉书袋，也不居高临下。",
+        "en": "Turn dense curatorial research into 50–80 word gallery labels that invite a first-time visitor to actually look at the object—without jargon or talking down."
+      },
+      "search_terms": {
+        "zh": ["博物馆教育", "展签撰写", "展览阐释", "策展文本"],
+        "en": ["museum interpretation", "gallery text writing", "exhibition education", "visitor studies"]
+      },
+      "sources": [
+        {
+          "url": "https://www.hnmuseum.com/zh-hans/aboutus/%E5%A6%82%E4%BD%95%E4%B8%BA%E4%BA%B2%E5%AD%90%E8%A7%82%E4%BC%97%E6%92%B0%E5%86%99%E5%B1%95%E7%AD%BE",
+          "source_name": "湖南省博物馆官网",
+          "source_language": "zh",
+          "access_status": "open_no_login",
+          "where_to_look_first": {
+            "zh": "直接看第 1 条“简化语言，但不过度简化”里的前后句对比。",
+            "en": "Look at Tip #1 ('简化语言，但不过度简化') showing a concrete before/after exhibit label rewrite."
+          },
+          "region_scope": "cn-campus",
+          "verified_date": "2026-12-25",
+          "verification_note": "Verified 2025-11-06 official Hunan Museum guide ('如何为亲子观众撰写展签'): gives concrete rewrite contrasting '该展品体现了早期美索不达米亚的农业经济' vs. '几千年前，美索不达米亚的农民用这个工具种庄稼。'",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】湖南省博物馆展签指南第一条：不要写“该展品体现了早期美索不达米亚的农业经济”，而要写“几千年前，美索不达米亚的农民用这个工具种庄稼”——去掉抽象行话，把人和动作放回句子里。",
+            "en": "[Offline summary] Hunan Museum's label guide contrasts jargon ('embodies early Mesopotamian agricultural economy') with plain human action ('Thousands of years ago, farmers in Mesopotamia used this tool to grow crops')."
+          },
+          "role": "primary_zh"
+        },
+        {
+          "url": "https://www.vam.ac.uk/blog/museum-life/getting-it-write",
+          "source_name": "Victoria and Albert Museum (V&A, UK)",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "where_to_look_first": {
+            "zh": "直接扫读编号 1–8 条指南（尤其是 1. Know your audience、2. Write as you would speak、4. Keep it short and snappy、7. Bring in the human element）。",
+            "en": "Scan the numbered guidelines 1–8—especially '1. Know your audience', '2. Write as you would speak', '4. Keep it short and snappy', and '7. Bring in the human element'."
+          },
+          "region_scope": "en-non-us",
+          "verified_date": "2026-12-25",
+          "verification_note": "Verified Nov 26, 2019 V&A Interpretation Team post ('Getting it write!' by Bryony Shepherd, UK): publishes the V&A's updated numbered gallery text writing guidelines openly without login.",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】英国 V&A 博物馆阐释团队公开了展签写作十条准则：了解观众、像说话一样写、用主动语态、短促有力、围绕展品本身、带入人的故事。",
+            "en": "[Offline summary] The UK V&A Interpretation Team's open gallery-text guidelines emphasize knowing your audience, writing as you speak, active voice, short sentences, engaging with the object, and bringing in the human element."
+          },
+          "role": "primary_en"
+        }
+      ]
+    },
+    {
+      "id": "science-communication",
+      "title": { "zh": "科学传播与公众参与", "en": "Science Communication & Public Engagement" },
+      "what_you_actually_do": {
+        "zh": "帮不同背景的公众通过提问、互动和日常经验接近科学，而不是单向背诵知识点。",
+        "en": "Design talks, hands-on demos, or public activities that help everyday people connect with science through curiosity and play—not one-way lectures."
+      },
+      "search_terms": {
+        "zh": ["科学传播", "公众科学参与", "科技馆 教育活动设计"],
+        "en": ["science communication", "public engagement with science", "informal STEM learning"]
+      },
+      "sources": [
+        {
+          "url": "https://learning.sciencemuseumgroup.org.uk/academy/academy-resources/",
+          "source_name": "Science Museum Group Academy (UK)",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "where_to_look_first": {
+            "zh": "浏览“STEM Engagement”“Exploring science through play”与“Public engagement”三个主题入口。",
+            "en": "Browse the 'STEM Engagement', 'Exploring science through play', and 'Public engagement' resource sections."
+          },
+          "region_scope": "en-non-us",
+          "verified_date": "2026-12-25",
+          "verification_note": "Verified open UK Science Museum Group Academy resources page covering STEM Engagement, Exploring science through play, and Public engagement.",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】英国科学博物馆集团学院（SMG Academy）公开了公众参与、游戏化科学体验与日常科学传播框架，核心是让观众从自己的生活经验出发提问。",
+            "en": "[Offline summary] The UK Science Museum Group Academy shares open frameworks for public engagement and learning through play—starting from visitors' everyday experiences rather than textbook definitions."
+          },
+          "role": "primary_both"
+        }
+      ]
+    },
+    {
+      "id": "technical-writing",
+      "title": { "zh": "技术写作与信息架构", "en": "Technical Writing & Documentation" },
+      "what_you_actually_do": {
+        "zh": "把复杂产品、制度或研究流程整理成结构清晰、一眼能扫读、拿来就能照做的说明文档。",
+        "en": "Turn messy processes, policies, or tools into skimmable, audience-aware guides that someone can actually follow on their first try."
+      },
+      "search_terms": {
+        "zh": ["技术写作", "信息开发", "文档工程师", "用户指南 撰写"],
+        "en": ["technical writer", "information architecture", "content designer", "documentation principles"]
+      },
+      "sources": [
+        {
+          "url": "https://zh-style-guide.readthedocs.io/zh-cn/latest/",
+          "source_name": "中文技术文档写作风格指南（开源社区）",
+          "source_language": "zh",
+          "access_status": "open_no_login",
+          "where_to_look_first": {
+            "zh": "先点“语言风格”里的“简洁清晰”“通俗易懂”“用户导向”三节。",
+            "en": "Check the '语言风格' section covering clarity, plain language, and user-centered writing."
+          },
+          "region_scope": "global",
+          "verified_date": "2026-12-25",
+          "verification_note": "Verified open-source ReadTheDocs Chinese technical writing style guide (yikeke, 2020–2025) covering conversational tone, clarity, structure, punctuation, and user-oriented writing.",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】中文技术文档写作风格指南强调：用户导向、对话式表达、一句话只说一件事、用列表和标题降低阅读负担。",
+            "en": "[Offline summary] The open-source Chinese Technical Writing Style Guide focuses on user-oriented, concise, skimmable structure."
+          },
+          "role": "primary_zh"
+        },
+        {
+          "url": "https://www.writethedocs.org/guide/writing/docs-principles/",
+          "source_name": "Write the Docs (Global Documentation Community)",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "where_to_look_first": {
+            "zh": "直接看“Principles for great content”下的“Skimmable”和“Exemplary”两节。",
+            "en": "Jump straight to 'Principles for great content' → 'Skimmable' and 'Exemplary'."
+          },
+          "region_scope": "global",
+          "verified_date": "2026-12-25",
+          "verification_note": "Verified open Write the Docs page with headings 'General documentation principles' and 'Principles for great content' (ARID, Skimmable, Exemplary, Consistent, Current).",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】Write the Docs 社区总结了好文档的核心原则：可扫读（Skimmable，先给结论和小标题）、有具体例子（Exemplary）、术语一致（Consistent）。",
+            "en": "[Offline summary] Write the Docs defines great documentation as Skimmable (clear headings & short paragraphs), Exemplary (concrete examples), Consistent, and Current."
+          },
+          "role": "primary_en"
+        },
+        {
+          "url": "https://developers.google.com/tech-writing/one",
+          "source_name": "Google for Developers — Technical Writing One (Free Course)",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "where_to_look_first": {
+            "zh": "看“Learning objectives”，了解技术写作练的是受众意识、主动语态和段落结构（注意：页面正文为英文）。",
+            "en": "Read 'Learning objectives' to see how technical writing focuses on audience awareness, active voice, and clear paragraphs."
+          },
+          "region_scope": "global",
+          "verified_date": "2026-12-25",
+          "verification_note": "Verified free, no-login Google Technical Writing One introduction page (confirmed ?hl=zh-cn still serves English text, so labeled source_language: 'en').",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】Google 免费公开课 Technical Writing One 专练三件事：明确读者是谁、用主动语态删掉冗余词、每段只讲一个中心句。",
+            "en": "[Offline summary] Google's free Technical Writing One focuses on audience awareness, active voice, conciseness, and single-idea paragraphs."
+          },
+          "role": "extension"
+        }
+      ]
+    }
+  ]
+}

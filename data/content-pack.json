@@ -1,0 +1,3505 @@
+{
+  "schema_version": "outverge-v4.1-verified-content-pack",
+  "verified_date": "2026-12-25",
+  "summary_counts": {
+    "total_cards": 20,
+    "starter_pool": 19,
+    "advanced_pool": 1,
+    "new_v41_cards": 4,
+    "default_first_card_id": "v41-humanities-museum-label",
+    "total_unique_urls_in_file": 49,
+    "urls_live_verified_with_body_inspection": 49
+  },
+  "pool_design": {
+    "pools": {
+      "starter": {
+        "label": {
+          "zh": "首次轮换池",
+          "en": "Starter pool"
+        },
+        "card_ids": [
+          "v41-humanities-museum-label",
+          "v41-language-meaning-shift",
+          "v4-opp-dorm-prototype",
+          "v41-design-norman-doors",
+          "v4-cross-confounding",
+          "v4-opp-email-lab",
+          "v41-design-transit-map",
+          "v4-cur-bioluminescent-fish",
+          "v4-opp-opensource-first",
+          "v4-cross-fourier-sound",
+          "v4-opp-rehab-product",
+          "v4-cur-penguin-huddle",
+          "v4-opp-beyond-major-keywords",
+          "v4-cur-rocket-staging",
+          "v4-cross-smartphone-gait",
+          "v4-cur-slime-mold-path",
+          "v4-opp-git-version-control",
+          "v4-cur-circadian-clock",
+          "v4-cross-powered-prosthesis"
+        ],
+        "count": 19
+      },
+      "advanced": {
+        "label": {
+          "zh": "进阶池",
+          "en": "Advanced pool"
+        },
+        "card_ids": [
+          "v4-cross-mne-ssp-blink"
+        ],
+        "count": 1,
+        "access": {
+          "zh": "默认不出现在首轮；通过“进阶池 / Advanced pool”开关或筛选进入。",
+          "en": "Not shown in the default first rotation; reachable via the \"Advanced pool\" toggle or filter."
+        }
+      }
+    },
+    "default_first_card_id": "v41-humanities-museum-label",
+    "default_first_card_rule": {
+      "zh": "默认“问题优先”入口与 ?entry=letter 对照组，在相同语言、地区、日期下都锁定同一张默认首卡；地区只改变来源排序，不改变首卡。",
+      "en": "Both the default question-first entry and the ?entry=letter control lock to the same default first card for identical language, region and date; region only reorders sources and never changes the first card."
+    },
+    "ab_test_rule": {
+      "zh": "A/B 测试必须同卡、同语言、同地区比较。",
+      "en": "A/B tests must compare the same card, same language and same region."
+    },
+    "rotation_rule": {
+      "zh": "首轮按 starter_rotation_rank 顺序轮换；前 10 张中康复/步态/假肢/编程类为 0 张，人文/语言/设计类新卡 4 张分布在第 1、2、4、7 位。",
+      "en": "The first rotation follows starter_rotation_rank; the first 10 contain 0 rehab/gait/prosthesis/coding cards, and the 4 new humanities/language/design cards sit at positions 1, 2, 4 and 7."
+    },
+    "concentration_audit": {
+      "v4_baseline": {
+        "total": 16,
+        "rehab_gait_prosthesis_coding_ids": [
+          "v4-opp-rehab-product",
+          "v4-opp-beyond-major-keywords",
+          "v4-opp-git-version-control",
+          "v4-cross-smartphone-gait",
+          "v4-cross-mne-ssp-blink",
+          "v4-cross-powered-prosthesis"
+        ],
+        "share": "6/16 = 37.5%",
+        "default_first_card": "v4-opp-beyond-major-keywords (gait career keywords)"
+      },
+      "v41_starter": {
+        "total": 19,
+        "rehab_gait_prosthesis_coding_ids": [
+          "v4-opp-rehab-product",
+          "v4-opp-beyond-major-keywords",
+          "v4-cross-smartphone-gait",
+          "v4-opp-git-version-control",
+          "v4-cross-powered-prosthesis"
+        ],
+        "share": "5/19",
+        "first_10_flagged": [],
+        "default_first_card": "v41-humanities-museum-label"
+      },
+      "note": "v4-opp-opensource-first is counted as open collaboration, not coding, because its v4.1 framing is explicitly about contributing without code. v4-opp-dorm-prototype is counted as everyday campus making."
+    }
+  },
+  "source_role_vocabulary": {
+    "direct_case": {
+      "zh": "直接案例：直接记录本卡所说的那个真实案例/研究",
+      "en": "Direct case: directly documents the specific case or study this card talks about"
+    },
+    "similar_case": {
+      "zh": "类似案例：真实但相邻的案例或课程，不是本卡具体案例的证明",
+      "en": "Similar case: a real adjacent case or course — not proof of the specific case on this card"
+    },
+    "mechanism": {
+      "zh": "原理解释 / 参考指南：解释背后的科学、设计或制度机制，或提供方法指南",
+      "en": "Mechanism / guide: explains the underlying science, design or institutional mechanism, or gives a how-to guide"
+    },
+    "site_exercise": {
+      "zh": "本站设计的练习：Outverge 自己设计的观察或微练习，不归属于任何外部论文",
+      "en": "Site exercise: an observation or micro-practice designed by Outverge, not attributed to an external source"
+    }
+  },
+  "dimensions_independence": {
+    "language": {
+      "param": "lang",
+      "values": [
+        "zh",
+        "en"
+      ],
+      "note": {
+        "zh": "界面与卡片文字语言。",
+        "en": "Language of interface and card text."
+      }
+    },
+    "region": {
+      "param": "region",
+      "values": [
+        "global",
+        "china",
+        "uk",
+        "switzerland",
+        "france",
+        "united-states"
+      ],
+      "note": {
+        "zh": "只影响来源排序与地区提示，不改变卡片内容、语言或默认首卡。",
+        "en": "Only affects source ordering and region notes; never changes card content, language or the default first card."
+      }
+    },
+    "accessibility": {
+      "param": "a11y",
+      "values": [
+        "default",
+        "large-text",
+        "high-contrast"
+      ],
+      "note": {
+        "zh": "阅读舒适度设置，与语言、地区完全独立。",
+        "en": "Reading-comfort setting, fully independent of language and region."
+      }
+    },
+    "rule": {
+      "zh": "三个维度互相独立：切换其中一个不会重置另外两个。",
+      "en": "The three dimensions are independent: changing one never resets the others."
+    }
+  },
+  "region_options": [
+    {
+      "id": "global",
+      "label": {
+        "zh": "全球通用",
+        "en": "Global"
+      },
+      "description": {
+        "zh": "不偏向任何国家的教育体系，优先显示通用与国际来源。",
+        "en": "Not tied to any national education system; prefers general and international sources."
+      },
+      "systems_included": [
+        "International/Global"
+      ]
+    },
+    {
+      "id": "china",
+      "legacy_ids": [
+        "cn-campus"
+      ],
+      "label": {
+        "zh": "中国高校环境",
+        "en": "China (university context)"
+      },
+      "description": {
+        "zh": "中国大陆高校的常见入口，例如学院官网、大创项目、国内博物馆与媒体报道。",
+        "en": "Common entry points in mainland Chinese universities, such as department sites, undergraduate innovation programmes, and Chinese museums and media."
+      },
+      "systems_included": [
+        "China"
+      ]
+    },
+    {
+      "id": "uk",
+      "label": {
+        "zh": "英国",
+        "en": "United Kingdom"
+      },
+      "description": {
+        "zh": "英国的大学、博物馆与专业机构来源，例如 Prospects、V&A、IPEM、牛津 CEBM。英国有自己的本科科研与升学体系，不代表其他英语国家。",
+        "en": "UK universities, museums and professional bodies, such as Prospects, the V&A, IPEM and Oxford CEBM. The UK has its own undergraduate research and education system and does not stand for other English-speaking countries."
+      },
+      "systems_included": [
+        "UK"
+      ]
+    },
+    {
+      "id": "switzerland",
+      "label": {
+        "zh": "瑞士（ETH Zurich 等）",
+        "en": "Switzerland (ETH Zurich etc.)"
+      },
+      "description": {
+        "zh": "瑞士高校来源，例如 ETH Zurich 辅具技术挑战课程。瑞士的学制与语言环境和英国不同。",
+        "en": "Swiss university sources, such as ETH Zurich’s Assistive Technology Challenge. Switzerland’s degree structure and language context differ from the UK."
+      },
+      "systems_included": [
+        "Switzerland (ETH Zurich)"
+      ]
+    },
+    {
+      "id": "france",
+      "label": {
+        "zh": "法国",
+        "en": "France"
+      },
+      "description": {
+        "zh": "法国来源，例如 FizziQ 手机生物力学实验。",
+        "en": "French sources, such as FizziQ smartphone biomechanics experiments."
+      },
+      "systems_included": [
+        "France"
+      ]
+    },
+    {
+      "id": "united-states",
+      "legacy_ids": [
+        "us-reference"
+      ],
+      "label": {
+        "zh": "美国",
+        "en": "United States"
+      },
+      "description": {
+        "zh": "美国来源，例如 MIT、UIUC 本科生科研指南、O*NET。O*NET 是美国职业分类，不是其他国家的招聘清单。",
+        "en": "US sources, such as MIT, UIUC undergraduate research guides and O*NET. O*NET is a US occupational taxonomy, not a job list for other countries."
+      },
+      "systems_included": [
+        "United States"
+      ]
+    }
+  ],
+  "legacy_region_mapping": {
+    "cn-campus": "china",
+    "en-non-us": {
+      "maps_to_choices": [
+        "uk",
+        "switzerland",
+        "france"
+      ],
+      "note": "v4 lumped non-US English sources under en-non-us. v4.1 keeps old links working by showing these three as separate choices instead of one bucket."
+    },
+    "global": "global",
+    "us-reference": "united-states"
+  },
+  "explore_other_regions": {
+    "label": {
+      "zh": "看看其他地区的同类入口",
+      "en": "Explore other regions"
+    },
+    "behavior": {
+      "zh": "在任何地区视图下都显示此入口，点开后列出其他地区的同类来源与入口说明；选择某个地区不会隐藏其他地区的内容。",
+      "en": "Shown in every region view; opens the equivalent sources and entry notes from other regions. Choosing a region never hides content from other regions."
+    },
+    "anti_filter_bubble_rule": {
+      "zh": "地区只调整排序，不删除来源；每张卡至少保留一个其他国家/体系的来源可见。",
+      "en": "Region only reorders sources and never removes them; every card keeps at least one source from another country/system visible where available."
+    }
+  },
+  "cards": [
+    {
+      "order": 1,
+      "concept_id": "humanities-museum-label",
+      "card_id": "v41-humanities-museum-label",
+      "is_new_in_v41": true,
+      "category": "humanities_design",
+      "domain_cluster": "museum_writing_humanities",
+      "rehab_gait_prosthesis_or_coding": false,
+      "pool": "starter",
+      "has_practice": true,
+      "non_stem_friendly": true,
+      "default_first_card": true,
+      "question": {
+        "zh": "博物馆墙上那块小小的展签，为什么常常比课本更容易让人看懂一件东西？",
+        "en": "Why is the small label next to a museum object often easier to understand than a textbook paragraph?"
+      },
+      "why_worth_looking": {
+        "zh": "展签只有几十个字，却要让站着、周围很吵、第一次看到这件东西的人愿意多看一眼。写展签的人一直在研究：怎么把专业的话换成普通人一眼能懂的话。这件事和你的专业无关——历史、文学、语言、设计、理科都用得上。",
+        "en": "A label has only a few dozen words, yet it has to make someone who is standing, surrounded by noise, and seeing the object for the first time want to look closer. Label writers keep working out how to turn expert language into words anyone can grasp at a glance. It has nothing to do with your major — history, literature, languages, design and science all use it."
+      },
+      "search_terms": {
+        "zh": [
+          "展签撰写",
+          "博物馆教育",
+          "展览阐释",
+          "通俗写作"
+        ],
+        "en": [
+          "museum label writing",
+          "gallery text",
+          "museum interpretation",
+          "plain language writing"
+        ]
+      },
+      "practice": {
+        "quick_3min": {
+          "zh": "在手机备忘录里写一句你身边某样东西的“展签”，不超过 30 字，句子里要有“谁在做什么”。例如：桌上的台灯、宿舍的门、食堂的托盘都可以。",
+          "en": "In your phone notes, write a one-sentence \"label\" of 30 words or fewer for something near you, and make sure it says who does what. A desk lamp, a dorm door or a cafeteria tray all work."
+        },
+        "deep_15min": {
+          "zh": "读湖南省博物馆指南第 1 条或 V&A 的第 1、2、4 条，把刚才那句改一次，然后拿给一位朋友看，只问：“你脑海里出现了什么画面？”",
+          "en": "Read tip 1 of the Hunan Museum guide or tips 1, 2 and 4 from the V&A, revise your sentence once, then show it to a friend and ask only: \"What did you picture?\""
+        }
+      },
+      "caveat": {
+        "zh": "两份来源都是博物馆公开的展签写作指南（原理解释/写作指南），不是某一块具体展签的案例。",
+        "en": "Both sources are public museum guides to writing labels (mechanism/writing guides), not case studies of one specific label."
+      },
+      "sources": [
+        {
+          "url": "https://www.hnmuseum.com/zh-hans/aboutus/%E5%A6%82%E4%BD%95%E4%B8%BA%E4%BA%B2%E5%AD%90%E8%A7%82%E4%BC%97%E6%92%B0%E5%86%99%E5%B1%95%E7%AD%BE",
+          "source_name": "湖南省博物馆官网",
+          "source_language": "zh",
+          "access_status": "open_no_login",
+          "source_role": "mechanism",
+          "semantic_role": "mechanism",
+          "source_role_label": {
+            "zh": "原理解释 / 参考指南：解释背后的科学、设计或制度机制，或提供方法指南",
+            "en": "Mechanism / guide: explains the underlying science, design or institutional mechanism, or gives a how-to guide"
+          },
+          "role_note": {
+            "zh": "写作指南：2025-11-06 发布的亲子展签写作小窍门，第 1 条给出前后对比：“该展品体现了早期美索不达米亚的农业经济” → “几千年前，美索不达米亚的农民用这个工具种庄稼。”",
+            "en": "Writing guide: family-label tips published 2025-11-06; tip 1 contrasts jargon with plain wording."
+          },
+          "where_to_look_first": {
+            "zh": "直接看第 1 条“简化语言，但不过度简化”的前后句对比。",
+            "en": "Look at tip 1 and its before/after example."
+          },
+          "region_scope": "cn-campus",
+          "country_or_system": "China (Hunan Museum)",
+          "role": "primary_zh",
+          "verified_date": "2026-12-25",
+          "verification_method": "curl",
+          "verification_status": "HTTP 200 (one transient status 000, retry 200)",
+          "verification_note": "2025-11-06；“简化语言，但不过度简化”前后对比",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】不要写“该展品体现了早期美索不达米亚的农业经济”，而要写“几千年前，美索不达米亚的农民用这个工具种庄稼”。",
+            "en": "[Offline summary] Instead of \"This exhibit embodies the agricultural economy of early Mesopotamia\", write \"Thousands of years ago, farmers in Mesopotamia used this tool to grow crops\"."
+          }
+        },
+        {
+          "url": "https://www.vam.ac.uk/blog/museum-life/getting-it-write",
+          "source_name": "Victoria and Albert Museum (V&A, UK)",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "source_role": "mechanism",
+          "semantic_role": "mechanism",
+          "source_role_label": {
+            "zh": "原理解释 / 参考指南：解释背后的科学、设计或制度机制，或提供方法指南",
+            "en": "Mechanism / guide: explains the underlying science, design or institutional mechanism, or gives a how-to guide"
+          },
+          "role_note": {
+            "zh": "写作指南：英国 V&A 解说团队 2019-11-26 公开的展厅文字写作十条，说明展签通常是站着读、周围嘈杂。",
+            "en": "Writing guide: the V&A Interpretation team’s ten gallery-text tips (26 Nov 2019), noting labels are read standing up amid noise."
+          },
+          "where_to_look_first": {
+            "zh": "先看编号 1、2、4 条。",
+            "en": "Scan tips 1, 2 and 4."
+          },
+          "region_scope": "uk",
+          "country_or_system": "UK (V&A)",
+          "role": "primary_en",
+          "verified_date": "2026-12-25",
+          "verification_method": "WebFetch (curl got HTTP 202 empty body)",
+          "verification_status": "WebFetch returned full article",
+          "verification_note": "Bryony Shepherd, November 26, 2019; ten top tips; \"1. Know your audience\"",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】V&A 提醒：展签是站着读的，周围有噪音和人群，所以要短、要像说话一样写。",
+            "en": "[Offline summary] The V&A notes that labels are read standing up, amid noise and crowds, so they should be short and written as people speak."
+          }
+        }
+      ],
+      "related_path_id": "v4-path-nonstem-museum-label",
+      "starter_rotation_rank": 1
+    },
+    {
+      "order": 2,
+      "concept_id": "language-semantic-shift",
+      "card_id": "v41-language-meaning-shift",
+      "is_new_in_v41": true,
+      "category": "humanities_design",
+      "domain_cluster": "language_linguistics",
+      "rehab_gait_prosthesis_or_coding": false,
+      "pool": "starter",
+      "has_practice": true,
+      "non_stem_friendly": true,
+      "question": {
+        "zh": "“乖”原来是“违反、背离”的意思，怎么变成了夸孩子“听话”？",
+        "en": "How did \"blackberry\", long just the name of a fruit, come to mean a phone?"
+      },
+      "why_worth_looking": {
+        "zh": "词的意思会随时间改变，语言学把这叫作“语义变化”。北京晚报的文章梳理了“乖”从“违反、背离”到“听话、伶俐”的变化；英国的研究团队则用网页档案追踪 “blackberry”“cloud” 等词在 1996–2013 年间用法的变化。你每天说的话里，就藏着这样的历史。",
+        "en": "Word meanings change over time — linguists call this \"semantic change\". A Beijing Evening News article traces how the Chinese character 乖 moved from \"contrary, disobedient\" to \"well-behaved, clever\"; a UK research team used web archives to track how words like \"blackberry\" and \"cloud\" changed use between 1996 and 2013. The words you use every day carry this kind of history."
+      },
+      "question_note": {
+        "zh": "中文版以“乖”为入口，英文版以 “blackberry” 为入口；两边都附上另一种语言的来源，方便跨语言探索。",
+        "en": "The Chinese card opens with 乖 and the English card with \"blackberry\"; both link sources in the other language for cross-language exploration."
+      },
+      "search_terms": {
+        "zh": [
+          "词义演变",
+          "语义变化",
+          "乖 古今意义",
+          "方言 词汇"
+        ],
+        "en": [
+          "semantic change",
+          "historical linguistics",
+          "word meaning change",
+          "blackberry cloud semantic shift"
+        ]
+      },
+      "practice": {
+        "quick_3min": {
+          "zh": "想一个你和父母或爷爷奶奶用法不一样的词（方言、网络用语都可以），在备忘录写下：我说的意思、他们说的意思。",
+          "en": "Think of one word you use differently from your parents or grandparents (dialect or slang counts). In your notes, write: what it means to me / what it means to them."
+        },
+        "deep_15min": {
+          "zh": "问一位家人或同学：“有哪个词，你小时候的意思和现在不一样？”把回答记下来，再上网搜“这个词 + 词义演变”，看能不能找到解释。",
+          "en": "Ask a family member or classmate: \"Is there a word that meant something different when you were young?\" Note the answer, then search \"that word + meaning change\" to see if you can find an explanation."
+        }
+      },
+      "caveat": {
+        "zh": "“乖”的演变时间学界有不同看法，北京晚报文章本身也提到王力先生与《汉语大词典》的不同观点；本卡只说它的意思发生了很大变化，不给出唯一的年代结论。",
+        "en": "Scholars differ on when 乖 gained its newer sense; the Beijing Evening News article itself notes differing views. This card only says its meaning changed substantially, without claiming a single date."
+      },
+      "sources": [
+        {
+          "url": "https://finance.sina.com.cn/jjxw/2023-08-07/doc-imzfkcmt5743219.shtml",
+          "source_name": "北京晚报《“乖”是怎么“变乖”的》（新浪财经转载）",
+          "source_language": "zh",
+          "access_status": "open_no_login",
+          "source_role": "direct_case",
+          "semantic_role": "direct_case",
+          "source_role_label": {
+            "zh": "直接案例：直接记录本卡所说的那个真实案例/研究",
+            "en": "Direct case: directly documents the specific case or study this card talks about"
+          },
+          "role_note": {
+            "zh": "直接案例：2023-08-07 文章，讲“乖”从“违反、背离”变为“听话、伶俐”，并梳理历代用法。",
+            "en": "Direct case: 7 Aug 2023 article tracing 乖 from \"contrary, disobedient\" to \"well-behaved, clever\", with historical usage."
+          },
+          "where_to_look_first": {
+            "zh": "先看第一段。",
+            "en": "Read the first paragraph."
+          },
+          "region_scope": "cn-campus",
+          "country_or_system": "China (北京晚报, republished by Sina)",
+          "role": "primary_zh",
+          "verified_date": "2026-12-25",
+          "verification_method": "curl",
+          "verification_status": "HTTP 200 (redirects to Sina mobile article page)",
+          "verification_note": "转载北京晚报 2023-08-07《“乖”是怎么“变乖”的》：从“违反、背离”变为“听话、伶俐”"
+        },
+        {
+          "url": "https://www.turing.ac.uk/blog/clouds-and-blackberries-how-web-archives-can-help-us-track-changing-meaning-words",
+          "source_name": "The Alan Turing Institute (UK), with the British Library UK Web Archive team",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "source_role": "direct_case",
+          "semantic_role": "direct_case",
+          "source_role_label": {
+            "zh": "直接案例：直接记录本卡所说的那个真实案例/研究",
+            "en": "Direct case: directly documents the specific case or study this card talks about"
+          },
+          "role_note": {
+            "zh": "直接案例：2021-10-15 文章，以 “blackberry”（水果 → 手机品牌）和 “cloud”（云计算）为例解释语义变化，并介绍基于英国网页档案的 DUKweb 资源。",
+            "en": "Direct case: 15 Oct 2021 article using \"blackberry\" (fruit → phone brand) and \"cloud\" (cloud computing) to explain semantic change, and introducing DUKweb built from the UK Web Archive."
+          },
+          "where_to_look_first": {
+            "zh": "先看第一段。",
+            "en": "Read the first paragraph."
+          },
+          "region_scope": "uk",
+          "country_or_system": "UK (Alan Turing Institute + British Library UK Web Archive)",
+          "role": "primary_en",
+          "verified_date": "2026-12-25",
+          "verification_method": "WebFetch (curl got HTTP 403 bot-check)",
+          "verification_status": "WebFetch returned full article",
+          "verification_note": "15 Oct 2021; British Library UK Web Archive collaboration; \"blackberry\", \"cloud\"; semantic change"
+        },
+        {
+          "url": "https://paper.people.com.cn/rmlt/html/2024-07/31/content_26082898.htm",
+          "source_name": "人民论坛《汉语方言的代际传承与活态保护》",
+          "source_language": "zh",
+          "access_status": "open_no_login",
+          "source_role": "similar_case",
+          "semantic_role": "similar_case",
+          "source_role_label": {
+            "zh": "类似案例：真实但相邻的案例或课程，不是本卡具体案例的证明",
+            "en": "Similar case: a real adjacent case or course — not proof of the specific case on this card"
+          },
+          "role_note": {
+            "zh": "类似案例：2024-07-31 文章，讲汉语方言的传承与保护，提到中国语言资源保护工程已完成全国 1329 个汉语方言点和 429 个少数民族语言点的调查保存。它讲的是方言保护，不是某个词的词义变化。",
+            "en": "Similar case: 31 Jul 2024 article on passing down and protecting Chinese dialects, noting a national language-resource project that surveyed 1,329 dialect sites and 429 minority-language sites. It is about dialect preservation, not one word’s change of meaning."
+          },
+          "where_to_look_first": {
+            "zh": "先看摘要后关于语言资源保护工程的一段。",
+            "en": "Read the paragraph on the language resources protection project."
+          },
+          "region_scope": "cn-campus",
+          "country_or_system": "China (人民论坛)",
+          "role": "extension_zh",
+          "verified_date": "2026-12-25",
+          "verification_method": "curl",
+          "verification_status": "HTTP 200",
+          "verification_note": "人民论坛 2024年07月31日《汉语方言的代际传承与活态保护》；中国语言资源保护工程 1329 个汉语方言点、429 个少数民族语言点"
+        }
+      ],
+      "starter_rotation_rank": 2
+    },
+    {
+      "order": 3,
+      "concept_id": "opp-dorm-prototype",
+      "card_id": "v4-opp-dorm-prototype",
+      "replaces_legacy_topic": true,
+      "change_type": "重做（替换泛作品集教程，改用 MIT 宿舍洗衣机状态网页历史案例，给出手机可画的最小作品起点）",
+      "category": "opportunity",
+      "has_practice": true,
+      "non_stem_friendly": true,
+      "question": {
+        "zh": "怎样让同学少白跑四层楼？",
+        "en": "How could you save a dorm floor from walking down four flights of stairs for nothing?"
+      },
+      "why_worth_looking": {
+        "zh": "很多新生以为“作品”必须是一整套高大上系统；其实最容易让人记住的小作品，往往从解决宿舍或教学楼里一个真实的小麻烦开始。",
+        "en": "Many students think a 'portfolio project' has to be a massive app; in reality, the most memorable first projects often solve one annoying five-minute campus hassle."
+      },
+      "search_terms": {
+        "zh": [
+          "最小可行原型",
+          "校园痛点 小工具",
+          "界面草图 线框图"
+        ],
+        "en": [
+          "minimum viable prototype",
+          "campus utility student project",
+          "low-fidelity paper wireframe"
+        ]
+      },
+      "practice": {
+        "quick_3min": {
+          "zh": "拿纸或手机备忘录，只画两个状态：洗衣机（或自习室座位）“空闲”和“占用”，让一个赶时间的人 2 秒看懂。",
+          "en": "On paper or in your phone's notes app, sketch just two states—'free' and 'in use'—for a campus washer or study seat so someone in a rush understands in 2 seconds."
+        },
+        "deep_15min": {
+          "zh": "用手机备忘录画完一整页状态草图（时间、楼层、状态），拿给身边一位同学看，只问一个问题：“看到这一页，你现在会出门吗？”记下他的犹豫点。",
+          "en": "Sketch a one-screen status page in your phone notes (location, status, last updated time), show it to one classmate, and ask only: 'Looking at this, would you walk over right now?' Note what makes them hesitate."
+        }
+      },
+      "caveat": {
+        "zh": "MIT 宿舍洗衣机状态页为 2005 年发表的历史案例，旨在展示“小问题也能做成作品”的思路，不承诺原网站目前仍在线可用。",
+        "en": "The MIT dorm laundry status page is a historical case published in September 2005—included as a prototype inspiration, not a live service today."
+      },
+      "replacement_log": "Replaced generic Python portfolio tutorial (ehmatthes.github.io) with MIT News 2005 historical dorm laundry status page story so first-time builders have a tiny, concrete, non-code-first prototype to imitate.",
+      "sources": [
+        {
+          "url": "https://news.mit.edu/2005/only-at-mit-0914",
+          "source_name": "MIT News",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "where_to_look_first": {
+            "zh": "在文中搜索“laundry”或“four flights of stairs”，直接读学生把洗衣房空位做成网页的那两段。",
+            "en": "Search the page for 'laundry' or 'four flights of stairs' to read the two paragraphs on the dorm washer status page."
+          },
+          "region_scope": "us-reference",
+          "verified_date": "2026-12-25",
+          "verification_note": "Verified 2005-09-14 MIT News article ('Innovation is a hallmark of the Institute'): describes a student-built website showing whether a dorm washer is available before students carry laundry down four flights of stairs, still used years later.",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】2005 年 MIT 新闻记录了一位学生做的宿舍洗衣房网页：在抱衣服下四层楼之前，先看一眼有没有空闲洗衣机；这个极简小工具上线后被宿舍同学持续用了好几年。现在想一个你宿舍或教学楼里最常让人“白跑一趟”的场景。",
+            "en": "[Offline summary] A 2005 MIT News story documents a student-built dorm webpage showing whether a washing machine was free before carrying laundry down four flights of stairs—simple enough to stay in use for years. Prompt: What is the most common wasted trip on your campus?"
+          },
+          "role": "primary_both",
+          "source_role": "direct_case",
+          "semantic_role": "direct_case",
+          "source_role_label": {
+            "zh": "直接案例：直接记录本卡所说的那个真实案例/研究",
+            "en": "Direct case: directly documents the specific case or study this card talks about"
+          },
+          "role_note": {
+            "zh": "直接记录 2005 年报道的 Random Hall 宿舍洗衣房空位网页。",
+            "en": "Directly documents the Random Hall laundry-status website reported in 2005."
+          },
+          "country_or_system": "United States (MIT)",
+          "v41_reverification": {
+            "method": "curl",
+            "status": "HTTP 200",
+            "content_evidence": "Random Hall laundry: \"a Web site that informs students whether there is an available washer before they carry their laundry down four flights of stairs\"",
+            "date": "2026-12-25"
+          }
+        }
+      ],
+      "domain_cluster": "everyday_campus_making",
+      "rehab_gait_prosthesis_or_coding": false,
+      "pool": "starter",
+      "starter_rotation_rank": 3
+    },
+    {
+      "order": 4,
+      "concept_id": "design-norman-doors",
+      "card_id": "v41-design-norman-doors",
+      "is_new_in_v41": true,
+      "category": "humanities_design",
+      "domain_cluster": "everyday_design",
+      "rehab_gait_prosthesis_or_coding": false,
+      "pool": "starter",
+      "has_practice": true,
+      "non_stem_friendly": true,
+      "question": {
+        "zh": "一扇门让你推了却推不开，该怪你自己，还是怪门？",
+        "en": "When a door won’t open because you pushed instead of pulled, is it your fault or the door’s?"
+      },
+      "why_worth_looking": {
+        "zh": "设计师唐纳德·诺曼用门举例：人们用不明白一个简单的东西时，常常先怪自己。设计领域把这种让人搞不清该推还是该拉的门叫作“诺曼门”。门把手的形状、一块平板、一个“推/拉”小标示，都在悄悄告诉你该怎么用。留意这些，就是在学习设计、心理学和无障碍设计的交叉点。",
+        "en": "Don Norman used doors as an example: when people can’t work a simple thing, they often blame themselves. Designers call a door that leaves you unsure whether to push or pull a \"Norman door\". The shape of a handle, a flat plate, a tiny \"push/pull\" sign all quietly tell you what to do. Noticing them is a way into design, psychology and accessibility."
+      },
+      "search_terms": {
+        "zh": [
+          "诺曼门",
+          "设计心理学",
+          "示能 affordance",
+          "意符 signifier",
+          "无障碍设计"
+        ],
+        "en": [
+          "Norman door",
+          "design of everyday things",
+          "affordance",
+          "signifier",
+          "accessible design"
+        ]
+      },
+      "practice": {
+        "quick_3min": {
+          "zh": "今天经过 3 扇门时，先别看字，只看门上的五金件：是平板、横杆，还是突出的把手？猜一下该推还是该拉，再试。记下猜错的那一次。",
+          "en": "Next time you pass 3 doors, ignore any words and look only at the hardware: a flat plate, a bar, or a sticking-out handle? Guess push or pull, then try. Note any time you guessed wrong."
+        },
+        "deep_15min": {
+          "zh": "挑一扇你或别人经常用错的门，用手机拍下来（不要拍到别人的脸），写两句：① 它给了什么“提示”；② 如果只能改一处，你会改哪里。",
+          "en": "Pick a door that you or others often get wrong, photograph it on your phone (no faces), and write two lines: (1) what cue it gives; (2) the one thing you would change."
+        }
+      },
+      "caveat": {
+        "zh": "练习是本站设计的观察活动；来源分别解释诺曼门概念、引用诺曼关于“该怪谁”的观点，以及中文介绍诺曼的设计原则。",
+        "en": "The exercise is an observation designed by Outverge. The sources explain the Norman-door idea, quote Norman on who is at fault, and introduce Norman’s design principles in Chinese."
+      },
+      "sources": [
+        {
+          "url": "https://ixdf.org/literature/article/your-gateway-to-ux-design-norman-doors",
+          "source_name": "Interaction Design Foundation (IxDF)",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "source_role": "mechanism",
+          "semantic_role": "mechanism",
+          "source_role_label": {
+            "zh": "原理解释 / 参考指南：解释背后的科学、设计或制度机制，或提供方法指南",
+            "en": "Mechanism / guide: explains the underlying science, design or institutional mechanism, or gives a how-to guide"
+          },
+          "role_note": {
+            "zh": "原理解释：解释“诺曼门”，指出人们“该拉的时候推了（或反过来）”，平板提示推、突出的把手提示拉，并介绍“意符 signifier”。",
+            "en": "Mechanism: explains \"Norman doors\", the moment you \"pulled when you should have pushed (or vice versa)\", flush plates for pushing and protruding handles for pulling, and \"signifiers\"."
+          },
+          "where_to_look_first": {
+            "zh": "先看开头两段和 “Signifiers” 一节。",
+            "en": "Read the opening paragraphs and the \"Signifiers\" section."
+          },
+          "region_scope": "global",
+          "country_or_system": "International/Global (Interaction Design Foundation)",
+          "role": "primary_en",
+          "verified_date": "2026-12-25",
+          "verification_method": "curl (interaction-design.org URL redirects here)",
+          "verification_status": "HTTP 200 after 1 redirect",
+          "verification_note": "\"you’ve pulled when you should have pushed (or vice versa)\"; flush plates for pushing, protruding handles for pulling; signifiers"
+        },
+        {
+          "url": "https://www.cooperhewitt.org/2018/12/12/opening-the-door-for-accessible-design/",
+          "source_name": "Cooper Hewitt, Smithsonian Design Museum (US)",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "source_role": "mechanism",
+          "semantic_role": "mechanism",
+          "source_role_label": {
+            "zh": "原理解释 / 参考指南：解释背后的科学、设计或制度机制，或提供方法指南",
+            "en": "Mechanism / guide: explains the underlying science, design or institutional mechanism, or gives a how-to guide"
+          },
+          "role_note": {
+            "zh": "原理解释 + 馆藏实物：引用诺曼“该怪我，还是怪这个东西？”，介绍一个把圆门把手变成杠杆把手的无障碍配件。它讲的是门把手的可及性，不是推/拉混淆本身。",
+            "en": "Mechanism + museum object: quotes Norman’s \"Who is at fault: me or the thing?\" and presents an attachment that turns a round knob into a lever for accessibility. It is about handle accessibility, not push/pull confusion itself."
+          },
+          "where_to_look_first": {
+            "zh": "先看引用诺曼的那一段。",
+            "en": "Read the paragraph quoting Norman."
+          },
+          "region_scope": "us-reference",
+          "country_or_system": "United States (Cooper Hewitt, Smithsonian Design Museum)",
+          "role": "extension_en",
+          "verified_date": "2026-12-25",
+          "verification_method": "curl",
+          "verification_status": "HTTP 200",
+          "verification_note": "December 12, 2018; Norman quote \"Who is at fault: me or the thing?\"; Leveron door handle attachment"
+        },
+        {
+          "url": "https://www.biosmonthly.com/article/8400",
+          "source_name": "BIOS monthly（繁体中文）",
+          "source_language": "zh-Hant",
+          "access_status": "open_no_login",
+          "source_role": "mechanism",
+          "semantic_role": "mechanism",
+          "source_role_label": {
+            "zh": "原理解释 / 参考指南：解释背后的科学、设计或制度机制，或提供方法指南",
+            "en": "Mechanism / guide: explains the underlying science, design or institutional mechanism, or gives a how-to guide"
+          },
+          "role_note": {
+            "zh": "原理解释：2016-12-21 繁体中文文章，讲诺曼在书的第一章以“门”为例，并解释“预设用途”“指意”（如门上贴“推”或“拉”）。",
+            "en": "Mechanism: Traditional-Chinese article (21 Dec 2016) on Norman’s door example in chapter one, explaining affordances and signifiers such as \"push\"/\"pull\" signs."
+          },
+          "where_to_look_first": {
+            "zh": "先看讲透明玻璃门的那一段。",
+            "en": "Read the paragraph about the transparent glass door."
+          },
+          "region_scope": "global",
+          "country_or_system": "Taiwan (BIOS monthly, Traditional Chinese)",
+          "role": "primary_zh",
+          "verified_date": "2026-12-25",
+          "verification_method": "curl",
+          "verification_status": "HTTP 200",
+          "verification_note": "2016.12.21 繁体中文；诺曼以“门”为例；“预设用途”“指意”（推/拉标示）"
+        }
+      ],
+      "starter_rotation_rank": 4
+    },
+    {
+      "order": 5,
+      "concept_id": "cross-confounding",
+      "card_id": "v4-cross-confounding",
+      "replaces_legacy_topic": true,
+      "change_type": "改标题与例子（删去未兑现的“两种方式”，改为虚构图书馆/成绩练习并直指 Figure 1）",
+      "category": "cross_disciplinary",
+      "has_practice": true,
+      "non_stem_friendly": true,
+      "question": {
+        "zh": "常去图书馆的人期末分数更高，能直接推出“多去图书馆就会提分”吗？",
+        "en": "Students who visit the library more often get higher grades—does that prove sitting in the library raises your score?"
+      },
+      "why_worth_looking": {
+        "zh": "不管是看医学新闻、教育报告还是社媒热帖，“两个东西一起出现”经常被偷偷说成“一个导致了另一个”。学会找“第三个藏在背后的因素”，能立刻看穿大量误导结论。",
+        "en": "From health headlines to education studies, two things moving together are constantly sold as cause and effect. Spotting the hidden third factor protects you in every discipline."
+      },
+      "search_terms": {
+        "zh": [
+          "混杂因素",
+          "相关性与因果性",
+          "Catalog of Bias"
+        ],
+        "en": [
+          "confounding variable",
+          "correlation vs causation",
+          "Catalog of Bias confounding"
+        ]
+      },
+      "practice": {
+        "quick_3min": {
+          "zh": "针对上面这个虚构例子，想出至少 1 个“既让人更常去图书馆、又让人分数更高”的第三因素（比如学习动机、课余时间或选课难度）。",
+          "en": "For this fictional example, name at least 1 third factor that could independently drive both library visits and higher grades (e.g., motivation, free time, or course load)."
+        },
+        "deep_15min": {
+          "zh": "打开牛津循证医学中心的 Catalog of Bias，直接看 Figure 1（混杂因素三角关系图），把你刚想到的第三因素填进图里的“Confounder”位置，再找一条你最近在社媒看到的“研究称……”标题做同样检查。",
+          "en": "Open Oxford's Catalog of Bias, look straight at Figure 1, plug your third factor into the 'Confounder' box, and test one recent headline you saw online with the same triangle."
+        }
+      },
+      "caveat": {
+        "zh": "“常去图书馆与分数更高”是本站设计的虚构入门练习，不是真实统计调查结论。",
+        "en": "The library-and-grades scenario is a fictional warm-up exercise created for this card, not an empirical study."
+      },
+      "replacement_log": "Fixed misleading legacy title ('一项医学研究骗到你的两种方式') that promised two mechanisms while only teaching confounding. Replaced with a clearly labeled fictional exercise pointing directly to Figure 1.",
+      "sources": [
+        {
+          "url": "https://catalogofbias.org/biases/confounding/",
+          "source_name": "Catalogue of Bias (Centre for Evidence-Based Medicine, University of Oxford)",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "where_to_look_first": {
+            "zh": "直接看“Background”里的 Figure 1（展示 Confounder 如何同时连向 Exposure 和 Outcome）。",
+            "en": "Go straight to Figure 1 in 'Background' showing how a confounder links independently to both exposure and outcome."
+          },
+          "region_scope": "en-non-us",
+          "verified_date": "2026-12-25",
+          "verification_note": "Verified University of Oxford CEBM page: defines confounding as a distortion modifying an association between exposure and outcome because a third factor is independently associated with both; Figure 1 illustrates 'The principle of confounding'.",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】牛津大学 Catalog of Bias 的 Figure 1 画出了一个三角形：混杂因素（Confounder）同时指向“暴露/行为（如去图书馆）”和“结果（如高分）”。当第三因素同时影响两者时，行为和结果之间就会出现看似有关、实则未必有因果的假象。",
+            "en": "[Offline summary] Oxford's Catalog of Bias Figure 1 draws a triangle: a Confounder independently influences both the Exposure (e.g., library visits) and the Outcome (e.g., grades), creating an apparent association even when no direct cause exists."
+          },
+          "role": "primary_both",
+          "source_role": "mechanism",
+          "semantic_role": "mechanism",
+          "source_role_label": {
+            "zh": "原理解释 / 参考指南：解释背后的科学、设计或制度机制，或提供方法指南",
+            "en": "Mechanism / guide: explains the underlying science, design or institutional mechanism, or gives a how-to guide"
+          },
+          "role_note": {
+            "zh": "原理解释：牛津 CEBM 对“混杂”的定义与示意图。“图书馆与成绩”是本站设计的练习，不是该页面的案例。",
+            "en": "Mechanism: Oxford CEBM definition and diagram of confounding. The library–grades example is an Outverge exercise, not a case from this page."
+          },
+          "country_or_system": "UK (University of Oxford CEBM)",
+          "v41_reverification": {
+            "method": "WebFetch (curl got bot-check interstitial)",
+            "status": "WebFetch returned full article",
+            "content_evidence": "Oxford CEBM: definition of confounding; Figure 1",
+            "date": "2026-12-25"
+          }
+        }
+      ],
+      "domain_cluster": "social_science_critical_thinking",
+      "rehab_gait_prosthesis_or_coding": false,
+      "pool": "starter",
+      "starter_rotation_rank": 5
+    },
+    {
+      "order": 6,
+      "concept_id": "opp-email-lab",
+      "card_id": "v4-opp-email-lab",
+      "replaces_legacy_topic": false,
+      "change_type": "保留并修正（改“第一封短信”为“第一封邮件”；按有无本科科研项目制度做地区行动分流）",
+      "category": "opportunity",
+      "has_practice": true,
+      "non_stem_friendly": true,
+      "question": {
+        "zh": "等一下——本科生在读研之前，真的可以进实验室或课题组吗？",
+        "en": "Wait — can undergraduates actually join a research lab before graduate school?"
+      },
+      "why_worth_looking": {
+        "zh": "先知道“这件事对本科生是存在的”，再谈怎么联系。很多学生以为必须先发过论文、满绩点才配联系老师；其实老师先看的往往是你有没有真的看过他们在做什么。",
+        "en": "First learn that this option exists for undergraduates, then think about how to reach out. Many students assume they need publications or top grades first; often what matters more is whether you have actually looked at what the group does."
+      },
+      "search_terms": {
+        "zh": [
+          "本科生进组 邮件",
+          "套磁邮件 本科科研",
+          "课题组 项目介绍"
+        ],
+        "en": [
+          "cold email professor undergraduate research",
+          "how to join a university research lab",
+          "UROP undergraduate research"
+        ]
+      },
+      "practice": {
+        "quick_3min": {
+          "zh": "先不写邮件。打开手机浏览器，搜“你学校名字 + 学院 + 科研”或 “your university + undergraduate research”，看看有没有本科生参与的项目、大创或暑期科研介绍。找到 1 条就记下来；找不到也记一句“本校暂时没找到公开入口”。",
+          "en": "Don’t write an email yet. In your phone browser, search \"your university + undergraduate research\" (or your department + research projects) and see whether undergraduate projects, summer research or innovation programmes are listed. Note one if you find it; if not, note \"no public entry found yet\"."
+        },
+        "deep_15min": {
+          "zh": "找一位你本校老师的主页（找不到论文就看课题组项目介绍或课程简介），只写一封 5 句以内的邮件草稿留在备忘录里——今天不要求发送。",
+          "en": "Open one faculty member's page at your school (project summaries work fine if papers feel dense) and draft a 5-sentence email in your notes—no pressure to send it today."
+        },
+        "region_variants": {
+          "global": {
+            "zh": {
+              "label": "全球通用",
+              "steps": [
+                "先查学校是否已有官方本科科研/助研申请入口；如果没有，再从学院师资主页、公开课题简介或授课老师课后交流入手。",
+                "第一版只写草稿，不要求当天发出。"
+              ]
+            },
+            "en": {
+              "label": "Global",
+              "steps": [
+                "Check first if your university has a formal undergraduate research portal; if not, start from faculty project pages, public course syllabi, or office hours.",
+                "Draft only—no requirement to hit send today."
+              ]
+            }
+          },
+          "cn-campus": {
+            "zh": {
+              "label": "中文高校环境",
+              "steps": [
+                "多数中文高校没有统一的 UROP 入口，可优先看学院官网“师资队伍/课题组介绍”、大创（大学生创新创业训练计划）导师名单，或直接从本学期专业课老师的公开研究方向入手。"
+              ]
+            },
+            "en": {
+              "label": "CN Campus Context",
+              "steps": [
+                "Where no central UROP portal exists, look at department faculty directories, national/provincial undergrad innovation project (大创) advisor lists, or professors currently teaching your courses."
+              ]
+            }
+          },
+          "en-non-us": {
+            "zh": {
+              "label": "英联邦/欧洲高校环境",
+              "steps": [
+                "先搜本校是否有 UROP / Summer Research Studentship / Honours research project 入口；没有统一入口时，再用 5 句邮件联系导师或博士后。"
+              ]
+            },
+            "en": {
+              "label": "UK / EU / Commonwealth Campus",
+              "steps": [
+                "Search your university site for UROP, Summer Research Studentships, or dissertation supervisor lists first; if none apply, email a lecturer or postdoc with a specific question about their project page."
+              ]
+            }
+          }
+        }
+      },
+      "caveat": {
+        "zh": "来源指南来自美国伊利诺伊大学香槟分校（UIUC）工程学院，但其中“具体提及研究内容、简短礼貌、附件规范”的邮件原则全球通用；是否走官方项目入口因校而异。",
+        "en": "The source guide is from UIUC (US), though its core email habits—specificity, brevity, polite follow-up—travel well; formal application rules vary by university."
+      },
+      "sources": [
+        {
+          "url": "https://ursa.grainger.illinois.edu/emailing-professors/",
+          "source_name": "UIUC URSA (Undergraduate Research Support)",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "where_to_look_first": {
+            "zh": "先看“Crafting The Email”和“Email Formatting and Etiquette”两节，重点看第一段如何交代你为什么联系这位老师。",
+            "en": "Read 'Crafting The Email' and 'Email Formatting and Etiquette', focusing on how the opening lines connect your curiosity to the professor's work."
+          },
+          "region_scope": "us-reference",
+          "verified_date": "2026-12-25",
+          "verification_note": "Verified open UIUC URSA guide with sections: Crafting The Email, Email Attachments, Email Formatting and Etiquette, Timing of the Email, Expectations for Replies.",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】写给老师的第一封邮件只需四块：1) 简短自我介绍（年级与专业）；2) 一句具体说明你看过对方哪个项目/方向；3) 你想请教或参与的具体小问题；4) 礼貌结尾并附上简历（如有）。先写草稿，不要求马上发送。",
+            "en": "[Offline summary] A strong first email to a professor has 4 short parts: (1) who you are (year & major), (2) one specific line showing you read their project page or paper, (3) what you're curious to learn or help with, and (4) a polite close. Draft in notes first—no need to send immediately."
+          },
+          "role": "primary_both",
+          "source_role": "mechanism",
+          "semantic_role": "mechanism",
+          "source_role_label": {
+            "zh": "原理解释 / 参考指南：解释背后的科学、设计或制度机制，或提供方法指南",
+            "en": "Mechanism / guide: explains the underlying science, design or institutional mechanism, or gives a how-to guide"
+          },
+          "role_note": {
+            "zh": "方法指南：美国 UIUC 本科生科研邮件写法指南。",
+            "en": "How-to guide: UIUC undergraduate guide to emailing professors."
+          },
+          "country_or_system": "United States (UIUC)",
+          "v41_reverification": {
+            "method": "curl",
+            "status": "HTTP 200",
+            "content_evidence": "\"undergraduates are generally expected to send emails to the professors whose research they are interested in\"; template sections",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "url": "https://ursa.grainger.illinois.edu/undergrad-research-at-a-glance/",
+          "source_name": "UIUC Grainger URSA — Undergraduate Research At A Glance",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "source_role": "mechanism",
+          "semantic_role": "mechanism",
+          "source_role_label": {
+            "zh": "原理解释 / 参考指南：解释背后的科学、设计或制度机制，或提供方法指南",
+            "en": "Mechanism / guide: explains the underlying science, design or institutional mechanism, or gives a how-to guide"
+          },
+          "role_note": {
+            "zh": "制度说明：介绍本科生研究者日常做什么、每周大约投入多少时间（平均 6–8 小时），用来回答“本科生能不能做科研”。这是美国一所大学的情况，不代表其他国家。",
+            "en": "Institutional explainer: describes what undergraduate researchers do day to day and typical weekly time (average 6–8 hours); answers \"can undergraduates do research?\". It describes one US university, not other countries."
+          },
+          "where_to_look_first": {
+            "zh": "先看 “Daily Activities” 一段。",
+            "en": "Read the \"Daily Activities\" section."
+          },
+          "region_scope": "us-reference",
+          "country_or_system": "United States (UIUC)",
+          "role": "explainer_en",
+          "verified_date": "2026-12-25",
+          "verification_method": "curl",
+          "verification_status": "HTTP 200",
+          "verification_note": "\"The majority of undergraduate researchers assist in carrying out experiments, conducting literature reviews, and/or developing supporting code\"; average 6-8 h/week"
+        },
+        {
+          "url": "https://ursa.grainger.illinois.edu/where-to-look-for-research/",
+          "source_name": "UIUC Grainger URSA — Where to Look for Research",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "source_role": "mechanism",
+          "semantic_role": "mechanism",
+          "source_role_label": {
+            "zh": "原理解释 / 参考指南：解释背后的科学、设计或制度机制，或提供方法指南",
+            "en": "Mechanism / guide: explains the underlying science, design or institutional mechanism, or gives a how-to guide"
+          },
+          "role_note": {
+            "zh": "方法指南：建议从院系网站和课题组网站找研究方向，有的课题组会写明如何申请加入。",
+            "en": "How-to guide: suggests starting from department and lab-group websites; some groups list how to ask about joining."
+          },
+          "where_to_look_first": {
+            "zh": "先看 “Department Websites” 和 “Lab Group Websites”。",
+            "en": "Read \"Department Websites\" and \"Lab Group Websites\"."
+          },
+          "region_scope": "us-reference",
+          "country_or_system": "United States (UIUC)",
+          "role": "explainer_en",
+          "verified_date": "2026-12-25",
+          "verification_method": "curl",
+          "verification_status": "HTTP 200",
+          "verification_note": "Start from department website; lab group websites; some list instructions on how to join"
+        }
+      ],
+      "domain_cluster": "research_opportunity",
+      "rehab_gait_prosthesis_or_coding": false,
+      "pool": "starter",
+      "question_v4": {
+        "zh": "本科生怎么给陌生老师或课题组写第一封邮件，才不会像群发模板？",
+        "en": "How do you write your first email to a professor or lab so it doesn't read like a mass copy-paste?"
+      },
+      "one_step_earlier": {
+        "zh": "很多人从没听说过本科生可以参与科研。先回答这个：在不少大学，本科生可以给研究生或老师的项目帮忙，比如做实验、查文献、整理数据；美国 UIUC 的本科生科研介绍页就写到，多数本科生研究者是协助完成实验、做文献综述或编写辅助代码。各校机会差别很大，没有也不代表你不适合。然后再看怎么读懂一个课题组主页、怎么写一封礼貌的短信。",
+        "en": "Many students have never heard that undergraduates can take part in research. Start there: at many universities, undergraduates can help with a project run by graduate students or faculty — running experiments, reviewing literature, organising data. UIUC’s undergraduate research overview says most undergraduate researchers assist with experiments, literature reviews, or supporting code. Opportunities differ a lot between universities, and not having one does not mean you are unsuited. Only then look at how to read a lab page and write a short, respectful note."
+      },
+      "v41_change": "Item 9: question and intro now demystify that undergraduates can join research before showing how to email.",
+      "starter_rotation_rank": 6
+    },
+    {
+      "order": 7,
+      "concept_id": "design-transit-map",
+      "card_id": "v41-design-transit-map",
+      "is_new_in_v41": true,
+      "category": "humanities_design",
+      "domain_cluster": "information_design",
+      "rehab_gait_prosthesis_or_coding": false,
+      "pool": "starter",
+      "has_practice": true,
+      "non_stem_friendly": true,
+      "question": {
+        "zh": "地铁线路图为什么故意不按真实地理来画？",
+        "en": "Why do metro maps deliberately distort real geography?"
+      },
+      "why_worth_looking": {
+        "zh": "早期伦敦地铁图按真实地理位置画，市中心站点挤成一团。1931 年，工程绘图师哈里·贝克设计了一种示意图：他认为乘客更关心怎么从一站到另一站、在哪里换乘，而不太在乎地理是否精确。这种画法后来被世界许多城市的地铁图采用。它也有代价：不按比例，可能让人误判路程和时间。",
+        "en": "Early London Underground maps were laid out geographically, and central stations crowded together. In 1931 the draughtsman Harry Beck designed a diagram: he believed passengers cared more about getting from one station to another and where to change than about geographical accuracy. Many cities later adopted this approach. It has a cost: without scale, people can misjudge distance and time."
+      },
+      "search_terms": {
+        "zh": [
+          "哈里·贝克 伦敦地铁图",
+          "拓扑示意图",
+          "信息设计",
+          "地铁线路图 设计"
+        ],
+        "en": [
+          "Harry Beck tube map",
+          "schematic transit map",
+          "information design",
+          "topological map"
+        ]
+      },
+      "practice": {
+        "quick_3min": {
+          "zh": "打开你所在城市或学校附近的地铁/公交线路图（手机地图 App 或图片都行），找两个在图上看起来很近、实际走起来却很远的站，或反过来。截图并圈出来。",
+          "en": "Open a metro or bus map of your city or near campus (map app or image). Find two stops that look close on the map but are far apart in reality, or the reverse. Screenshot and circle them."
+        },
+        "deep_15min": {
+          "zh": "凭记忆画一张“从宿舍到教学楼”的路线示意图，只保留转弯、岔路和标志物，不按比例。拿给一位同学，问：“照这张图你能走到吗？”",
+          "en": "From memory, sketch a route diagram \"from my room to the classroom building\", keeping only turns, forks and landmarks, not to scale. Show a classmate and ask: \"Could you follow this?\""
+        }
+      },
+      "caveat": {
+        "zh": "如果你所在的地方没有地铁，用公交线路图、校园平面图或商场楼层图也可以完成练习。",
+        "en": "If you have no metro nearby, a bus map, campus plan or shopping-mall floor plan works for the exercise."
+      },
+      "sources": [
+        {
+          "url": "https://www.english-heritage.org.uk/visit/blue-plaques/harry-beck",
+          "source_name": "English Heritage (UK) — Blue Plaques",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "source_role": "direct_case",
+          "semantic_role": "direct_case",
+          "source_role_label": {
+            "zh": "直接案例：直接记录本卡所说的那个真实案例/研究",
+            "en": "Direct case: directly documents the specific case or study this card talks about"
+          },
+          "role_note": {
+            "zh": "直接案例：英国遗产委员会为哈里·贝克立的蓝色牌匾页面，写明他设计了伦敦地铁图，1933 年首次出版，最初因“过于革命”被拒绝，后来影响了全球许多地铁图。",
+            "en": "Direct case: English Heritage plaque page for Harry Beck, stating he designed the London Underground map, first published in 1933, initially rejected as too revolutionary, and later influential on metro maps worldwide."
+          },
+          "where_to_look_first": {
+            "zh": "先看牌匾说明下方的介绍文字。",
+            "en": "Read the description below the plaque details."
+          },
+          "region_scope": "uk",
+          "country_or_system": "UK (English Heritage)",
+          "role": "primary_en",
+          "verified_date": "2026-12-25",
+          "verification_method": "curl",
+          "verification_status": "HTTP 200",
+          "verification_note": "\"First published in 1933\"; initially rejected; influenced metro maps globally"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Harry_Beck",
+          "source_name": "Wikipedia (English)",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "source_role": "direct_case",
+          "semantic_role": "direct_case",
+          "source_role_label": {
+            "zh": "直接案例：直接记录本卡所说的那个真实案例/研究",
+            "en": "Direct case: directly documents the specific case or study this card talks about"
+          },
+          "role_note": {
+            "zh": "直接案例：介绍贝克的设计理念——乘客不关心地理精确度，更关心如何到达和换乘；1931 年方案最初被认为过于激进。",
+            "en": "Direct case: describes Beck’s idea that passengers were not concerned with geographical accuracy, and that his 1931 design was first considered too radical."
+          },
+          "where_to_look_first": {
+            "zh": "先看 “Beck’s concept” 一节。",
+            "en": "Read the \"Beck’s concept\" section."
+          },
+          "region_scope": "global",
+          "country_or_system": "International/Global (Wikipedia)",
+          "role": "extension_en",
+          "verified_date": "2026-12-25",
+          "verification_method": "curl",
+          "verification_status": "HTTP 200",
+          "verification_note": "Beck believed passengers \"were not concerned with geographical accuracy\"; electrical circuit diagram; rejected as too radical in 1931"
+        },
+        {
+          "url": "https://zh.wikipedia.org/wiki/%E5%80%AB%E6%95%A6%E5%9C%B0%E9%90%B5%E8%B7%AF%E7%B7%9A%E5%9C%96",
+          "source_name": "维基百科（中文）",
+          "source_language": "zh",
+          "access_status": "open_no_login",
+          "source_role": "direct_case",
+          "semantic_role": "direct_case",
+          "source_role_label": {
+            "zh": "直接案例：直接记录本卡所说的那个真实案例/研究",
+            "en": "Direct case: directly documents the specific case or study this card talks about"
+          },
+          "role_note": {
+            "zh": "直接案例：中文说明伦敦地铁路线图“不反映车站真实的地理状况”，车站距离与实际距离不成比例，也指出不依比例可能造成旅程和时间的误判。",
+            "en": "Direct case: Chinese article explaining that the Tube map does not reflect real geography and station spacing is not proportional, and that this can mislead visitors about distance and time."
+          },
+          "where_to_look_first": {
+            "zh": "先看开头第一段。",
+            "en": "Read the opening paragraph."
+          },
+          "region_scope": "global",
+          "country_or_system": "International/Global (Wikipedia, Chinese)",
+          "role": "primary_zh",
+          "verified_date": "2026-12-25",
+          "verification_method": "curl",
+          "verification_status": "HTTP 200",
+          "verification_note": "“不反映车站真实的地理状况”；“车站距离与实际距离不成比例关系”"
+        },
+        {
+          "url": "https://www.shobserver.com/sgh/detail?id=1728949",
+          "source_name": "上观新闻（来源：中国城市轨道交通协会《设计》）",
+          "source_language": "zh",
+          "access_status": "open_no_login",
+          "source_role": "similar_case",
+          "semantic_role": "similar_case",
+          "source_role_label": {
+            "zh": "类似案例：真实但相邻的案例或课程，不是本卡具体案例的证明",
+            "en": "Similar case: a real adjacent case or course — not proof of the specific case on this card"
+          },
+          "role_note": {
+            "zh": "类似案例：讲上海地铁线路图如何沿用这种示意图设计，例如人民广场—南京东路约 1.2 公里、野生动物园—新场近 5 公里，在图上的距离却相似。它讲的是上海，不是伦敦原图。",
+            "en": "Similar case: describes how the Shanghai metro map follows this schematic approach, e.g., People’s Square–East Nanjing Road (~1.2 km) and Wild Animal Park–Xinchang (~5 km) look similar in length on the map. It is about Shanghai, not the original London map."
+          },
+          "where_to_look_first": {
+            "zh": "先看 “STEP 3 施展‘空间魔法’：比例的扭曲”。",
+            "en": "Read the section on distorted proportions (\"STEP 3\")."
+          },
+          "region_scope": "cn-campus",
+          "country_or_system": "China (Shanghai; source credited to 中国城市轨道交通协会《设计》)",
+          "role": "china_example_zh",
+          "verified_date": "2026-12-25",
+          "verification_method": "curl",
+          "verification_status": "HTTP 200 (1 redirect)",
+          "verification_note": "上观新闻 2026-04-01；来源：中国城市轨道交通协会《设计》；上海地铁图比例扭曲：人民广场—南京东路约1.2公里 vs 野生动物园—新场近5公里，图示距离相似"
+        }
+      ],
+      "starter_rotation_rank": 7
+    },
+    {
+      "order": 8,
+      "concept_id": "cur-bioluminescent-fish",
+      "card_id": "v4-cur-bioluminescent-fish",
+      "replaces_legacy_topic": false,
+      "change_type": "保留并把摘要具体结论移到入口（核实 PLOS ONE 摘要：海鱼中 27 次独立演化发光，用于交流、捕食与繁殖，不暗示单一用途）",
+      "category": "pure_curiosity",
+      "has_practice": false,
+      "non_stem_friendly": true,
+      "question": {
+        "zh": "一项研究在海洋辐鳍鱼类中推断出 27 次独立演化出发光的事件——它们亮起来，都是为了同一件事吗？",
+        "en": "A study inferred 27 independent origins of bioluminescence among marine ray-finned fishes — are they all lighting up for the same reason?"
+      },
+      "why_worth_looking": {
+        "zh": "这项 2016 年的研究看的是海洋里的辐鳍鱼类，其中既有深海鱼类（如灯笼鱼、鮟鱇），也有近岸鱼类（如鲾、石首鱼）和珊瑚礁鱼类（如天竺鲷、松球鱼）。发光并不只发生在深海，也不只属于某一种鱼。",
+        "en": "This 2016 study looked at marine ray-finned fishes, including deep-sea groups (e.g., lanternfishes, anglerfishes), inshore groups (e.g., ponyfishes, croakers) and coral-reef groups (e.g., cardinalfishes, pineconefishes). Bioluminescence is not only a deep-sea phenomenon, and not the trick of a single species."
+      },
+      "caveat": {
+        "zh": "纯粹好奇卡：研究范围是海洋辐鳍鱼类（含深海、近岸和珊瑚礁栖息地），发现发光承担交流、捕食、繁殖等多种功能，不暗示所有发光都在解决同一问题。",
+        "en": "Pure curiosity card: the study covers marine ray-finned fishes (deep-sea, inshore and coral-reef habitats) and notes uses in communication, feeding and reproduction; it does not imply all bioluminescence solves the same problem."
+      },
+      "sources": [
+        {
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0155154",
+          "source_name": "PLOS ONE (Davis, Sparks & Smith, 2016)",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "where_to_look_first": {
+            "zh": "直接读“Abstract”全段（不到 180 词），注意 80% 海洋比例、27 次独立演化，以及交流/捕食/繁殖三种用途。",
+            "en": "Read just the 'Abstract' (under 180 words) for the 27 independent evolutionary events and the roles in communication, feeding, and reproduction."
+          },
+          "region_scope": "global",
+          "verified_date": "2026-12-25",
+          "verification_note": "Verified open-access PLOS ONE paper (June 8, 2016): Abstract explicitly states 'We recover 27 independent evolutionary events of bioluminescence, all among marine fish lineages' and cites communication, feeding, and reproduction.",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】2016 年 PLOS ONE 论文分析辐鳍鱼类演化树，发现海鱼独立演化出生物发光至少 27 次（占已知后生动物发光属的 80% 都在海洋里）。不同鱼类发光的用途并不相同：有的用于同伴交流、有的用于捕食诱饵、有的用于繁殖求偶，而且用于交流的支系物种多样性尤为突出。",
+            "en": "[Offline summary] Davis et al. (2016, PLOS ONE) recovered 27 independent evolutions of bioluminescence across marine ray-finned fishes—used variously for communication, feeding, and reproduction, with notably high species richness in lineages using light for communication."
+          },
+          "role": "primary_both",
+          "source_role": "direct_case",
+          "semantic_role": "direct_case",
+          "source_role_label": {
+            "zh": "直接案例：直接记录本卡所说的那个真实案例/研究",
+            "en": "Direct case: directly documents the specific case or study this card talks about"
+          },
+          "role_note": {
+            "zh": "直接记录本卡所说的研究：海洋辐鳍鱼类中 27 次独立演化出发光。",
+            "en": "Directly documents the study on this card: 27 independent origins of bioluminescence among marine ray-finned fishes."
+          },
+          "country_or_system": "International/Global (PLOS, US publisher)",
+          "v41_reverification": {
+            "method": "curl",
+            "status": "HTTP 200",
+            "content_evidence": "\"Repeated and Widespread Evolution of Bioluminescence in Marine Fishes\"; 27 independent events; deep-sea, inshore, coral reef habitats",
+            "date": "2026-12-25"
+          }
+        }
+      ],
+      "domain_cluster": "marine_biology",
+      "rehab_gait_prosthesis_or_coding": false,
+      "pool": "starter",
+      "question_v4": {
+        "zh": "这项研究在海鱼中推断出了 27 次独立演化发光的事件——它们亮起来，都是为了同一件事吗？",
+        "en": "Marine fishes evolved bioluminescence independently at least 27 times—are they all lighting up for the same reason?"
+      },
+      "why_worth_looking_v4": {
+        "zh": "在漆黑的海洋里，自己发光不是某一条鱼的偶然绝技，而是被不同鱼类支系一次又一次“重新发明”出来的工具——用来交流、捕食，也用来寻找伴侣。",
+        "en": "Making your own light in the ocean wasn't a one-off evolutionary fluke—different marine fish lineages reinvented it over and over for communication, feeding, and reproduction."
+      },
+      "scope_note": {
+        "zh": "范围限定：结论针对“海洋辐鳍鱼类”，包括深海、近岸和珊瑚礁栖息地。论文摘要写“推断出 27 次独立演化事件”，结果部分写“至少 27 次”。不要扩大成“所有海鱼”，也不要缩小成“只有深海鱼”。论文提到发光可用于交流、捕食和繁殖。",
+        "en": "Scope: the conclusion concerns marine ray-finned fishes across deep-sea, inshore and coral-reef habitats. The abstract says the study recovered 27 independent evolutionary events; the results say \"at least 27 times\". Do not generalise to \"all sea fish\" or narrow it to \"only deep-sea fish\". The paper mentions communication, feeding and reproduction as uses."
+      },
+      "v41_change": "Reviewer flag 4: wording tightened to the study’s actual scope (marine ray-finned fishes across deep-sea, inshore and reef habitats).",
+      "starter_rotation_rank": 8
+    },
+    {
+      "order": 9,
+      "concept_id": "opp-opensource-first",
+      "card_id": "v4-opp-opensource-first",
+      "replaces_legacy_topic": false,
+      "change_type": "保留并本地化（中文直达简体中文指南；练习改为用手机给刚体验过的 Outverge 写三行反馈，无需 GitHub 账号）",
+      "category": "opportunity",
+      "has_practice": true,
+      "non_stem_friendly": true,
+      "question": {
+        "zh": "等一下——一行代码都不写，也能参与开源项目吗？",
+        "en": "Wait — can you contribute to an open-source project without writing a single line of code?"
+      },
+      "why_worth_looking": {
+        "zh": "开源项目最缺的往往不是炫技代码，而是有人把卡住新手的地方、模糊的说明或出错的步骤如实写清楚。",
+        "en": "Open-source projects rarely suffer from too many clear bug reports, readable guides, or thoughtful translations—first-time users spot friction that maintainers no longer notice."
+      },
+      "search_terms": {
+        "zh": [
+          "开源 非代码贡献",
+          "文档改进 开源",
+          "问题反馈 复现步骤"
+        ],
+        "en": [
+          "non-code open source contribution",
+          "good first issue documentation",
+          "how to write a bug report"
+        ]
+      },
+      "practice": {
+        "quick_3min": {
+          "zh": "在刚才浏览 Outverge 的过程中，挑一处让你停顿或没看懂的地方，用手机备忘录记下来。",
+          "en": "Pick one spot in Outverge you just used where you paused or felt unsure, and jot it down in your phone notes."
+        },
+        "deep_15min": {
+          "zh": "把那处体验改写成标准三行反馈：① 我做了什么操作；② 我原本预期看到什么；③ 实际发生了什么。无需 GitHub 账号，也不强制公开提交。",
+          "en": "Rewrite that moment into a 3-line issue draft: (1) What I did, (2) What I expected, (3) What actually happened. No GitHub account or public submission required."
+        }
+      },
+      "caveat": {
+        "zh": "这份练习只在本地帮你熟悉开源协作的表达方式，不需要注册账号或公开发布。",
+        "en": "This exercise works completely offline in your notes—no account creation or public posting is required."
+      },
+      "sources": [
+        {
+          "url": "https://opensource.guide/zh-hans/how-to-contribute/",
+          "source_name": "Open Source Guides（简体中文版）",
+          "source_language": "zh",
+          "access_status": "open_no_login",
+          "where_to_look_first": {
+            "zh": "直接滑到“贡献意味着什么”→“你不具备编码的能力”，看看策划活动、设计、写作和整理分别能做什么。",
+            "en": "Scroll to '贡献意味着什么' → '你不具备编码的能力' for non-code contribution examples."
+          },
+          "region_scope": "global",
+          "verified_date": "2026-12-25",
+          "verification_note": "Verified Simplified Chinese Open Source Guide with sections: '贡献意味着什么', '你不具备编码的能力', '是否热衷于规划事件？', '是否偏向于设计？', '你是否热衷于写作？', '你喜欢组织活动吗？'.",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】Open Source Guides 明确指出：开源贡献远不止写代码，还包括写文档、翻译、整理问题、设计界面、策划活动与测试复现。一条清楚写明“操作 / 预期 / 实际”的三行反馈，就是标准的第一次开源贡献。",
+            "en": "[Offline summary] Open Source Guides highlights that contributions include writing, design, event planning, organizing, and testing—not just coding. A clear 3-line report (Action / Expected / Actual) is a real first contribution."
+          },
+          "role": "primary_zh",
+          "source_role": "mechanism",
+          "semantic_role": "mechanism",
+          "source_role_label": {
+            "zh": "原理解释 / 参考指南：解释背后的科学、设计或制度机制，或提供方法指南",
+            "en": "Mechanism / guide: explains the underlying science, design or institutional mechanism, or gives a how-to guide"
+          },
+          "role_note": {
+            "zh": "方法指南：开源贡献方式说明，明确写“为开源做贡献不必提交代码”。",
+            "en": "Guide: explains ways to contribute, explicitly saying contributing does not require code."
+          },
+          "country_or_system": "International/Global",
+          "v41_reverification": {
+            "method": "curl",
+            "status": "HTTP 200",
+            "content_evidence": "“你不具备编码的能力”；文档、翻译、设计、活动",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "url": "https://opensource.guide/how-to-contribute/",
+          "source_name": "Open Source Guides (GitHub)",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "where_to_look_first": {
+            "zh": "直接看“What it means to contribute”下的“You don’t have to contribute code”。",
+            "en": "Jump to 'What it means to contribute' → 'You don’t have to contribute code' (planning events, design, writing, organizing)."
+          },
+          "region_scope": "global",
+          "verified_date": "2026-12-25",
+          "verification_note": "Verified English Open Source Guide with sections: 'You don’t have to contribute code', 'Do you like planning events?', 'Do you like to design?', 'Do you like to write?', 'Do you like organizing?'.",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】英文原版开源指南专门列出了非代码贡献路径：活动策划、界面设计、文档写作与社区整理。",
+            "en": "[Offline summary] The English Open Source Guide devotes dedicated subsections to non-code contributions: planning events, designing, writing, and organizing."
+          },
+          "role": "primary_en",
+          "source_role": "mechanism",
+          "semantic_role": "mechanism",
+          "source_role_label": {
+            "zh": "原理解释 / 参考指南：解释背后的科学、设计或制度机制，或提供方法指南",
+            "en": "Mechanism / guide: explains the underlying science, design or institutional mechanism, or gives a how-to guide"
+          },
+          "role_note": {
+            "zh": "方法指南：开源贡献方式说明，明确写 “You don’t have to contribute code”。",
+            "en": "Guide: explains ways to contribute, explicitly saying \"You don’t have to contribute code\"."
+          },
+          "country_or_system": "International/Global",
+          "v41_reverification": {
+            "method": "curl",
+            "status": "HTTP 200",
+            "content_evidence": "\"You don’t have to contribute code\"; documentation, translation, design, events, organizing",
+            "date": "2026-12-25"
+          }
+        }
+      ],
+      "domain_cluster": "open_collaboration_noncode",
+      "rehab_gait_prosthesis_or_coding": false,
+      "pool": "starter",
+      "question_v4": {
+        "zh": "不会写代码，也能给开源项目做出真正有用的第一次贡献吗？",
+        "en": "Can you make a genuinely useful first open-source contribution without writing a single line of code?"
+      },
+      "one_step_earlier": {
+        "zh": "很多人一听“开源”就以为那是程序员的圈子。先回答这个：开源项目公开协作，贡献不只是代码。Open Source Guides 专门有一节说“为开源做贡献不必提交代码”，并列出写文档、翻译、改错别字、设计、整理问题、组织活动、回答新手提问等做法。然后再看从哪里找到适合新手的项目。",
+        "en": "Many people hear \"open source\" and assume it is only for programmers. Start there: open-source projects are built in the open, and contributions are not only code. Open Source Guides has a section saying \"You don’t have to contribute code\", listing documentation, translation, design, organising issues, planning events and answering newcomers’ questions. Only then look at where to find beginner-friendly projects."
+      },
+      "non_code_contribution_examples": {
+        "zh": [
+          "改进文档或补一句说明",
+          "改正错别字",
+          "把文档翻译成你熟悉的语言",
+          "按步骤复现一个 bug，并写清“我做了什么、预期什么、实际发生什么”",
+          "从新手或无障碍使用的角度指出看不懂、点不到的地方",
+          "设计或整理界面、活动与社区讨论"
+        ],
+        "en": [
+          "Improve documentation or add one clarifying sentence",
+          "Fix typos",
+          "Translate documentation into a language you know",
+          "Reproduce a bug step by step and write what you did, what you expected, and what happened",
+          "Point out, as a newcomer or accessibility user, what is confusing or hard to reach",
+          "Design, or help organise interfaces, events and community discussions"
+        ]
+      },
+      "non_code_contribution_examples_note": {
+        "zh": "其中“文档、翻译、设计、整理问题、组织活动、回答提问”直接来自 Open Source Guides；“复现 bug”“无障碍角度”是本站补充的新手友好做法，属于本站设计的练习。",
+        "en": "\"Documentation, translation, design, organising issues, events, answering questions\" come directly from Open Source Guides; \"reproducing a bug\" and \"accessibility angle\" are beginner-friendly additions designed by Outverge (site exercise)."
+      },
+      "v41_change": "Item 9: question and intro now demystify non-code contribution before showing where to look.",
+      "starter_rotation_rank": 9
+    },
+    {
+      "order": 10,
+      "concept_id": "cross-fourier-sound",
+      "card_id": "v4-cross-fourier-sound",
+      "replaces_legacy_topic": false,
+      "change_type": "保留并本地化（中文直达简体交互版；标注可静音观察并指明具体播放按钮位置）",
+      "category": "cross_disciplinary",
+      "has_practice": true,
+      "non_stem_friendly": true,
+      "question": {
+        "zh": "把声音里的高频部分关掉以后，你还能认出原来的声音吗？",
+        "en": "If you switch off the high frequencies in a sound, can you still recognize what it is?"
+      },
+      "why_worth_looking": {
+        "zh": "傅里叶变换在教材里往往是一页密密麻麻的积分公式，但它干的事其实特别直观：把一条乱七八糟的波，拆成几个不同快慢的纯音（正弦波）。",
+        "en": "Textbooks introduce Fourier transforms as a wall of integrals, yet the core idea is something your ears already do: splitting one messy wave into simpler pure tones."
+      },
+      "search_terms": {
+        "zh": [
+          "傅里叶变换 交互可视化",
+          "频域 时域 声音滤波",
+          "JPEG 频域压缩"
+        ],
+        "en": [
+          "interactive Fourier transform",
+          "frequency domain sound filter",
+          "JPEG high frequency compression"
+        ]
+      },
+      "practice": {
+        "quick_3min": {
+          "zh": "打开交互页的“傅里叶变换是什么”一节，依次点击“播放整个波形”和“播放高频成分”（在安静场合可静音直接观察上方波形叠加动画）。",
+          "en": "Open 'So what is this thing?' and click 'Play Full Wave', 'Play High Frequency', and 'Play Low Frequency' (or keep sound muted and watch the animated wave decomposition)."
+        },
+        "deep_15min": {
+          "zh": "继续往下滑到“JPEGs”一节，看“删掉高频细节”怎么让图片体积变小却仍能认出画面，记下 1 个你在日常照片压缩里见过的类似现象。",
+          "en": "Scroll down to 'JPEGs' to see how dropping high-frequency detail shrinks images while keeping them recognizable, and note 1 compression artifact you've noticed in everyday photos."
+        }
+      },
+      "caveat": {
+        "zh": "在图书馆或宿舍不方便开声音时，全程静音观察波形与周转圆动画同样有效。",
+        "en": "If you're in a library or quiet room, you can mute audio and still follow every visual wave animation."
+      },
+      "sources": [
+        {
+          "url": "https://www.jezzamon.com/fourier/zh-cn.html",
+          "source_name": "Jez Swanson（杜尚明 简体中文译版）",
+          "source_language": "zh",
+          "access_status": "open_no_login",
+          "where_to_look_first": {
+            "zh": "在“傅里叶变换是什么”一节找到“播放整个波形”“播放高频成分”按钮（可静音看波形动画）。",
+            "en": "In '傅里叶变换是什么', look for the '播放整个波形' and '播放高频成分' interactive buttons."
+          },
+          "region_scope": "global",
+          "verified_date": "2026-12-25",
+          "verification_note": "Verified Simplified Chinese interactive page ('傅里叶变换交互式入门') with headings '傅里叶变换是什么', '周转圆', 'JPEGs' and interactive sound controls '播放整个波形', '播放高频成分'.",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】任何复杂波形（包括声音和图片里的明暗变化）都可以拆成一组不同频率的正弦波叠加：低频决定大轮廓/低音基调，高频决定细节/尖锐音色。JPEG 图片压缩正是优先舍弃人眼不太敏感的高频细节。",
+            "en": "[Offline summary] Any complex wave—sound or image brightness—can be split into sine waves of different frequencies: low frequencies carry the rough shape, high frequencies carry sharp detail. JPEG compression shrinks files by discarding high-frequency detail first."
+          },
+          "role": "primary_zh",
+          "source_role": "mechanism",
+          "semantic_role": "mechanism",
+          "source_role_label": {
+            "zh": "原理解释 / 参考指南：解释背后的科学、设计或制度机制，或提供方法指南",
+            "en": "Mechanism / guide: explains the underlying science, design or institutional mechanism, or gives a how-to guide"
+          },
+          "role_note": {
+            "zh": "原理解释：交互式傅里叶入门，可分别播放高频/低频成分。",
+            "en": "Mechanism: interactive Fourier introduction with separate high/low frequency playback."
+          },
+          "country_or_system": "International/Global",
+          "v41_reverification": {
+            "method": "curl",
+            "status": "HTTP 200",
+            "content_evidence": "“播放高频成分”",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "url": "https://www.jezzamon.com/fourier/",
+          "source_name": "Jez Swanson — Interactive Introduction to Fourier Transforms",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "where_to_look_first": {
+            "zh": "看“So what is this thing?”里的“Play Full Wave / Play High Frequency / Play Low Frequency”控件。",
+            "en": "Start at 'So what is this thing?' with the 'Play Full Wave', 'Play High Frequency', and 'Play Low Frequency' buttons (visuals work muted too)."
+          },
+          "region_scope": "global",
+          "verified_date": "2026-12-25",
+          "verification_note": "Verified English interactive page with headings 'So what is this thing?', 'Epicycles', 'JPEGs' and interactive controls 'Play Full Wave', 'Play High Frequency', 'Play Low Frequency'.",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】英文交互原版，同样通过声音频率拆分与 JPEG 压缩直观展示傅里叶变换。",
+            "en": "[Offline summary] Jez Swanson's interactive essay splits sound waves into low and high sine components and shows how JPEG drops high-frequency detail."
+          },
+          "role": "primary_en",
+          "source_role": "mechanism",
+          "semantic_role": "mechanism",
+          "source_role_label": {
+            "zh": "原理解释 / 参考指南：解释背后的科学、设计或制度机制，或提供方法指南",
+            "en": "Mechanism / guide: explains the underlying science, design or institutional mechanism, or gives a how-to guide"
+          },
+          "role_note": {
+            "zh": "原理解释：交互式傅里叶入门，可分别播放高频/低频成分。",
+            "en": "Mechanism: interactive Fourier introduction with separate high/low frequency playback."
+          },
+          "country_or_system": "International/Global",
+          "v41_reverification": {
+            "method": "curl",
+            "status": "HTTP 200",
+            "content_evidence": "Interactive; \"Play High Frequency\"",
+            "date": "2026-12-25"
+          }
+        }
+      ],
+      "domain_cluster": "sound_math",
+      "rehab_gait_prosthesis_or_coding": false,
+      "pool": "starter",
+      "starter_rotation_rank": 10
+    },
+    {
+      "order": 11,
+      "concept_id": "opp-rehab-product",
+      "card_id": "v4-opp-rehab-product",
+      "replaces_legacy_topic": true,
+      "change_type": "重做（替换 Outreachy 泛岗位主张；中文用西浦学生康复地毯，英文/全球补充瑞士 ETH Zurich 非美国跨学科辅具项目）",
+      "category": "opportunity",
+      "has_practice": true,
+      "non_stem_friendly": true,
+      "question": {
+        "zh": "学康复的人，能在一张“会打地鼠”的智能地毯里负责哪一部分？",
+        "en": "If you don't write code, what part of an assistive device team still depends on you?"
+      },
+      "why_worth_looking": {
+        "zh": "很多产品和工程项目卡住的地方，不是代码写不出来，而是没人懂得观察真实使用者的身体动作、疲劳感和坚持不下去的瞬间。",
+        "en": "Many real-world hardware and health projects stall not because the code is hard, but because nobody understands the user's daily movement, frustration, or real constraints."
+      },
+      "search_terms": {
+        "zh": [
+          "康复工程",
+          "辅助技术 协同设计",
+          "医工融合 学生项目",
+          "用户需求分析 医疗器械"
+        ],
+        "en": [
+          "assistive technology co-design",
+          "rehabilitation engineering student project",
+          "human factors healthcare",
+          "clinical usability testing"
+        ]
+      },
+      "practice": {
+        "quick_3min": {
+          "zh": "选一个你熟悉的日常动作（如孩子做下肢训练、老人拧瓶盖），写下一件“不懂人体动作或生活情境就一定会做歪”的细节。",
+          "en": "Pick one everyday physical task (like a child repeating leg exercises or someone opening a jar with one hand) and name one detail an engineer without user observation would easily get wrong."
+        },
+        "deep_15min": {
+          "zh": "把刚才那个细节改写成两条：1) 一句具体产品需求（例如“每次踩踏误差可接受范围或提示节奏”）；2) 一种不用写代码就能现场检验它好不好用的方法。",
+          "en": "Turn that single detail into two concrete lines: (1) one product requirement, and (2) one low-tech way to test whether a prototype actually works for a real user—no code needed."
+        },
+        "region_variants": {
+          "global": {
+            "zh": {
+              "label": "全球通用",
+              "steps": [
+                "先从校园里的跨学科竞赛、创客空间或医院/社区合作课题入手，寻找需要懂人、懂场景的团队。",
+                "把你对使用者痛点的观察写成 1 页需求草稿，再联系团队。"
+              ]
+            },
+            "en": {
+              "label": "Global",
+              "steps": [
+                "Look for interdisciplinary design challenges, campus makerspaces, or community health projects that need user-research and testing roles.",
+                "Write a 1-page user-observation note before reaching out to a team."
+              ]
+            }
+          },
+          "cn-campus": {
+            "zh": {
+              "label": "中文高校环境",
+              "steps": [
+                "在学校教务处、创新创业学院或生物医学工程/工业设计学院公告里搜索“生物医学工程创新设计竞赛”“医工交叉”“助残辅具”。",
+                "注意：西浦学生地毯为竞赛获奖项目案例，不代表正在招生或招聘。"
+              ]
+            },
+            "en": {
+              "label": "CN Campus Context",
+              "steps": [
+                "Search university innovation notices for biomedical engineering design contests or interdisciplinary rehab-tech teams.",
+                "Note: the XJTLU mat is a student competition case study, not an open job posting."
+              ]
+            }
+          },
+          "en-non-us": {
+            "zh": {
+              "label": "瑞士 ETH Zurich 课程参照（不代表所有非美国英语地区）",
+              "steps": [
+                "参考瑞士 ETH Zurich 的 Assistive Technology Challenge 模式，搜索本校是否有 co-design / assistive technology / human-centered design 跨学科项目课。"
+              ]
+            },
+            "en": {
+              "label": "Switzerland (ETH Zurich) course reference — not a stand-in for all non-US English regions",
+              "steps": [
+                "Check whether your university runs co-design, assistive technology, or interdisciplinary challenge modules (like ETH Zurich's Assistive Technology Challenge, where 4-student teams co-design with a real user)."
+              ]
+            }
+          }
+        }
+      },
+      "caveat": {
+        "zh": "西浦 2025/2026 康复地毯（直接案例）与 ETH Zurich 辅具技术挑战课程（类似案例，瑞士）都是真实的学生项目/课程，不代表正在招生、招聘或对外开放报名。ETH 课程与西浦地毯之间没有合作关系。",
+        "en": "The XJTLU 2025/2026 rehab mats (direct cases) and ETH Zurich’s Assistive Technology Challenge course (a similar case, Switzerland) are real student projects/courses, not open calls or jobs. There is no connection between the ETH course and the XJTLU mat."
+      },
+      "sources": [
+        {
+          "url": "https://www.xjtlu.edu.cn/zh/news/2025/07/youxijiancewulianwangkangfu",
+          "source_name": "西交利物浦大学新闻网（智能工程学院）",
+          "source_language": "zh",
+          "access_status": "open_no_login",
+          "where_to_look_first": {
+            "zh": "先看“儿童康复难题：如何让孩子主动训练？”小节，留意“打地鼠”和“压力控制”游戏及误差 5% 以内的步态评估描述。",
+            "en": "Read the section on children's rehabilitation ('儿童康复难题') describing the interactive whack-a-mole mat and gait evaluation."
+          },
+          "region_scope": "cn-campus",
+          "verified_date": "2026-12-25",
+          "verification_note": "Verified 2025-07-28 XJTLU news report: student team ('星梦童行——可定制化儿童下肢康复地毯') won Grand Prize at the 6th Jiangsu Biomedical Engineering Innovation Design Competition; embeds '打地鼠' and '压力控制' games, captures foot pressure/knee angle/gait cycle within 5% error, tested preliminarily at Suzhou BenQ Hospital.",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】西交利物浦大学学生团队为脑瘫患儿做了“星梦童行”智能康复地毯：因为传统重复训练太枯燥，团队把下肢踩踏做成“打地鼠”和“压力控制”游戏，同时采集足底压力与步态周期数据并在医院完成初步测试。直接思考：如果由你负责“怎么让孩子愿意玩完 10 分钟”，你会先观察什么？",
+            "en": "[Offline summary] An XJTLU student team built an interactive rehab mat for children with cerebral palsy, turning repetitive leg exercises into 'whack-a-mole' and pressure-control games while logging gait data. Prompt: If you were responsible for making a 10-minute session feel doable rather than exhausting, what would you observe first?"
+          },
+          "role": "primary_zh",
+          "source_role": "direct_case",
+          "semantic_role": "direct_case",
+          "role_note": {
+            "zh": "直接记录 2025 年“星梦童行”儿童下肢康复地毯本身。",
+            "en": "Directly documents the 2025 Xingmeng Tongxing rehab carpet itself."
+          },
+          "country_or_system": "China"
+        },
+        {
+          "url": "https://www.xjtlu.edu.cn/en/news/2025/08/students-design-smart-tech-to-support-patient-recovery",
+          "source_name": "Xi’an Jiaotong-Liverpool University News (English)",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "source_role": "direct_case",
+          "semantic_role": "direct_case",
+          "role_note": {
+            "zh": "直接案例：同一项目的英文报道（2025-08-20），写明 “Whack-a-Mole” 与 “Pressure Control” 两款游戏，以及在苏州明基医院测试。",
+            "en": "Direct case: English report of the same 2025 project (20 Aug 2025), naming the \"Whack-a-Mole\" and \"Pressure Control\" games and testing at BenQ Medical Center, Suzhou."
+          },
+          "where_to_look_first": {
+            "zh": "先看 “Game-based rehabilitation” 一段。",
+            "en": "Read the \"Game-based rehabilitation\" section."
+          },
+          "region_scope": "cn-campus",
+          "country_or_system": "China",
+          "role": "primary_en_china",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "url": "https://www.xjtlu.edu.cn/zh/news/2026/08/diedaijiejinxuqiuhuoerdengjiang",
+          "source_name": "西交利物浦大学新闻网",
+          "source_language": "zh",
+          "access_status": "open_no_login",
+          "source_role": "direct_case",
+          "semantic_role": "direct_case",
+          "role_note": {
+            "zh": "直接案例（后续迭代）：2026-08-20 报道本科生团队作品《星悦步——面向脑性瘫痪儿童的模块化下肢康复交互游戏系统》，获第十一届全国大学生生物医学工程创新设计竞赛全国二等奖；文中说“相较上一版系统”做了模块化、NFC 区分左右脚、YOLO 视觉步态分析等升级。",
+            "en": "Direct case (later iteration): 20 Aug 2026 report on the undergraduate team’s \"Xingyuebu\" modular lower-limb rehab game system for children with cerebral palsy, national second prize; says that \"compared with the previous version\" it added modular units, NFC left/right-foot detection and YOLO vision-based gait analysis."
+          },
+          "where_to_look_first": {
+            "zh": "先看“持续迭代：三大核心技术全面升级”一段。",
+            "en": "Read the section on the three core upgrades (\"持续迭代\")."
+          },
+          "region_scope": "cn-campus",
+          "country_or_system": "China",
+          "role": "follow_up_zh",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "url": "https://www.xjtlu.edu.cn/en/news/2026/08/students-win-national-award-for-smart-cerebral-palsy-rehab-system",
+          "source_name": "Xi’an Jiaotong-Liverpool University News (English)",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "source_role": "direct_case",
+          "semantic_role": "direct_case",
+          "role_note": {
+            "zh": "直接案例（后续迭代）：2026-08-28 英文报道 Xingyuebu，本科生团队获全国二等奖。",
+            "en": "Direct case (later iteration): 28 Aug 2026 English report on Xingyuebu; undergraduate team won national second prize."
+          },
+          "where_to_look_first": {
+            "zh": "先看开头两段和 “Increasing engagement” 一节。",
+            "en": "Read the opening paragraphs and the \"Increasing engagement\" section."
+          },
+          "region_scope": "cn-campus",
+          "country_or_system": "China",
+          "role": "follow_up_en",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "url": "https://learning-teaching-fair-2026.ethz.ch/project/interdisciplinary-teams-tackling-real-world-problems/",
+          "source_name": "ETH Zurich — Learning & Teaching Fair (Assistive Technology Challenge)",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "where_to_look_first": {
+            "zh": "先看开篇介绍和“Implementation of the Course”一段，注意 4 人跨学科小组如何与残障人士（challenger）共同走完 5 个设计阶段。",
+            "en": "Read the opening paragraph and 'Implementation of the Course', focusing on how 4-student interdisciplinary teams co-design with a person with a physical disability ('challenger') across 5 phases."
+          },
+          "region_scope": "en-non-us",
+          "verified_date": "2026-12-25",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】瑞士苏黎世联邦理工学院（ETH Zurich）的 Assistive Technology Challenge 让 4 人跨学科学生小组与一位有肢体障碍的真实使用者（challenger）合作，经历共情、定义、构思、原型、评估五步，做出对方在日常生活中真正能留下来用的辅助装置。思考：这五步里哪三步完全不需要先会写代码？",
+            "en": "[Offline summary] In ETH Zurich's Assistive Technology Challenge (Switzerland), interdisciplinary teams of 4 students partner with a person with a physical disability ('challenger') through empathizing, defining, ideating, prototyping, and evaluating—so the challenger keeps and uses the device daily. Prompt: Which of those 5 phases rely more on listening and observation than coding?"
+          },
+          "role": "primary_en",
+          "source_role": "similar_case",
+          "semantic_role": "similar_case",
+          "role_note": {
+            "zh": "类似案例：瑞士 ETH 的辅具技术挑战课程，学生与真实使用者共同设计辅具；ETH 并没有参与西浦地毯。",
+            "en": "Similar case: ETH Zurich’s assistive-technology challenge course, where students co-design with a real user. ETH did not build the XJTLU carpet."
+          },
+          "country_or_system": "Switzerland (ETH Zurich)"
+        },
+        {
+          "url": "https://relab.ethz.ch/education/assistive-technology-challenge.html",
+          "source_name": "ETH Zurich — Rehabilitation Engineering Laboratory",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "where_to_look_first": {
+            "zh": "查看“Course”与“For students from other curricula”小节，了解跨专业学生如何加入。",
+            "en": "Check the 'Course' overview and 'For students from other curricula' section."
+          },
+          "region_scope": "en-non-us",
+          "verified_date": "2026-12-25",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】ETH Zurich 康复工程实验室公开课程页（376-1224-00L）专门列出了非本专业学生的加入方式，说明跨学科项目课往往需要不同背景成员互补。",
+            "en": "[Offline summary] ETH Zurich's ReLab course page (376-1224-00L) explicitly includes an enrolment section for students from other curricula, illustrating how assistive-tech projects welcome diverse backgrounds."
+          },
+          "role": "non_us_en",
+          "source_role": "similar_case",
+          "semantic_role": "similar_case",
+          "role_note": {
+            "zh": "类似案例：同一门 ETH 课程的官方课程页，说明课程形式与其他专业学生的报名方式；与西浦地毯无直接关系。",
+            "en": "Similar case: the official page of the same ETH course, describing its format and enrolment for students from other curricula; not related to the XJTLU carpet."
+          },
+          "country_or_system": "Switzerland (ETH Zurich)"
+        }
+      ],
+      "domain_cluster": "rehab_assistive",
+      "rehab_gait_prosthesis_or_coding": true,
+      "pool": "starter",
+      "case_timeline": {
+        "zh": "2025 年报道的是“星梦童行——可定制化儿童下肢康复地毯”（第六届江苏省大学生生物医学工程创新设计竞赛特等奖）；2026 年报道的是本科生团队的“星悦步”模块化系统（全国二等奖），报道称其“相较上一版系统”升级。两篇报道的团队成员不同，本站只说 2026 版是同一方向的后续迭代，不声称是同一批学生。",
+        "en": "The 2025 reports describe \"Xingmeng Tongxing\", a customisable lower-limb rehab carpet for children (Grand Prize, 6th Jiangsu BME Innovation Design Competition). The 2026 reports describe undergraduates’ modular \"Xingyuebu\" system (national second prize), described as upgraded \"compared with the previous version\". The named team members differ, so Outverge only calls the 2026 version a later iteration in the same direction, not the work of the same students."
+      },
+      "starter_rotation_rank": 11
+    },
+    {
+      "order": 14,
+      "concept_id": "cur-penguin-huddle",
+      "card_id": "v4-cur-penguin-huddle",
+      "replaces_legacy_topic": false,
+      "change_type": "保留并补齐视频入口与免 YouTube 备选（IOPscience 原站自带 Video abstract 与文字摘要，YouTube 标为地区受限增值入口）",
+      "category": "pure_curiosity",
+      "has_practice": false,
+      "non_stem_friendly": true,
+      "question": {
+        "zh": "把目光盯住企鹅群最边缘的一只，下一秒，整个群体哪里会动？",
+        "en": "Fix your eyes on a single penguin at the edge of a huddle—where does the whole crowd move next?"
+      },
+      "why_worth_looking": {
+        "zh": "南极零下 50°C 的大风里，几百只帝企鹅紧紧挤成一团，却没有谁在发号施令。只要有一只稍微挪一小步，就会像堵车车流一样，把一道波传遍整个企鹅群。",
+        "en": "In −50 °C Antarctic winds, hundreds of emperor penguins pack tightly with no leader—yet a tiny shuffle by one bird sends a traffic-like wave rippling through the entire huddle."
+      },
+      "search_terms": {
+        "zh": [],
+        "en": []
+      },
+      "caveat": {
+        "zh": "纯粹好奇卡：YouTube 视频摘要在部分网络环境可能无法打开，可直接访问 IOPscience 论文原页查看开放摘要与站内 Video abstract。",
+        "en": "Pure curiosity card: if YouTube is unavailable on your network, the open-access IOPscience paper page hosts the abstract and embedded Video abstract directly."
+      },
+      "sources": [
+        {
+          "url": "https://iopscience.iop.org/article/10.1088/1367-2630/15/12/125022",
+          "source_name": "New Journal of Physics (IOPscience Open Access)",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "where_to_look_first": {
+            "zh": "打开页面后先看“Abstract”旁的“Video abstract / Download video”，再读摘要。",
+            "en": "Look for the 'Video abstract' right beside the Abstract on the open-access article page."
+          },
+          "region_scope": "global",
+          "verified_date": "2026-12-25",
+          "verification_note": "Verified open-access IOPscience HTML (Gerum et al., 2013, New J. Phys. 15 125022): hosts Abstract, 'Download video', and 'Download transcript' directly without login.",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】2013 年《New Journal of Physics》论文发现：帝企鹅在零下 50°C、风速 200 km/h 的南极冬天排成紧密三角晶格抱团取暖。只要任何一只企鹅往前挪一点，就会推着前面、拉着后面跟着挪，像公路车流一样形成传遍全群的“行波”，既让队列更紧实，也让整个企鹅群缓慢移动并与其他小群合并。",
+            "en": "[Offline summary] Gerum et al. (2013, New J. Phys.) modeled emperor penguin huddles like traffic flow: when one bird steps forward, it nudges neighbors ahead and pulls neighbors behind, sending a traveling wave that packs the huddle tighter and shifts the whole group without any leader."
+          },
+          "role": "primary_both",
+          "source_role": "direct_case",
+          "semantic_role": "direct_case",
+          "role_note": {
+            "zh": "直接记录帝企鹅群中行进波的研究论文。",
+            "en": "Directly documents the study of traveling waves in emperor penguin huddles."
+          },
+          "country_or_system": "International/Global (IOP, UK publisher)"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Yeu90S1PKlE",
+          "source_name": "NewJournalofPhysics (YouTube Video Abstract, 2:38)",
+          "source_language": "en",
+          "access_status": "region_restricted_fallback_needed",
+          "where_to_look_first": {
+            "zh": "全片仅 2 分 38 秒，直接看企鹅群延时镜头里波纹传过群体的画面（若无法打开 YouTube，请用上方 IOPscience 原页）。",
+            "en": "Only 2:38 long—watch the time-lapse of waves passing across the huddle (use the IOPscience link above if YouTube is blocked)."
+          },
+          "region_scope": "global",
+          "verified_date": "2026-12-25",
+          "verification_note": "Verified YouTube video abstract by NewJournalofPhysics (published 2013-12-17, duration 2:38) with full scientific summary in description.",
+          "low_bandwidth_fallback": {
+            "zh": "【免 YouTube 备选】直接打开上方 IOPscience 原页点击 Download video 或阅读文字摘要。",
+            "en": "[No-YouTube fallback] Use the IOPscience article link above for the direct video download and text abstract."
+          },
+          "role": "extension",
+          "source_role": "direct_case",
+          "semantic_role": "direct_case",
+          "role_note": {
+            "zh": "同一研究的视频摘要（期刊官方频道）。",
+            "en": "Video abstract of the same study (journal’s official channel)."
+          },
+          "country_or_system": "International/Global"
+        }
+      ],
+      "pool": "starter",
+      "starter_rotation_rank": 12
+    },
+    {
+      "order": 13,
+      "concept_id": "opp-beyond-major-keywords",
+      "card_id": "v4-opp-beyond-major-keywords",
+      "category": "opportunity",
+      "has_practice": true,
+      "non_stem_friendly": true,
+      "question": {
+        "zh": "会观察一个人怎么走路，除了“医院”，还能搜什么？",
+        "en": "If you know how to observe how someone moves, what else can you search besides 'hospital'?"
+      },
+      "why_worth_looking": {
+        "zh": "很多人觉得自己“没出路”，往往不是没有能力，而是只知道用“专业名称”去搜岗位，不知道同一项能力在别的行业叫什么名字。",
+        "en": "Feeling boxed in by your major often isn't a lack of ability—it's only searching by your degree title instead of the words other fields use for the same skill."
+      },
+      "search_terms": {
+        "zh": [
+          "步态分析",
+          "运动捕捉",
+          "康复工程",
+          "人因工程",
+          "运动生物力学"
+        ],
+        "en": [
+          "gait analysis",
+          "motion capture",
+          "rehabilitation engineering",
+          "ergonomics",
+          "exercise physiology"
+        ]
+      },
+      "practice": {
+        "quick_3min": {
+          "zh": "拿你这学期一门课里反复做过的具体动作（如观察、访谈、画图、整理表格），试着把“专业名”去掉，改写成 1 句动作描述。",
+          "en": "Take one concrete action you repeat in a current class (observing, interviewing, diagramming, checking data) and describe it in one sentence without mentioning your major."
+        },
+        "deep_15min": {
+          "zh": "打开同济课题组简介或英国 Prospects 专业去向页，挑出 2 个你以前没搜过的词，去你常用的搜索引擎或招聘/高校网站试搜一次，记下看到的 1 个新场景。",
+          "en": "Open the UK Prospects degree options page (or O*NET skills browse), pick 2 role or skill terms you've never searched before, run one search, and jot down 1 unfamiliar workplace you find."
+        },
+        "region_variants": {
+          "global": {
+            "zh": {
+              "label": "全球通用",
+              "steps": [
+                "同时用本地语言和通行英文搜索技能词（例如“步态分析 / gait analysis”），对比高校实验室和企业研发岗的用词差异。"
+              ]
+            },
+            "en": {
+              "label": "Global",
+              "steps": [
+                "Search both local-language and English skill terms side by side to compare how university labs and industry teams name the same work."
+              ]
+            }
+          },
+          "cn-campus": {
+            "zh": {
+              "label": "中文高校环境",
+              "steps": [
+                "先读同济大学医学院康复工程与生物力学课题组简介，提取“智能运动评估、步态测试、辅具临床研究”等真实关键词，再去查本校或周边高校相近课题组。"
+              ]
+            },
+            "en": {
+              "label": "CN Campus Context",
+              "steps": [
+                "Read the Tongji Rehabilitation Engineering & Biomechanics lab profile to see how Chinese universities combine clinical rehab with engineering keywords."
+              ]
+            }
+          },
+          "en-non-us": {
+            "zh": {
+              "label": "英国/英联邦及非美英语环境",
+              "steps": [
+                "打开英国 Prospects 的 Physiotherapy 去向页，重点看 'Jobs where your degree would be useful' 列表（如运动生理、假肢矫形、健康服务管理等）。"
+              ]
+            },
+            "en": {
+              "label": "UK / Non-US English Context",
+              "steps": [
+                "Open UK Prospects' Physiotherapy degree guide and scan 'Jobs where your degree would be useful' (e.g., Exercise physiologist, Prosthetist/orthotist, Health improvement practitioner)."
+              ]
+            }
+          }
+        }
+      },
+      "caveat": {
+        "zh": "技能词迁移只帮你扩大搜索视野，不是任何方向的录用承诺；O*NET 为美国职业技能分类，不可直接当成本地招聘清单。",
+        "en": "Translating your skills into new search terms widens what you can discover—it is never a hiring promise. O*NET is a US occupational taxonomy, not a local job board."
+      },
+      "sources": [
+        {
+          "url": "https://medgroup.tongji.edu.cn/Content.aspx?id=2758",
+          "source_name": "同济大学医学院 · 康复工程与生物力学课题组",
+          "source_language": "zh",
+          "access_status": "open_no_login",
+          "where_to_look_first": {
+            "zh": "直接读“课题组简介”最后一段的“主要研究方向”，圈出你原本没搜过的词。",
+            "en": "Read the final paragraph of '课题组简介' listing research directions (smart movement assessment, gait analysis, assistive devices)."
+          },
+          "region_scope": "cn-campus",
+          "source_role": "similar_case",
+          "semantic_role": "similar_case",
+          "role_note": {
+            "zh": "类似案例：一个真实课题组把生物医学工程与康复治疗放在一起研究步态，说明“观察走路”可以跨专业；不是某个学生的转专业故事。",
+            "en": "Similar case: a real research group bridging biomedical engineering and rehabilitation to study gait; not a student’s own story."
+          },
+          "country_or_system": "China",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】同济大学医学院康复工程与生物力学课题组由生物医学工程与康复物理治疗联合建设，研究方向包括：智能运动评估、辅助康复训练系统、辅具临床研究、步态和人体运动测试分析。把你专业里最常做的一件事，对照着换 3 个跨学科词搜搜看。",
+            "en": "[Offline summary] Tongji University's Laboratory of Rehabilitation Engineering and Biomechanics bridges biomedical engineering and physical therapy around smart movement assessment, assistive devices, and gait analysis."
+          }
+        },
+        {
+          "url": "https://www.prospects.ac.uk/careers-advice/what-can-i-do-with-my-degree/physiotherapy",
+          "source_name": "Prospects.ac.uk (UK Graduate Careers)",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "where_to_look_first": {
+            "zh": "先看“Job options”下的第二个列表“Jobs where your degree would be useful”，并读紧随其后的那句提示。",
+            "en": "Jump straight to 'Job options' → 'Jobs where your degree would be useful' and the note right below it."
+          },
+          "region_scope": "en-non-us",
+          "source_role": "mechanism",
+          "semantic_role": "mechanism",
+          "role_note": {
+            "zh": "参考指南：英国 Prospects 列出物理治疗学位可通向的多种岗位，属于职业去向说明，不是具体案例。",
+            "en": "Guide: UK Prospects lists roles a physiotherapy degree can lead to; career guidance, not a specific case."
+          },
+          "country_or_system": "UK",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】英国高校就业指南 Prospects 的物理治疗去向页列出了医院之外的相关方向：运动生理学家、假肢/矫形师、健康改善从业者、舞蹈动作心理治疗师、体育发展专员等，并提醒很多雇主接受不限专业背景的申请者。",
+            "en": "[Offline summary] UK Prospects' Physiotherapy degree guide lists roles beyond standard hospital clinics—including Exercise physiologist, Prosthetist/orthotist, Health improvement practitioner, and Sports development officer—and notes many employers accept graduates from any subject."
+          }
+        },
+        {
+          "url": "https://www.onetonline.org/find/descriptor/browse/2.B/",
+          "source_name": "O*NET OnLine (US Department of Labor)",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "where_to_look_first": {
+            "zh": "展开页面里的“Transferable Skills”文件夹，点开任意一项技能看它关联到哪些陌生职业。",
+            "en": "Open any folder under 'Browse by Transferable Skills' (e.g., Complex Problem Solving or Systems Skills) to see unexpected occupations linked to it."
+          },
+          "region_scope": "us-reference",
+          "source_role": "mechanism",
+          "semantic_role": "mechanism",
+          "role_note": {
+            "zh": "参考分类：美国 O*NET 可迁移技能分类，只用来扩展搜索词。",
+            "en": "Reference taxonomy: US O*NET transferable skills, used only to widen search terms."
+          },
+          "country_or_system": "United States (O*NET)",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】O*NET 是美国劳工部的职业技能分类库，按“可迁移技能”（如复杂问题解决、沟通、系统分析）把技能反向映射到不同职业，适合用来找英文搜索词，但仅反映美国分类体系。",
+            "en": "[Offline summary] O*NET (US) organizes occupations by transferable skills rather than college majors—useful for finding new English search terms, though its taxonomy is US-specific."
+          }
+        },
+        {
+          "url": "https://www.nhsggc.scot/downloads/westmarc-ipem-improving-mobility-with-gait-analysis/?wpdmdl=23526",
+          "source_name": "IPEM (Institute of Physics and Engineering in Medicine, UK) leaflet, hosted by NHS Greater Glasgow & Clyde",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "source_role": "mechanism",
+          "semantic_role": "mechanism",
+          "role_note": {
+            "zh": "原理解释 + 职业说明：IPEM 2015 年 1 月编印的两页科普单页《Improving mobility with gait analysis》，讲步态分析怎样用反光标记点、红外摄像机和地面测力传感器研究走路，以及临床科学家、临床技师在团队里做什么。它不是西浦地毯或任何具体项目的案例。",
+            "en": "Mechanism + roles: a 2-page IPEM leaflet (January 2015), \"Improving mobility with gait analysis\", explaining how reflective markers, infra-red cameras and floor force sensors are used to study walking, and what clinical scientists and technologists do in the team. It is not a case study of the XJTLU mat or any specific project."
+          },
+          "where_to_look_first": {
+            "zh": "先看 “The Science” 一段和 “The Scientists” 一段。",
+            "en": "Read \"The Science\" and \"The Scientists\" sections."
+          },
+          "region_scope": "uk",
+          "country_or_system": "UK (IPEM leaflet, hosted by NHS Greater Glasgow & Clyde, Scotland)",
+          "format": "pdf"
+        }
+      ],
+      "pool": "starter",
+      "starter_rotation_rank": 13,
+      "v41_change": "No longer the default first card (review item 6). Stays in starter pool, placed late in the first rotation."
+    },
+    {
+      "order": 12,
+      "concept_id": "cur-rocket-staging",
+      "card_id": "v4-cur-rocket-staging",
+      "replaces_legacy_topic": true,
+      "change_type": "必改前提（修正原题把大部分起飞质量归给空箱的错误；NASA 原文明确指出大部分起飞质量是推进剂，烧完后再抛弃变累赘的空级）",
+      "category": "pure_curiosity",
+      "has_practice": false,
+      "non_stem_friendly": true,
+      "question": {
+        "zh": "燃料已经烧完了，为什么还要把那一级火箭扔掉？",
+        "en": "Once the first stage's fuel has burned off, why throw that whole piece of the rocket away?"
+      },
+      "why_worth_looking": {
+        "zh": "起飞时火箭绝大部分重量其实是推进剂；等燃料烧光，原本用来装燃料的巨大空箱和发动机反而成了拖慢后面加速的死重。看完就能懂，不必做任何打卡。",
+        "en": "At liftoff, most of a rocket's weight is propellant—so once that fuel is gone, the huge empty tank and engine become dead weight dragging down every meter per second left to orbit."
+      },
+      "search_terms": {
+        "zh": [],
+        "en": []
+      },
+      "caveat": {
+        "zh": "纯粹好奇卡：看完觉得有意思就可以直接离开，不设实践任务，也不计入练习完成。",
+        "en": "Pure curiosity card: enjoying the idea is enough—no practice task or completion tracking."
+      },
+      "replacement_log": "Fixed factual premise per Appendix #12: NASA explicitly writes 'Most of the weight of the rocket is the weight of the propellants. As the propellants are burned off during powered ascent, a larger proportion of the weight of the vehicle becomes the near-empty tankage and structure.'",
+      "sources": [
+        {
+          "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/booster-staging-interactive/",
+          "source_name": "NASA — Beginner’s Guide to Aeronautics",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "where_to_look_first": {
+            "zh": "先读“Rockets”一节的后半段（推进剂占起飞重量大头、烧完后空箱占比变大），再看“Serial Staging”。",
+            "en": "Read the 'Rockets' section (propellant mass vs. near-empty tankage) and 'Serial Staging'."
+          },
+          "region_scope": "global",
+          "verified_date": "2026-12-25",
+          "verification_note": "Verified NASA Glenn Beginner's Guide page ('Booster Staging Interactive'): states payload is a small portion of lift-off weight, most weight is propellants, and discarding near-empty tankage/structure lightens the vehicle to achieve orbital velocity.",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】NASA 航空入门指南解释：对入轨火箭来说，有效载荷只占起飞总重的一小部分，绝大部分重量是推进剂。随着燃料烧完，原本必须做这么大的空燃料箱和结构占剩下重量的比例越来越高；把用完的第一级扔掉（分级），剩下的第二级才推得动自己达到入轨速度。",
+            "en": "[Offline summary] NASA explains that most of a launcher's liftoff weight is propellant. As fuel burns away, the empty tank and structure make up a huge share of what's left—dropping that spent stage lets the smaller upper stage reach orbital velocity."
+          },
+          "role": "primary_both",
+          "source_role": "mechanism",
+          "semantic_role": "mechanism",
+          "role_note": {
+            "zh": "原理解释：NASA 讲解为什么要抛掉燃尽的级。",
+            "en": "Mechanism: NASA explains why spent stages are discarded."
+          },
+          "country_or_system": "United States (NASA) — content is science-general"
+        }
+      ],
+      "pool": "starter",
+      "starter_rotation_rank": 14
+    },
+    {
+      "order": 8,
+      "concept_id": "cross-smartphone-gait",
+      "card_id": "v4-cross-smartphone-gait",
+      "replaces_legacy_topic": false,
+      "change_type": "恢复具体对照（直接定位 FizziQ 计步章节；明确标注“手里 vs 口袋”对照是本站提出的问题）",
+      "category": "cross_disciplinary",
+      "has_practice": true,
+      "non_stem_friendly": true,
+      "question": {
+        "zh": "同样走 20 步，手机拿在手里和放进裤袋里，计步结果会一样吗？",
+        "en": "If you walk the exact same 20 steps with your phone in your hand versus your pocket, will it count the same number?"
+      },
+      "why_worth_looking": {
+        "zh": "你口袋里的手机其实自带一块微型生物力学传感器（加速度计）。理解“波峰怎么变成步数”，就能理解为什么所有传感器数据都既有用又会犯错。",
+        "en": "Your phone already carries a tiny biomechanics lab—an accelerometer. Seeing how noisy spikes get turned into 'steps' shows both the power and blind spots of real-world measurement."
+      },
+      "search_terms": {
+        "zh": [
+          "手机加速度计 计步原理",
+          "步态周期 波峰检测",
+          "FizziQ 生物力学"
+        ],
+        "en": [
+          "smartphone accelerometer step counter",
+          "peak detection gait",
+          "FizziQ biomechanics"
+        ]
+      },
+      "practice": {
+        "quick_3min": {
+          "zh": "先不看答案猜一猜：人在走路时，加速度曲线里哪一类“峰”会被算法当成一步？如果手拿着手机边走边回消息，算法更容易多算还是少算？",
+          "en": "Guess before checking: on an acceleration graph, which spikes count as a step—and if you text while walking, is your phone more likely to overcount or undercount?"
+        },
+        "deep_15min": {
+          "zh": "打开 FizziQ 文章里的“How does my smartphone calculate daily steps count and distance?”一节；然后实际数着走 20 步，对比一次拿手里、一次放裤袋的手机计步数，记下差值。",
+          "en": "Read the section 'How does my smartphone calculate daily steps count and distance?' on FizziQ; then walk 20 counted steps twice—once in your hand, once in your pocket—and log the difference."
+        }
+      },
+      "caveat": {
+        "zh": "“手机拿手里 vs 放口袋”的 20 步对照实验是 Outverge 提出的延伸观察，FizziQ 原文重点介绍用手机加速度计理解计步原理，并未给出这一对照的固定结论。",
+        "en": "The hand-vs-pocket 20-step comparison is Outverge's own prompt; the FizziQ article explains how smartphone accelerometers count steps and does not claim a fixed outcome for that comparison."
+      },
+      "sources": [
+        {
+          "url": "https://www.fizziq.org/en/post/5-projects-in-biomechanics-with-a-smartphone/",
+          "source_name": "FizziQ (Trapèze.digital, France)",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "where_to_look_first": {
+            "zh": "直接定位小节“How does my smartphone calculate daily steps count and distance?”，其余 4 个实验可按兴趣选看。",
+            "en": "Scroll straight to 'How does my smartphone calculate daily steps count and distance?' (the other 4 projects are optional)."
+          },
+          "region_scope": "en-non-us",
+          "verified_date": "2026-12-25",
+          "verification_note": "Verified Feb 23, 2023 FizziQ article with exact heading '## How does my smartphone calculate daily steps count and distance?' among 5 smartphone biomechanics experiments.",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】手机计步靠内置加速度计捕捉每一步落地时的周期性加速度波峰，再按阈值把波峰数成步数。正因如此，拿在手里晃动或端稳不动，都可能让波峰变乱或变平，从而产生误算。现在就能原地数 20 步实测对比。",
+            "en": "[Offline summary] A smartphone pedometer uses its built-in accelerometer to detect rhythmic acceleration peaks each time your foot strikes the ground. Holding the phone steady or swinging it changes those peaks—try counting 20 real steps in your hand vs. pocket right now."
+          },
+          "role": "primary_both",
+          "source_role": "mechanism",
+          "semantic_role": "mechanism",
+          "role_note": {
+            "zh": "原理解释：法国 FizziQ 讲解手机加速度计如何计步。“手持 vs 口袋”对照是本站设计的延伸观察。",
+            "en": "Mechanism: French FizziQ explains how a phone accelerometer counts steps. The hand-vs-pocket comparison is an Outverge extension."
+          },
+          "country_or_system": "France (FizziQ)"
+        }
+      ],
+      "pool": "starter",
+      "starter_rotation_rank": 15
+    },
+    {
+      "order": 15,
+      "concept_id": "cur-slime-mold-path",
+      "card_id": "v4-cur-slime-mold-path",
+      "replaces_legacy_topic": true,
+      "change_type": "换首个媒介并补免 YouTube 开放备选（先看中垣俊之分享 + PMC 2023 开放综述，arXiv 数学证明明确分层为进阶）",
+      "category": "pure_curiosity",
+      "has_practice": false,
+      "non_stem_friendly": true,
+      "question": {
+        "zh": "没有大脑也没有地图，一团单细胞黏菌怎么在两堆燕麦之间留下近路？",
+        "en": "With no brain and no map, how does a single-celled slime mold leave behind the shortest path between two piles of oats?"
+      },
+      "why_worth_looking": {
+        "zh": "它先向四面八方铺开管状网络，再让有养分流过的管道变粗、空跑的管道萎缩——不用中央大脑，也能长出近似最优的交通网。",
+        "en": "It spreads tubes everywhere first, thickens the ones carrying nutrients, and lets dead ends wither—finding near-optimal routes with zero central controller."
+      },
+      "search_terms": {
+        "zh": [],
+        "en": []
+      },
+      "caveat": {
+        "zh": "中垣俊之演讲为科普分享而非数学证明；YouTube 在部分地区不可访问时，可直接阅读免登录的 PMC 开放综述；arXiv 论文仅作数学收敛证明的进阶拓展。",
+        "en": "Nakagaki's talk is an accessible overview rather than a mathematical proof. If YouTube is unavailable, use the open-access PMC review; the arXiv paper is layered as an optional math proof."
+      },
+      "replacement_log": "Layered sources per Appendix #15: promoted Toshiyuki Nakagaki's TEDxSapporo talk (with verified transcript check) as first media, added verified open-access non-YouTube fallback (PMC10770251, 2023 Animal Cognition review, 'Orientation and navigation'), and kept arXiv:1106.0423 explicitly labeled as math-proof extension.",
+      "sources": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10770251/",
+          "source_name": "Animal Cognition — Chris R. Reid (PMC Open Access, 2023)",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "where_to_look_first": {
+            "zh": "直接跳到“Orientation and navigation”小节（免登录、免 YouTube，全球可直达），看黏菌如何通过铺网+裁剪走通迷宫。",
+            "en": "Jump straight to 'Orientation and navigation' (open access, works without YouTube) on how Physarum builds and prunes exploratory networks."
+          },
+          "region_scope": "global",
+          "verified_date": "2026-12-25",
+          "verification_note": "Verified open-access 2023 review ('Thoughts from the forest floor: a review of cognition in the slime mould Physarum polycephalum', Anim Cogn 26:1783–1797) with exact section '### Orientation and navigation' discussing maze-solving and path optimization.",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】多头绒泡菌（Physarum polycephalum）没有神经系统，却能解迷宫：先铺满迷宫所有通道，一旦两处食物被连上，养分流动最顺畅的最短管道就会不断变粗，其余死胡同和绕远路的管道逐渐收回，最后只留下一条近路。",
+            "en": "[Offline summary] Physarum polycephalum has no brain yet solves mazes: it first floods every corridor, then reinforces tubes carrying strong nutrient flow between food sources while retracting dead ends and longer detours until only a short route remains."
+          },
+          "role": "fallback_open",
+          "source_role": "mechanism",
+          "semantic_role": "mechanism",
+          "role_note": {
+            "zh": "综述：回顾黏菌走迷宫、寻找最短路径等研究。",
+            "en": "Review: surveys slime-mold maze and shortest-path research."
+          },
+          "country_or_system": "International/Global"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=p4C-7ina7-o",
+          "source_name": "TEDxSapporo — Toshiyuki Nakagaki (19:29, 日语演讲含字幕)",
+          "source_language": "ja",
+          "access_status": "region_restricted_fallback_needed",
+          "where_to_look_first": {
+            "zh": "全片 19:29，中段（展示燕麦与迷宫实验处）最直观；演讲语言为日语，可开字幕。若打不开 YouTube，请看上方 PMC 开放综述。",
+            "en": "19:29 Japanese talk with subtitles—jump to the middle section where Nakagaki shows oats in a maze and the railway-network comparison. Use the PMC link above if YouTube is unavailable."
+          },
+          "region_scope": "global",
+          "verified_date": "2026-12-25",
+          "verification_note": "Verified TEDx Talks video (2015-11-06, 19:29) by Hokkaido University Prof. Toshiyuki Nakagaki (2x Ig Nobel laureate); transcript confirms oatmeal feeding, 4-hour maze expansion, and 4-corridor shortest-path pruning.",
+          "low_bandwidth_fallback": {
+            "zh": "【免 YouTube 备选】中垣俊之在演讲中展示：把燕麦放在迷宫两端，约 4 小时后黏菌伸展覆盖四条通路，随后收回多余分支，只留下连接食物的最短管道。详见上方 PMC 开放综述。",
+            "en": "[No-YouTube fallback] In the talk, Nakagaki places oats at two ends of a maze; after ~4 hours the slime mold spans four corridors, then retracts longer branches to keep the shortest tube. See the open PMC review above."
+          },
+          "role": "primary_both",
+          "source_role": "direct_case",
+          "semantic_role": "direct_case",
+          "role_note": {
+            "zh": "研究者本人（中垣俊之）的科普演讲，讲他自己的黏菌研究。",
+            "en": "Public talk by the researcher himself (Toshiyuki Nakagaki) about his slime-mold work."
+          },
+          "country_or_system": "Japan (TEDxSapporo) — hosted on YouTube"
+        },
+        {
+          "url": "https://arxiv.org/abs/1106.0423",
+          "source_name": "arXiv — Bonifaci, Mehlhorn & Varma (Math Proof Extension)",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "where_to_look_first": {
+            "zh": "进阶拓展：只读 Abstract，了解数学家如何证明黏菌的管道动力学方程确实收敛到最短路径。",
+            "en": "Optional math extension: read the Abstract to see how theorists proved the slime-mold flow equations converge to the shortest path."
+          },
+          "region_scope": "global",
+          "verified_date": "2026-12-25",
+          "verification_note": "Verified arXiv:1106.0423 ('Physarum Can Compute Shortest Paths', v3 Oct 2011) by Vincenzo Bonifaci, Kurt Mehlhorn, Girish Varma.",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】进阶数学拓展：三位计算机科学家证明，哪怕没有全局地图，遵循黏菌流量反馈方程的网络动力学也会在数学上收敛到最短路径。",
+            "en": "[Offline summary] Math extension: Bonifaci, Mehlhorn, and Varma proved mathematically that the local flow-feedback dynamics of Physarum converge to the shortest path."
+          },
+          "role": "extension",
+          "source_role": "mechanism",
+          "semantic_role": "mechanism",
+          "role_note": {
+            "zh": "数学证明：在一个模型下证明黏菌能计算最短路径（进阶）。",
+            "en": "Mathematical proof that, under a model, the slime mold computes shortest paths (advanced)."
+          },
+          "country_or_system": "International/Global"
+        }
+      ],
+      "pool": "starter",
+      "starter_rotation_rank": 16
+    },
+    {
+      "order": 6,
+      "concept_id": "opp-git-version-control",
+      "card_id": "v4-opp-git-version-control",
+      "replaces_legacy_topic": true,
+      "change_type": "换问题与精准入口（从泛课程目录改为作业改坏回溯具体困境，直达 Version Control (Git) 单讲；手机端先辨认差异不强制终端）",
+      "category": "opportunity",
+      "has_practice": true,
+      "non_stem_friendly": true,
+      "question": {
+        "zh": "“作业_最终版_真最终版.docx”改坏了，能只找回昨天的一处修改吗？",
+        "en": "When 'Essay_FINAL_v3_really_final.docx' breaks, how do people recover just yesterday's change?"
+      },
+      "why_worth_looking": {
+        "zh": "版本控制（Git）听起来像程序员专属黑话，其实它解决的是每个人写论文、改报告、做小组作业都会遇到的“不敢删、不敢改、合并打架”。",
+        "en": "Version control (Git) sounds like hardcore programmer jargon, but it solves a universal headache: editing a paper or group project without losing yesterday's working draft."
+      },
+      "search_terms": {
+        "zh": [
+          "版本控制 快照",
+          "Git 入门 论文协作",
+          "差异对比 diff"
+        ],
+        "en": [
+          "version control snapshots",
+          "git data model explained",
+          "text diff comparison"
+        ]
+      },
+      "practice": {
+        "quick_3min": {
+          "zh": "只用手机看这两个版本的段落，圈出“真正变了的 1 处”：v1「实验共招募 16 名大一新生，在手机上完成。」→ v2「实验共招募 16 名无明确方向的新生，仅用手机完成。」",
+          "en": "On your phone, compare these two lines and spot the exact diff: v1 '16 first-year students completed the test on mobile.' → v2 '16 undecided first-year students completed the test using mobile only.'"
+        },
+        "deep_15min": {
+          "zh": "打开 MIT Missing Semester 的 Version Control (Git) 一讲，只读“Git’s data model”里的“Snapshots”小节，用自己的话写一句：为什么记录“每次快照+说明”比复制 10 个“最终版”文件更省心？",
+          "en": "Open MIT's Missing Semester lecture on Version Control (Git), read only 'Git’s data model' → 'Snapshots', and write one sentence in your own words on why named snapshots beat 10 copies of 'FINAL_v3'."
+        }
+      },
+      "caveat": {
+        "zh": "手机端完全不需要装软件或敲命令行；先把“快照”和“差异”两个概念看懂，等有电脑时再试命令行即可。",
+        "en": "No terminal or installation is needed on mobile—grasping 'snapshots' and 'diffs' first makes the command line far less intimidating later."
+      },
+      "replacement_log": "Narrowed from generic MIT Missing Semester home page (missing.csail.mit.edu) to the exact live Version Control (Git) lecture URL (https://missing.csail.mit.edu/2020/version-control/) with a mobile-first diff exercise.",
+      "sources": [
+        {
+          "url": "https://missing.csail.mit.edu/2020/version-control/",
+          "source_name": "MIT CSAIL — The Missing Semester of Your CS Education",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "where_to_look_first": {
+            "zh": "先读开篇前两段，再看“Git’s data model”下的“Snapshots”小节，不必一口气背下面的命令。",
+            "en": "Read the opening two paragraphs and 'Git’s data model' → 'Snapshots' first; skip the CLI cheatsheet until you have a laptop."
+          },
+          "region_scope": "global",
+          "verified_date": "2026-12-25",
+          "verification_note": "Verified live MIT CSAIL Missing Semester 2020 lecture ('Version Control (Git)'): explains VCSs as tracking changes in a series of snapshots with metadata (who, when, why), with headings 'Git’s data model', 'Snapshots', 'Modeling history: relating snapshots'.",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】MIT 这门公开课把版本控制（VCS）解释得很直白：它把整个文件夹的历史存成一连串“快照”，每次快照都记着谁在什么时候改了什么、为什么改。这样哪怕改坏了，也能精准回到昨天的那一版，而不用满桌面建“最终版1/2/3”。",
+            "en": "[Offline summary] MIT's Missing Semester explains version control as a series of folder 'snapshots' with metadata (who changed what and why)—so you can inspect or restore yesterday's state without juggling ten 'FINAL' files."
+          },
+          "role": "primary_both",
+          "source_role": "mechanism",
+          "semantic_role": "mechanism",
+          "role_note": {
+            "zh": "原理解释：MIT 课程讲解版本控制系统用“快照”记录变化。",
+            "en": "Mechanism: MIT lecture explaining that version control tracks changes as snapshots."
+          },
+          "country_or_system": "United States (MIT) — content is tool-general"
+        }
+      ],
+      "pool": "starter",
+      "starter_rotation_rank": 17
+    },
+    {
+      "order": 16,
+      "concept_id": "cur-circadian-clock",
+      "card_id": "v4-cur-circadian-clock",
+      "replaces_legacy_topic": false,
+      "change_type": "换成日常问题（直指 Figure 1 人体相位反应曲线，不做健康自测、打卡或关键词任务）",
+      "category": "pure_curiosity",
+      "has_practice": false,
+      "non_stem_friendly": true,
+      "question": {
+        "zh": "既然脑子里已经有一口生物钟，为什么每天还要靠“天亮”来校准？",
+        "en": "If your brain already has an internal clock, why does it still need morning daylight to stay on time?"
+      },
+      "why_worth_looking": {
+        "zh": "人体内部的节律周期并不刚好等于 24 小时，而且同一束光在不同时间照进眼睛，可能把你的生物钟拨快，也可能反而拨慢。",
+        "en": "Your internal pacemaker drifts slightly away from 24 hours—and the exact same bright light can push your clock earlier or later depending on when it hits your eyes."
+      },
+      "search_terms": {
+        "zh": [],
+        "en": []
+      },
+      "caveat": {
+        "zh": "纯粹好奇卡：如果看不懂专业曲线图，只记住“光在不同时间会把生物钟往相反方向拨”就已经够了；不要求健康自测或作息打卡。",
+        "en": "Pure curiosity card: if the graph looks technical, simply noticing that light shifts your clock in opposite directions at different hours is plenty—no sleep tracking or self-test."
+      },
+      "sources": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3553574/",
+          "source_name": "Dialogues in Clinical Neuroscience (Münch & Bromundt, 2012, PMC)",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "where_to_look_first": {
+            "zh": "直接看 Figure 1（人体相位反应曲线）：0 线上方代表把生物钟拨早，下方代表拨晚，注意看光照时间点怎么改变方向。",
+            "en": "Look straight at Figure 1 (The human phase response curve): positive values mean phase advances (earlier), negative values mean delays (later)."
+          },
+          "region_scope": "global",
+          "verified_date": "2026-12-25",
+          "verification_note": "Verified open-access PMC3553574 ('Light and chronobiology: implications for health and disease', EPFL Switzerland, 2012): Figure 1 plots the human phase response curve (positive = phase advance, negative = phase delay) with ~0.54-h average delay drift.",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】EPFL 研究者在综述 Figure 1 中展示了人体光照“相位反应曲线”：没有光校准时，人体起搏器平均会轻微向后漂移（约 0.54 小时）；而在深夜照亮光会把节律进一步往后推迟（负值），在早晨照亮光则会把节律往前拨回（正值）。",
+            "en": "[Offline summary] Figure 1 of Münch & Bromundt's review shows the human phase response curve: left uncalibrated, the internal clock tends to drift slightly late; bright light late at night delays it further, while morning light advances it back in sync with the day."
+          },
+          "role": "primary_both",
+          "source_role": "mechanism",
+          "semantic_role": "mechanism",
+          "role_note": {
+            "zh": "原理解释：光照时间如何把人体生物钟拨早或拨晚（相位反应曲线）。",
+            "en": "Mechanism: how light timing advances or delays the human clock (phase response curve)."
+          },
+          "country_or_system": "Switzerland (EPFL & Basel authors)"
+        }
+      ],
+      "pool": "starter",
+      "starter_rotation_rank": 18
+    },
+    {
+      "order": 19,
+      "concept_id": "cross-powered-prosthesis",
+      "card_id": "v4-cross-powered-prosthesis",
+      "category": "cross_disciplinary",
+      "has_practice": true,
+      "non_stem_friendly": false,
+      "question": {
+        "zh": "从平路走到楼梯前，一条电动下肢假肢怎样才能“知道”使用者想上楼——这件事只能靠机器自动判断吗？",
+        "en": "Walking from flat ground toward stairs, how could a powered lower-limb prosthesis \"know\" the user wants to climb — and does the device have to decide on its own?"
+      },
+      "why_worth_looking": {
+        "zh": "这个问题没有唯一答案。可以想身体动作怎么变化（生物力学），可以想使用者愿不愿意自己按按钮或做个手势来切换（使用体验与控制权），可以想穿久了舒不舒服、残肢受力如何（舒适度），可以想在家里、菜市场、公交车上会遇到什么（日常生活），也可以想谁来决定、出错时谁负责（伦理）。综述里提到，有些商用设备就让使用者手动切换模式，因为手动切换更明确、更稳妥。",
+        "en": "There is no single answer. You can think about how body movement changes (biomechanics); whether the user would rather press a button or make a gesture to switch (experience and control); comfort and load on the residual limb over a long day; what happens at home, in a market or on a bus (daily life); and who decides and who is responsible when it goes wrong (ethics). The review notes that several commercial devices use manual mode switching, which gives a nearly unambiguous signal."
+      },
+      "search_terms": {
+        "zh": [
+          "动力下肢假肢 意图识别",
+          "步态相位 有限状态机",
+          "外骨骼 分层控制"
+        ],
+        "en": [
+          "active lower limb prosthesis intent recognition",
+          "finite-state gait control",
+          "powered prosthesis review Tucker"
+        ]
+      },
+      "practice": {
+        "quick_3min": {
+          "zh": "闭眼模拟从平路迈上第一级台阶：在脚真正踩上台阶之前，假肢上的传感器可能观测到哪 2 种线索？（例如大腿角度、脚底压力、肌电信号）",
+          "en": "Imagine stepping from flat ground onto a first stair: before your foot lands on the step, what 2 signals could a lower-limb prosthesis sense to guess your intent?"
+        },
+        "deep_15min": {
+          "zh": "打开综述论文，不必通读全文——只看 Figure 1（分层控制总图）和 Figure 3（平路步态有限状态机），用 1 句话写下：上层“猜意图”和下层“推电机”为什么要拆成两层？",
+          "en": "Open the review and skip the dense text—look only at Figure 1 (generalized control framework) and Figure 3 (finite-state gait phases). Write 1 sentence on why high-level 'intent guessing' is separated from low-level motor control."
+        }
+      },
+      "caveat": {
+        "zh": "本卡限定为下肢主动/电动假肢与矫形器（lower-limb）。这是一个开放问题，不预设“自动识别切换时机”是唯一或最好的解法。新手看综述的 Figure 1 即可。",
+        "en": "Limited to active/powered lower-limb prostheses and orthoses. This is an open question and does not assume automatic timing is the only or best solution. Beginners can just look at Figure 1 of the review."
+      },
+      "sources": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4326520/",
+          "source_name": "Journal of NeuroEngineering and Rehabilitation (PMC Open Access)",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "where_to_look_first": {
+            "zh": "直接点开 Figure 1（Generalized control framework）和 Figure 3（Finite-state decomposition of level human gait），不必通读正文。",
+            "en": "Open Figure 1 (Generalized control framework) and Figure 3 (Finite-state decomposition of level human gait); no need to read the whole paper."
+          },
+          "region_scope": "global",
+          "source_role": "mechanism",
+          "semantic_role": "mechanism",
+          "role_note": {
+            "zh": "原理解释：下肢主动假肢/矫形器控制策略综述，讨论模式识别、手动切换、切换时机与安全；不给出“第几步切换”的唯一答案。",
+            "en": "Mechanism: review of control strategies for active lower-limb prostheses/orthoses, covering mode recognition, manual switching, timing and safety; it gives no single answer for \"which step\"."
+          },
+          "country_or_system": "Switzerland (ETH Zurich & EPFL authors)",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】ETH Zurich 团队的这篇综述把下肢电动假肢控制拆成三层：高层识别用户意图（平路/上楼/坐下），中层把每一步拆成有限状态（脚跟落地、支撑、蹬离、摆动），底层驱动电机输出力矩。思考：如果高层误判了一次“上楼”，哪一状态最危险？",
+            "en": "[Offline summary] Tucker et al.'s review splits powered lower-limb prosthesis control into 3 layers: high-level intent recognition (level walk vs. stairs), mid-level gait phase states (heel strike, stance, push-off, swing), and low-level motor control. Prompt: Which gait phase is riskiest if intent is misclassified?"
+          }
+        }
+      ],
+      "pool": "starter",
+      "open_angles": [
+        {
+          "id": "biomechanics",
+          "label": {
+            "zh": "生物力学",
+            "en": "Biomechanics"
+          },
+          "prompt": {
+            "zh": "上楼梯前，人的步幅、重心或腿的摆动会先出现什么变化？",
+            "en": "What changes in stride, balance or leg swing just before stairs?"
+          }
+        },
+        {
+          "id": "ux_control",
+          "label": {
+            "zh": "使用体验与控制权",
+            "en": "Experience & control"
+          },
+          "prompt": {
+            "zh": "如果让使用者自己切换（按钮、遥控器、特定动作），会更安心还是更麻烦？",
+            "en": "If the user switches modes themselves (button, remote, a gesture), is that reassuring or annoying?"
+          }
+        },
+        {
+          "id": "comfort",
+          "label": {
+            "zh": "舒适与身体负担",
+            "en": "Comfort & body load"
+          },
+          "prompt": {
+            "zh": "切换早晚会不会让残肢受力不均、磨得疼？",
+            "en": "Could switching too early or late load the residual limb unevenly or cause soreness?"
+          }
+        },
+        {
+          "id": "daily_life",
+          "label": {
+            "zh": "日常生活场景",
+            "en": "Daily life"
+          },
+          "prompt": {
+            "zh": "楼梯、斜坡、湿滑地面、拥挤人群里，哪种情况最难判断？",
+            "en": "Among stairs, ramps, wet floors and crowds, which is hardest to judge?"
+          }
+        },
+        {
+          "id": "ethics",
+          "label": {
+            "zh": "伦理与责任",
+            "en": "Ethics & responsibility"
+          },
+          "prompt": {
+            "zh": "如果设备判断错了，应该由谁负责？使用者能不能随时接管？",
+            "en": "If the device misjudges, who is responsible — and can the user always take over?"
+          }
+        }
+      ],
+      "starter_rotation_rank": 19
+    },
+    {
+      "order": 9,
+      "concept_id": "cross-mne-ssp-blink",
+      "card_id": "v4-cross-mne-ssp-blink",
+      "replaces_legacy_topic": false,
+      "change_type": "升级主入口（将 MNE SSP 去伪迹实例 50 放前面并提示查 EOG 看图，45 投影基础降为数学拓展）",
+      "category": "cross_disciplinary",
+      "has_practice": true,
+      "non_stem_friendly": false,
+      "question": {
+        "zh": "把眨眼造成的脑电波动减掉时，我们可能顺手也丢掉了什么？",
+        "en": "When you subtract eye blinks out of a brainwave recording, what might you accidentally throw away too?"
+      },
+      "why_worth_looking": {
+        "zh": "记录脑电（EEG）时，一次眨眼的电信号比大脑本身强得多。去噪从来不是“免费变干净”——每一次滤掉干扰，都是在信号保真与去噪之间做权衡。",
+        "en": "In EEG recordings, a single eye blink is vastly louder than brain activity. Cleaning data is never free—every denoising method trades off removing noise against distorting real signal."
+      },
+      "search_terms": {
+        "zh": [
+          "脑电 去伪迹 SSP",
+          "EOG 眼电干扰",
+          "信号空间投影 MNE"
+        ],
+        "en": [
+          "EEG artifact removal SSP",
+          "EOG blink correction MNE-Python",
+          "signal-space projection"
+        ]
+      },
+      "practice": {
+        "quick_3min": {
+          "zh": "先凭直觉回答：如果把所有和“眨眼方向”相似的波形都压扁，在哪些电极位置（前额还是后脑）最容易误伤真实脑电？",
+          "en": "Before looking: if you flatten every pattern that looks like an eye blink, which scalp region—forehead or back of the head—is most likely to lose real brain signal too?"
+        },
+        "deep_15min": {
+          "zh": "打开 MNE 教程 50，页面内搜索“EOG”跳到“Repairing EOG artifacts with SSP”，只对比加投影前后的波形图（不必运行 Python 代码）；想看几何原理再点数学拓展 45。",
+          "en": "Open MNE Tutorial 50, search the page for 'EOG' to reach 'Repairing EOG artifacts with SSP', and compare the before/after plots (no Python setup needed). Open Tutorial 45 only if you want the linear-algebra intuition."
+        }
+      },
+      "caveat": {
+        "zh": "入门阶段只需看懂前后对比图和“去噪有代价”的权衡，不需要在手机上安装 MNE-Python。",
+        "en": "You only need to inspect the before/after plots to grasp the denoising trade-off—no Python installation needed."
+      },
+      "sources": [
+        {
+          "url": "https://mne.tools/stable/auto_tutorials/preprocessing/50_artifact_correction_ssp.html",
+          "source_name": "MNE-Python Official Documentation",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "where_to_look_first": {
+            "zh": "页面内搜索“EOG”，直接看“Example: EOG and ECG artifact repair”→“Repairing EOG artifacts with SSP”的前后对比图。",
+            "en": "Search the page for 'EOG' and jump to 'Example: EOG and ECG artifact repair' → 'Repairing EOG artifacts with SSP' to view the before/after plots."
+          },
+          "region_scope": "global",
+          "verified_date": "2026-12-25",
+          "verification_note": "Verified MNE 1.13.2 stable tutorial ('Repairing artifacts with SSP') containing exact headings '## Example: EOG and ECG artifact repair' and '### Repairing EOG artifacts with SSP'.",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】MNE-Python 用信号空间投影（SSP）去除眼电（EOG）眨眼伪迹：它先把眨眼对应的空间分布找出来，再把脑电数据投影到与之正交的子空间里。这样能大幅压低眨眼尖峰，但如果真实前额脑电与眨眼空间分布重叠，也会被一起削弱。",
+            "en": "[Offline summary] MNE-Python uses Signal-Space Projection (SSP) to remove EOG eye-blink artifacts by projecting brain data orthogonal to the blink's spatial pattern—greatly reducing blink spikes, at the cost of attenuating any real frontal brain signal sharing that spatial pattern."
+          },
+          "role": "primary_both",
+          "source_role": "mechanism",
+          "semantic_role": "mechanism",
+          "role_note": {
+            "zh": "原理解释：MNE 官方教程演示用 SSP 修复眼电/心电伪迹。",
+            "en": "Mechanism: official MNE tutorial on repairing EOG/ECG artifacts with SSP."
+          },
+          "country_or_system": "International/Global (open-source docs)"
+        },
+        {
+          "url": "https://mne.tools/stable/auto_tutorials/preprocessing/45_projectors_background.html",
+          "source_name": "MNE-Python Documentation (Math Extension)",
+          "source_language": "en",
+          "access_status": "open_no_login",
+          "where_to_look_first": {
+            "zh": "看“What is a projection?”里的三维向量投影到 x,y 平面的几何示意图。",
+            "en": "Look at 'What is a projection?' showing a 3D vector projected onto the x,y plane."
+          },
+          "region_scope": "global",
+          "verified_date": "2026-12-25",
+          "verification_note": "Verified MNE 1.13.2 background tutorial ('Background on projectors and projections') with '## What is a projection?' and '### Example: projection as noise reduction'.",
+          "low_bandwidth_fallback": {
+            "zh": "【离线摘要】数学直觉：把三维空间里的向量 (3, 2, 5) 投影到 x-y 平面得到 (3, 2, 0)，相当于彻底丢掉 z 轴方向——如果噪声主要沿 z 轴，你就消掉了噪声，但也丢掉了原来在 z 轴上的那一点真实信息。",
+            "en": "[Offline summary] Geometric intuition: projecting (3, 2, 5) onto the x-y plane gives (3, 2, 0)—erasing the z-axis noise along with any real signal that happened to point along z."
+          },
+          "role": "extension",
+          "source_role": "mechanism",
+          "semantic_role": "mechanism",
+          "role_note": {
+            "zh": "原理解释：投影作为降噪方法的背景说明。",
+            "en": "Mechanism: background on projections as noise reduction."
+          },
+          "country_or_system": "International/Global (open-source docs)"
+        }
+      ],
+      "pool": "advanced",
+      "starter_rotation_rank": null,
+      "pool_note": {
+        "zh": "进阶池：涉及脑电信号与 SSP 投影，默认首轮不出现；用户主动打开“进阶池 / Advanced pool”后可见。",
+        "en": "Advanced pool: involves EEG signals and SSP projectors; hidden from the default first rotation and shown only when the user opens the Advanced pool."
+      }
+    }
+  ],
+  "non_stem_route": {
+    "route_id": "non-stem-explain-clearly",
+    "theme": {
+      "zh": "把复杂事情解释给别人听",
+      "en": "Explaining complex ideas clearly to someone outside your field"
+    },
+    "core_promise": {
+      "zh": "一条完全不引向写代码的探索路线：从写作、语言、人文、社科、艺术或日常表达出发，延伸到博物馆教育、科学传播与技术写作。",
+      "en": "A complete exploration route with zero steering toward coding—starting from writing, languages, humanities, social sciences, or everyday communication, branching into museum education, science communication, and technical writing."
+    },
+    "branches": [
+      {
+        "id": "museum-education",
+        "title": {
+          "zh": "博物馆教育与展签写作",
+          "en": "Museum Education & Exhibition Interpretation"
+        },
+        "what_you_actually_do": {
+          "zh": "在 50–80 字的展签里，把一件藏品或一段历史讲给第一次路过的普通观众，既不掉书袋，也不居高临下。",
+          "en": "Turn dense curatorial research into 50–80 word gallery labels that invite a first-time visitor to actually look at the object—without jargon or talking down."
+        },
+        "search_terms": {
+          "zh": [
+            "博物馆教育",
+            "展签撰写",
+            "展览阐释",
+            "策展文本"
+          ],
+          "en": [
+            "museum interpretation",
+            "gallery text writing",
+            "exhibition education",
+            "visitor studies"
+          ]
+        },
+        "sources": [
+          {
+            "url": "https://www.hnmuseum.com/zh-hans/aboutus/%E5%A6%82%E4%BD%95%E4%B8%BA%E4%BA%B2%E5%AD%90%E8%A7%82%E4%BC%97%E6%92%B0%E5%86%99%E5%B1%95%E7%AD%BE",
+            "source_name": "湖南省博物馆官网",
+            "source_language": "zh",
+            "access_status": "open_no_login",
+            "where_to_look_first": {
+              "zh": "直接看第 1 条“简化语言，但不过度简化”里的前后句对比。",
+              "en": "Look at Tip #1 ('简化语言，但不过度简化') showing a concrete before/after exhibit label rewrite."
+            },
+            "region_scope": "cn-campus",
+            "verified_date": "2026-12-25",
+            "verification_note": "Verified 2025-11-06 official Hunan Museum guide ('如何为亲子观众撰写展签'): gives concrete rewrite contrasting '该展品体现了早期美索不达米亚的农业经济' vs. '几千年前，美索不达米亚的农民用这个工具种庄稼。'",
+            "low_bandwidth_fallback": {
+              "zh": "【离线摘要】湖南省博物馆展签指南第一条：不要写“该展品体现了早期美索不达米亚的农业经济”，而要写“几千年前，美索不达米亚的农民用这个工具种庄稼”——去掉抽象行话，把人和动作放回句子里。",
+              "en": "[Offline summary] Hunan Museum's label guide contrasts jargon ('embodies early Mesopotamian agricultural economy') with plain human action ('Thousands of years ago, farmers in Mesopotamia used this tool to grow crops')."
+            },
+            "role": "primary_zh",
+            "source_role": "mechanism",
+            "semantic_role": "mechanism",
+            "role_note": {
+              "zh": "写作指南：湖南省博物馆为亲子观众撰写展签的方法与前后对比。",
+              "en": "Writing guide: Hunan Museum tips for family-friendly labels, with a before/after example."
+            },
+            "country_or_system": "China (Hunan Museum)"
+          },
+          {
+            "url": "https://www.vam.ac.uk/blog/museum-life/getting-it-write",
+            "source_name": "Victoria and Albert Museum (V&A, UK)",
+            "source_language": "en",
+            "access_status": "open_no_login",
+            "where_to_look_first": {
+              "zh": "直接扫读编号 1–8 条指南（尤其是 1. Know your audience、2. Write as you would speak、4. Keep it short and snappy、7. Bring in the human element）。",
+              "en": "Scan the numbered guidelines 1–8—especially '1. Know your audience', '2. Write as you would speak', '4. Keep it short and snappy', and '7. Bring in the human element'."
+            },
+            "region_scope": "en-non-us",
+            "verified_date": "2026-12-25",
+            "verification_note": "Verified Nov 26, 2019 V&A Interpretation Team post ('Getting it write!' by Bryony Shepherd, UK): publishes the V&A's updated numbered gallery text writing guidelines openly without login.",
+            "low_bandwidth_fallback": {
+              "zh": "【离线摘要】英国 V&A 博物馆阐释团队公开了展签写作十条准则：了解观众、像说话一样写、用主动语态、短促有力、围绕展品本身、带入人的故事。",
+              "en": "[Offline summary] The UK V&A Interpretation Team's open gallery-text guidelines emphasize knowing your audience, writing as you speak, active voice, short sentences, engaging with the object, and bringing in the human element."
+            },
+            "role": "primary_en",
+            "source_role": "mechanism",
+            "semantic_role": "mechanism",
+            "role_note": {
+              "zh": "写作指南：英国 V&A 展厅文字写作十条。",
+              "en": "Writing guide: V&A ten tips for gallery text."
+            },
+            "country_or_system": "UK (V&A)"
+          }
+        ]
+      },
+      {
+        "id": "science-communication",
+        "title": {
+          "zh": "科学传播与公众参与",
+          "en": "Science Communication & Public Engagement"
+        },
+        "what_you_actually_do": {
+          "zh": "帮不同背景的公众通过提问、互动和日常经验接近科学，而不是单向背诵知识点。",
+          "en": "Design talks, hands-on demos, or public activities that help everyday people connect with science through curiosity and play—not one-way lectures."
+        },
+        "search_terms": {
+          "zh": [
+            "科学传播",
+            "公众科学参与",
+            "科技馆 教育活动设计"
+          ],
+          "en": [
+            "science communication",
+            "public engagement with science",
+            "informal STEM learning"
+          ]
+        },
+        "sources": [
+          {
+            "url": "https://learning.sciencemuseumgroup.org.uk/academy/academy-resources/",
+            "source_name": "Science Museum Group Academy (UK)",
+            "source_language": "en",
+            "access_status": "open_no_login",
+            "where_to_look_first": {
+              "zh": "浏览“STEM Engagement”“Exploring science through play”与“Public engagement”三个主题入口。",
+              "en": "Browse the 'STEM Engagement', 'Exploring science through play', and 'Public engagement' resource sections."
+            },
+            "region_scope": "en-non-us",
+            "verified_date": "2026-12-25",
+            "verification_note": "Verified open UK Science Museum Group Academy resources page covering STEM Engagement, Exploring science through play, and Public engagement.",
+            "low_bandwidth_fallback": {
+              "zh": "【离线摘要】英国科学博物馆集团学院（SMG Academy）公开了公众参与、游戏化科学体验与日常科学传播框架，核心是让观众从自己的生活经验出发提问。",
+              "en": "[Offline summary] The UK Science Museum Group Academy shares open frameworks for public engagement and learning through play—starting from visitors' everyday experiences rather than textbook definitions."
+            },
+            "role": "primary_both",
+            "source_role": "mechanism",
+            "semantic_role": "mechanism",
+            "role_note": {
+              "zh": "参考资源：英国科学博物馆集团学院课程配套资源列表。",
+              "en": "Reference resources: Science Museum Group Academy course resources."
+            },
+            "country_or_system": "UK (Science Museum Group)"
+          }
+        ]
+      },
+      {
+        "id": "technical-writing",
+        "title": {
+          "zh": "技术写作与信息架构",
+          "en": "Technical Writing & Documentation"
+        },
+        "what_you_actually_do": {
+          "zh": "把复杂产品、制度或研究流程整理成结构清晰、一眼能扫读、拿来就能照做的说明文档。",
+          "en": "Turn messy processes, policies, or tools into skimmable, audience-aware guides that someone can actually follow on their first try."
+        },
+        "search_terms": {
+          "zh": [
+            "技术写作",
+            "信息开发",
+            "文档工程师",
+            "用户指南 撰写"
+          ],
+          "en": [
+            "technical writer",
+            "information architecture",
+            "content designer",
+            "documentation principles"
+          ]
+        },
+        "sources": [
+          {
+            "url": "https://zh-style-guide.readthedocs.io/zh-cn/latest/",
+            "source_name": "中文技术文档写作风格指南（开源社区）",
+            "source_language": "zh",
+            "access_status": "open_no_login",
+            "where_to_look_first": {
+              "zh": "先点“语言风格”里的“简洁清晰”“通俗易懂”“用户导向”三节。",
+              "en": "Check the '语言风格' section covering clarity, plain language, and user-centered writing."
+            },
+            "region_scope": "global",
+            "verified_date": "2026-12-25",
+            "verification_note": "Verified open-source ReadTheDocs Chinese technical writing style guide (yikeke, 2020–2025) covering conversational tone, clarity, structure, punctuation, and user-oriented writing.",
+            "low_bandwidth_fallback": {
+              "zh": "【离线摘要】中文技术文档写作风格指南强调：用户导向、对话式表达、一句话只说一件事、用列表和标题降低阅读负担。",
+              "en": "[Offline summary] The open-source Chinese Technical Writing Style Guide focuses on user-oriented, concise, skimmable structure."
+            },
+            "role": "primary_zh",
+            "source_role": "mechanism",
+            "semantic_role": "mechanism",
+            "role_note": {
+              "zh": "写作指南：开源中文技术文档写作风格指南。",
+              "en": "Writing guide: open-source Chinese technical documentation style guide."
+            },
+            "country_or_system": "International/Global (open-source)"
+          },
+          {
+            "url": "https://www.writethedocs.org/guide/writing/docs-principles/",
+            "source_name": "Write the Docs (Global Documentation Community)",
+            "source_language": "en",
+            "access_status": "open_no_login",
+            "where_to_look_first": {
+              "zh": "直接看“Principles for great content”下的“Skimmable”和“Exemplary”两节。",
+              "en": "Jump straight to 'Principles for great content' → 'Skimmable' and 'Exemplary'."
+            },
+            "region_scope": "global",
+            "verified_date": "2026-12-25",
+            "verification_note": "Verified open Write the Docs page with headings 'General documentation principles' and 'Principles for great content' (ARID, Skimmable, Exemplary, Consistent, Current).",
+            "low_bandwidth_fallback": {
+              "zh": "【离线摘要】Write the Docs 社区总结了好文档的核心原则：可扫读（Skimmable，先给结论和小标题）、有具体例子（Exemplary）、术语一致（Consistent）。",
+              "en": "[Offline summary] Write the Docs defines great documentation as Skimmable (clear headings & short paragraphs), Exemplary (concrete examples), Consistent, and Current."
+            },
+            "role": "primary_en",
+            "source_role": "mechanism",
+            "semantic_role": "mechanism",
+            "role_note": {
+              "zh": "写作指南：Write the Docs 文档写作原则。",
+              "en": "Writing guide: Write the Docs documentation principles."
+            },
+            "country_or_system": "International/Global"
+          },
+          {
+            "url": "https://developers.google.com/tech-writing/one",
+            "source_name": "Google for Developers — Technical Writing One (Free Course)",
+            "source_language": "en",
+            "access_status": "open_no_login",
+            "where_to_look_first": {
+              "zh": "看“Learning objectives”，了解技术写作练的是受众意识、主动语态和段落结构（注意：页面正文为英文）。",
+              "en": "Read 'Learning objectives' to see how technical writing focuses on audience awareness, active voice, and clear paragraphs."
+            },
+            "region_scope": "global",
+            "verified_date": "2026-12-25",
+            "verification_note": "Verified free, no-login Google Technical Writing One introduction page (confirmed ?hl=zh-cn still serves English text, so labeled source_language: 'en').",
+            "low_bandwidth_fallback": {
+              "zh": "【离线摘要】Google 免费公开课 Technical Writing One 专练三件事：明确读者是谁、用主动语态删掉冗余词、每段只讲一个中心句。",
+              "en": "[Offline summary] Google's free Technical Writing One focuses on audience awareness, active voice, conciseness, and single-idea paragraphs."
+            },
+            "role": "extension",
+            "source_role": "mechanism",
+            "semantic_role": "mechanism",
+            "role_note": {
+              "zh": "写作课程：Google 技术写作基础（英文）。",
+              "en": "Writing course: Google technical writing basics (English)."
+            },
+            "country_or_system": "United States (Google) — content is writing-general"
+          }
+        ]
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "v4-path-step-cadence",
+      "status": "teaching_example",
+      "status_notice": {
+        "zh": "教学示例（非创始人亲身经历）——可独立试做；真实过来人路径待创始人补充一手事实后再发布。",
+        "en": "Teaching Example (not founder biography) — ready to try tonight; founder's own real path will be added only after first-hand facts are filled in."
+      },
+      "domain": "cross_disciplinary_stem",
+      "title": {
+        "zh": "两晚搞懂一个“步频计算”小算法（全程手机可完成）",
+        "en": "Two Nights to Build & Check a Step-Cadence Rule (Phone-Only Possible)"
+      },
+      "first_screen_summary": {
+        "zh": {
+          "what_tonight": "用 4 个脚落地时刻算清每分钟步数，并找出最容易算错的边界情况。",
+          "tools": "第 1 晚只需手机备忘录；第 2 晚有电脑可跑现成 C++ 小程序，只有手机用表格复核。",
+          "duration": "每晚约 20–30 分钟（教学示例建议用时，非作者实测工时）",
+          "deliverable": "1 份含边界情况的测试样例表 + 1 条简短复现说明。",
+          "how_to_know_right": "输入 [0.0, 0.5, 1.0, 1.5] 秒时得到 120 步/分钟（3 个间隔而非 4 次除以 1.5）；输入只有 1 个时间点时提示“数据不足”。"
+        },
+        "en": {
+          "what_tonight": "Compute steps per minute from 4 foot-landing timestamps and catch the classic off-by-one mistake.",
+          "tools": "Night 1: phone notes only. Night 2: optional desktop C++ snippet, or any mobile spreadsheet.",
+          "duration": "~20–30 min per night (suggested teaching estimate, not recorded author hours)",
+          "deliverable": "1 verified test-case table (including edge cases) + 1 short reproducibility note.",
+          "how_to_know_right": "Input [0.0, 0.5, 1.0, 1.5] s outputs 120 steps/min (3 intervals of 0.5 s, NOT 4 / 1.5); a single timestamp returns 'insufficient data'."
+        }
+      },
+      "verifiable_example": {
+        "inputs": [
+          0,
+          0.5,
+          1,
+          1.5
+        ],
+        "landings": 4,
+        "intervals": 3,
+        "average_interval_sec": 0.5,
+        "cadence_steps_per_min": 120,
+        "wrong_naive_formula": "4 / 1.5 * 60 = 160 (counts 4 points across only 3 intervals!)",
+        "edge_case_single_point": {
+          "input": [
+            0
+          ],
+          "expected": "数据不足 / insufficient data"
+        }
+      },
+      "nights": [
+        {
+          "night": 1,
+          "mobile_doable": true,
+          "title": {
+            "zh": "第 1 晚（纯手机）：列输入、算预期、写清为什么不能用 4 ÷ 1.5",
+            "en": "Night 1 (Mobile Only): List inputs, compute expected answer, explain why 4 ÷ 1.5 is wrong"
+          },
+          "steps": {
+            "zh": [
+              "已知脚落地时刻：0.0、0.5、1.0、1.5 秒，共 4 次落地、3 个间隔，平均间隔 0.5 秒 → 60 ÷ 0.5 = 120 步/分钟。",
+              "在手机备忘录里写下 1 句话：为什么不能直接按“4 次 ÷ 1.5 秒 × 60 = 160”来算？（提示：第 1 次落地在 0.0 秒，4 个点之间只有 3 段间隔。）",
+              "补写两条边界输入：只有 1 个时间点 [0.5] → 提示“数据不足”；间隔不均匀 [0.0, 0.4, 1.0] → 2 个间隔共 1.0 秒，平均 0.5 秒 → 120 步/分钟。",
+              "写下你的计算假设：这些时刻是“每次脚落地（左右交替）”还是“同一只脚落地”？如果记录中有转身或停顿，在旁边注明。"
+            ],
+            "en": [
+              "Given foot-landing timestamps 0.0, 0.5, 1.0, 1.5 s: that's 4 landings and 3 intervals, averaging 0.5 s → 60 / 0.5 = 120 steps/min.",
+              "Write 1 sentence in your notes explaining why '4 / 1.5 × 60 = 160' is wrong (hint: 4 timestamps span only 3 intervals).",
+              "Add two edge cases: single point [0.5] → 'insufficient data'; uneven steps [0.0, 0.4, 1.0] → 2 intervals over 1.0 s → average 0.5 s → 120 steps/min.",
+              "Write down your assumption: are these timestamps every footfall (alternating feet) or one foot only? If the recording includes turns or pauses, note it beside the result."
+            ]
+          }
+        },
+        {
+          "night": 2,
+          "mobile_doable": true,
+          "desktop_optional_note": {
+            "zh": "手机用户用表格公式复核即可完整交付；有电脑者可运行 C++ 小程序并修改输入（独立编译 C++ 需本地编译器或在线工具）。",
+            "en": "Mobile users can finish completely with a spreadsheet check; desktop users can run and modify the C++ snippet (compiling C++ requires a compiler or online runner)."
+          },
+          "title": {
+            "zh": "第 2 晚（电脑 C++ 或手机表格二选一）：验证样例并写 1 条复现说明",
+            "en": "Night 2 (Desktop C++ or Mobile Spreadsheet): Verify test cases & write 1 reproducibility note"
+          },
+          "steps": {
+            "zh": [
+              "手机路线：在表格软件填入 4 个时间点，计算相邻差值平均值与 60/平均间隔，核对是否等于 120，并测试 1 个时间点时的提示。",
+              "电脑路线：运行现成 C++ 步频计算小程序，依次代入 [0.0, 0.5, 1.0, 1.5] 与 [0.5] 验证输出。",
+              "输出 1 条 3 行复现说明：输入数据、计算规则、实际验证结果。"
+            ],
+            "en": [
+              "Mobile option: enter the 4 timestamps in a spreadsheet, compute adjacent differences and 60 / avg_interval, confirm 120, and test the 1-point edge case.",
+              "Desktop option: run the starter C++ snippet with [0.0, 0.5, 1.0, 1.5] and [0.5] and verify both outputs.",
+              "Write a 3-line reproducibility note: inputs, rule used, and verified result."
+            ]
+          }
+        }
+      ],
+      "source_urls": [
+        "https://www.fizziq.org/en/post/5-projects-in-biomechanics-with-a-smartphone/"
+      ],
+      "calculation_assumption": {
+        "title": {
+          "zh": "计算假设：连续、左右脚交替落地",
+          "en": "Calculation assumption: continuous, alternating left-and-right footfalls"
+        },
+        "points": [
+          {
+            "zh": "本路径默认记录的是“每一次脚落地”，左右脚交替：左、右、左、右……这样算出的是步频（step cadence，每分钟步数）。",
+            "en": "This path assumes you record every footfall, alternating left and right: left, right, left, right… This gives step cadence (steps per minute)."
+          },
+          {
+            "zh": "如果只记录同一只脚的落地（例如只记左脚），相邻两次之间是一个“跨步”，算出的是跨步频率（stride cadence），大约是步频的一半。例：[0.0, 0.5, 1.0, 1.5] 若是同一只脚的落地时刻，跨步频率约为 60 次/分钟，对应步频约 120 步/分钟。",
+            "en": "If you record only one foot (e.g., only left-foot landings), each gap is a stride, giving stride cadence, roughly half the step cadence. Example: if [0.0, 0.5, 1.0, 1.5] were same-foot landings, stride cadence would be about 60 per minute, corresponding to about 120 steps per minute."
+          },
+          {
+            "zh": "转身、停下、起步或左右脚不对称时，间隔会变长或不均匀，平均值会被拉低或失真。建议在一段直线、连续行走中记录，并在结果旁注明是否包含转身或停顿。",
+            "en": "During turns, pauses, starting off, or uneven left/right steps, intervals become longer or irregular, which lowers or distorts the average. Record on a straight, continuous stretch and note whether turns or pauses were included."
+          },
+          {
+            "zh": "“大约一半”只在左右脚节奏均匀时成立。",
+            "en": "\"Roughly half\" holds only when left and right steps are evenly timed."
+          }
+        ],
+        "role": "site_exercise"
+      },
+      "phone_only_check": {
+        "all_core_steps_phone_only": true,
+        "tools": {
+          "zh": "手机计时器或秒表 + 手机备忘录；第 2 晚可用手机上的表格 App，或直接在备忘录里手算。",
+          "en": "Phone timer/stopwatch + phone notes; on night 2 use a spreadsheet app on the phone, or calculate by hand in notes."
+        },
+        "laptop_required": false,
+        "optional_desktop": {
+          "zh": "电脑 C++ 小程序仅为可选路线，不是完成条件。",
+          "en": "The desktop C++ snippet is optional and not required to finish."
+        },
+        "note": {
+          "zh": "如果想自己采集落地时刻，可用手机录像回看，逐次记下脚落地的时间；这是可选步骤。",
+          "en": "To collect your own footfall times, you can film yourself walking and note each landing while replaying; this is optional."
+        }
+      },
+      "v41_change": "Item 11: added alternating left/right footfall assumption, stride vs step cadence, turns/pauses; confirmed phone-only completion.",
+      "source_roles": [
+        {
+          "url": "https://www.fizziq.org/en/post/5-projects-in-biomechanics-with-a-smartphone/",
+          "source_role": "mechanism",
+          "country_or_system": "France (FizziQ)"
+        }
+      ]
+    },
+    {
+      "path_id": "v4-path-nonstem-museum-label",
+      "status": "teaching_example",
+      "status_notice": {
+        "zh": "非工科教学示例（零编程、全程手机可做）——基于湖南省博物馆与英国 V&A 博物馆公开展签指南整理。",
+        "en": "Non-STEM Teaching Example (zero coding, 100% mobile-doable) — built on open gallery-text guides from Hunan Museum and the UK V&A Museum."
+      },
+      "domain": "non_stem_communication",
+      "title": {
+        "zh": "两晚把一段专业黑话改写成“60 字博物馆展签”（零代码、纯手机）",
+        "en": "Two Nights to Rewrite a Jargon Paragraph into a 60-Word Museum Label (No Code, Mobile Only)"
+      },
+      "first_screen_summary": {
+        "zh": {
+          "what_tonight": "把一段外行人看不懂的专业定义，改写成一张站在展柜前 15 秒就能读懂的 60 字展签。",
+          "tools": "只需手机备忘录，两晚都无需电脑、账号或编程。",
+          "duration": "每晚约 15–25 分钟（教学示例建议用时）",
+          "deliverable": "1 份“原文 vs 60 字展签”对照稿 + 1 位真实读者对两个问题的回答 + 第 2 版展签与修改记录。",
+          "how_to_know_right": "满足 4 条硬检查：① 不超过 60 字（英文 60 词）；② 出现具体的人或动作；③ 零未解释的专业缩写/行话；④ 找 1 位外专业同学读完后，能用自己的话复述出它在讲什么。"
+        },
+        "en": {
+          "what_tonight": "Turn one jargon-heavy textbook paragraph into a 60-word museum gallery label someone can grasp in 15 seconds.",
+          "tools": "Phone notes only—zero coding, zero laptop, zero accounts across both nights.",
+          "duration": "~15–25 min per night (suggested teaching estimate)",
+          "deliverable": "1 before/after label draft + 1 real reader’s answers to two questions + version 2 with a revision log.",
+          "how_to_know_right": "Passes 4 concrete checks: (1) ≤ 60 words, (2) includes a concrete person or action, (3) zero unexplained jargon, (4) a friend from another major can restate the point in their own words."
+        }
+      },
+      "verifiable_example": {
+        "zh": {
+          "before": "该展品体现了早期美索不达米亚的农业经济。（湖南省博物馆指南反例）",
+          "after": "几千年前，美索不达米亚的农民用这个工具种庄稼。（湖南省博物馆指南正例）",
+          "why_better": "把抽象名词“农业经济”换成了具体的人（农民）和动作（用这个工具种庄稼），零居高临下感。"
+        },
+        "en": {
+          "before": "This artifact exemplifies the socioeconomic transition of early Mesopotamian agrarian systems.",
+          "after": "Thousands of years ago, farmers in Mesopotamia used this tool to grow crops.",
+          "why_better": "Replaces abstract nouns with concrete people and action—following V&A rules #2 (Write as you would speak) and #7 (Bring in the human element)."
+        }
+      },
+      "nights": [
+        {
+          "night": 1,
+          "mobile_doable": true,
+          "title": {
+            "zh": "第 1 晚（纯手机）：选一段你的专业课黑话，按博物馆展签四条尺子改写成 60 字",
+            "en": "Night 1 (Mobile Only): Pick one jargon paragraph from your own course and rewrite it to ≤ 60 words"
+          },
+          "steps": {
+            "zh": [
+              "从你这学期的课本、课件或维基百科里抄出 1 段外行人看一眼就头疼的 100 字定义（历史、文学、法学、生物、经济皆可）。",
+              "读湖南省博物馆展签指南第 1 条（或 V&A 第 1–4、7 条），圈出原文里最抽象的 2 个名词。",
+              "在手机备忘录里把它改写成不超过 60 字的一张展签：必须写出“谁在做什么”，删掉没解释的行话，末尾留 1 个让人想多看一眼的小问题。"
+            ],
+            "en": [
+              "Copy one 80–120 word jargon-heavy paragraph from any course you're taking (history, literature, law, biology, economics—anything).",
+              "Skim V&A's gallery-text rules #1–4 and #7 (audience, conversational tone, active voice, short & snappy, human element), and circle the 2 most abstract words in your original.",
+              "Rewrite it in your phone notes in ≤ 60 words: put a real person or action in the first sentence, cut unexplained jargon, and end with one detail worth noticing."
+            ]
+          }
+        },
+        {
+          "night": 2,
+          "mobile_doable": true,
+          "title": {
+            "zh": "第 2 晚（纯手机）：请 1 位没看过原文的真实读者试读，再根据反馈改出第二版",
+            "en": "Night 2 (Phone Only): Ask 1 real reader who has not seen the original to read it, then make a second revision from their feedback"
+          },
+          "steps": {
+            "zh": [
+              "真实受众反馈：把你的 60 字展签发给或当面拿给 1 位没看过原文的朋友、室友或家人（不要提前解释），请他在 30 秒内读完。",
+              "只问两个问题：①“你脑海里出现了什么画面？” ②“你在哪里停顿了一下？”把原话记在备忘录里。",
+              "第二次修改：根据他的回答改出第 2 版——画面和他想的不一样，就补具体的人或动作；他停顿的词，就换成更日常的说法。",
+              "写 1 句修改记录：“读者说……，所以我把……改成……。”如果方便，可以把第 2 版再给同一个人看一次，确认是否更清楚。这就是一份可以展示的微型作品样本。"
+            ],
+            "en": [
+              "Real-audience feedback: show your 60-word label to 1 friend, roommate or family member who has not seen the original (no explanation beforehand) and let them read it for 30 seconds.",
+              "Ask only two questions: (1) \"What did you picture?\" (2) \"Where did you pause?\" Write down their exact words in your notes.",
+              "Second revision: revise into version 2 based on their answers — if they pictured something different, add a concrete person or action; if a word made them pause, swap it for an everyday one.",
+              "Write 1 line of revision log: \"My reader said…, so I changed… to….\" If convenient, show version 2 to the same person once more to check it is clearer. You now have a small sample you can show."
+            ]
+          }
+        }
+      ],
+      "source_urls": [
+        "https://www.hnmuseum.com/zh-hans/aboutus/%E5%A6%82%E4%BD%95%E4%B8%BA%E4%BA%B2%E5%AD%90%E8%A7%82%E4%BC%97%E6%92%B0%E5%86%99%E5%B1%95%E7%AD%BE",
+        "https://www.vam.ac.uk/blog/museum-life/getting-it-write",
+        "https://www.writethedocs.org/guide/writing/docs-principles/"
+      ],
+      "audience_feedback_step": {
+        "who": {
+          "zh": "1 位没看过原文的朋友、室友或家人",
+          "en": "1 friend, roommate or family member who has not seen the original"
+        },
+        "questions": [
+          {
+            "zh": "你脑海里出现了什么画面？",
+            "en": "What did you picture?"
+          },
+          {
+            "zh": "你在哪里停顿了一下？",
+            "en": "Where did you pause?"
+          }
+        ]
+      },
+      "second_revision_step": {
+        "zh": "必须根据读者反馈改出第 2 版，并留下 1 句修改记录。",
+        "en": "You must produce a version 2 based on the reader’s feedback and leave a 1-line revision log."
+      },
+      "phone_only_check": {
+        "all_core_steps_phone_only": true,
+        "tools": {
+          "zh": "手机备忘录 + 手机聊天或当面交流；不需要电脑、账号或编程。",
+          "en": "Phone notes + phone chat or talking in person; no laptop, account or coding."
+        },
+        "laptop_required": false
+      },
+      "source_roles": [
+        {
+          "url": "https://www.hnmuseum.com/zh-hans/aboutus/%E5%A6%82%E4%BD%95%E4%B8%BA%E4%BA%B2%E5%AD%90%E8%A7%82%E4%BC%97%E6%92%B0%E5%86%99%E5%B1%95%E7%AD%BE",
+          "source_role": "mechanism",
+          "country_or_system": "China (Hunan Museum)"
+        },
+        {
+          "url": "https://www.vam.ac.uk/blog/museum-life/getting-it-write",
+          "source_role": "mechanism",
+          "country_or_system": "UK (V&A)"
+        },
+        {
+          "url": "https://www.writethedocs.org/guide/writing/docs-principles/",
+          "source_role": "mechanism",
+          "country_or_system": "International/Global"
+        }
+      ]
+    }
+  ],
+  "explore_v41": {
+    "id": "explore-life-events-v41",
+    "replaces": "micro_experience.abilities (4 abstract self-rated abilities)",
+    "prompt_title": {
+      "zh": "回想一件你做过的小事",
+      "en": "Think of something small you have actually done"
+    },
+    "intro": {
+      "zh": "不用评价自己“擅长什么”。下面是一些很多人在生活里做过的小事，选一件你做过的，或者选“我暂时想不到”。",
+      "en": "No need to rate what you are \"good at\". Below are small things many people have done in everyday life. Pick one you have done, or choose \"Not sure yet\"."
+    },
+    "anti_test_notice": {
+      "zh": "这不是性格测试，也不是职业性格测试，不会给你贴类型标签，也不预测你适合什么工作。它只是从一件你做过的小事出发，带你看一个你可能没听过的方向。",
+      "en": "This is not a personality test or a career aptitude test. It will not label you as a type or predict which job suits you. It simply starts from one small thing you have done and shows you a direction you may not have heard of."
+    },
+    "events": [
+      {
+        "id": "explained-to-classmate",
+        "label": {
+          "zh": "帮同学讲懂一道题",
+          "en": "Explained a tricky concept to a classmate"
+        },
+        "unfamiliar_direction": {
+          "zh": "博物馆教育 / 展览阐释：博物馆专门研究怎么让第一次来的普通观众看懂一件展品。",
+          "en": "Museum education / interpretation: museums study how to help a first-time visitor understand an object."
+        },
+        "real_case": {
+          "zh": {
+            "url": "https://www.hnmuseum.com/zh-hans/aboutus/%E5%A6%82%E4%BD%95%E4%B8%BA%E4%BA%B2%E5%AD%90%E8%A7%82%E4%BC%97%E6%92%B0%E5%86%99%E5%B1%95%E7%AD%BE",
+            "title": {
+              "zh": "湖南省博物馆：如何为亲子观众撰写展签",
+              "en": "Hunan Museum: writing labels for family visitors"
+            },
+            "source_role": "mechanism",
+            "semantic_role": "mechanism",
+            "role_note": {
+              "zh": "写作指南，给出把抽象名词换成“人与动作”的前后对比。",
+              "en": "Writing guide with a before/after example replacing abstract nouns with people and actions."
+            },
+            "country_or_system": "China (Hunan Museum)"
+          },
+          "en": {
+            "url": "https://www.vam.ac.uk/blog/museum-life/getting-it-write",
+            "title": {
+              "zh": "V&A Museum (UK): Getting it write!",
+              "en": "V&A Museum (UK): Getting it write!"
+            },
+            "source_role": "mechanism",
+            "semantic_role": "mechanism",
+            "role_note": {
+              "zh": "英国 V&A 展厅文字写作十条。",
+              "en": "The V&A’s ten gallery-text tips."
+            },
+            "country_or_system": "UK (V&A)"
+          }
+        },
+        "searchable_terms": {
+          "zh": [
+            "博物馆教育",
+            "展签撰写",
+            "展览阐释",
+            "费曼学习法 讲给别人听"
+          ],
+          "en": [
+            "museum interpretation",
+            "gallery text writing",
+            "visitor studies",
+            "explaining concepts simply"
+          ]
+        },
+        "micro_experience": {
+          "zh": "3 分钟，只用手机：选一道你曾经讲明白的题或一个概念，在备忘录里用不超过 40 字、不用专业词，重新讲一遍。",
+          "en": "3 minutes, phone only: pick a problem or concept you once explained well, and re-explain it in your notes in 40 words or fewer, without technical terms."
+        },
+        "related_card_ids": [
+          "v41-humanities-museum-label",
+          "v4-cross-fourier-sound"
+        ]
+      },
+      {
+        "id": "compared-reviews",
+        "label": {
+          "zh": "买东西前认真对比测评",
+          "en": "Compared reviews carefully before buying something"
+        },
+        "unfamiliar_direction": {
+          "zh": "循证思维 / 混杂因素：研究“两个现象一起出现”时，背后可能有第三个因素同时影响两者。",
+          "en": "Evidence thinking / confounding: when two things appear together, a third factor may be driving both."
+        },
+        "real_case": {
+          "zh": {
+            "url": "https://catalogofbias.org/biases/confounding/",
+            "title": {
+              "zh": "牛津大学 CEBM：混杂（Confounding）",
+              "en": "Oxford CEBM: Confounding"
+            },
+            "source_role": "mechanism",
+            "role_note": {
+              "zh": "原理解释：定义混杂因素如何扭曲暴露与结果之间的关联。",
+              "en": "Mechanism: defines how a confounder distorts an association."
+            },
+            "country_or_system": "UK (University of Oxford CEBM)"
+          },
+          "en": {
+            "url": "https://catalogofbias.org/biases/confounding/",
+            "title": {
+              "zh": "Oxford CEBM: Confounding",
+              "en": "Oxford CEBM: Confounding"
+            },
+            "source_role": "mechanism",
+            "role_note": {
+              "zh": "Mechanism: defines how a confounder distorts an association.",
+              "en": "Mechanism: defines how a confounder distorts an association."
+            },
+            "country_or_system": "UK (University of Oxford CEBM)"
+          }
+        },
+        "searchable_terms": {
+          "zh": [
+            "混杂因素",
+            "相关不等于因果",
+            "循证",
+            "测评 利益相关"
+          ],
+          "en": [
+            "confounding variable",
+            "correlation is not causation",
+            "evidence-based evaluation",
+            "sponsored review"
+          ]
+        },
+        "micro_experience": {
+          "zh": "3 分钟，只用手机：回想你最近对比过的两款商品，写下一条测评里“看起来很好，但可能有别的原因”的说法，并猜一个可能的第三因素（比如测评人是否收了样品）。",
+          "en": "3 minutes, phone only: think of two products you compared recently. Write down one review claim that sounds convincing but might have another cause, and guess one possible third factor (for example, whether the reviewer received a free sample)."
+        },
+        "related_card_ids": [
+          "v4-cross-confounding"
+        ]
+      },
+      {
+        "id": "organized-activity",
+        "label": {
+          "zh": "组织过一次小活动或拉人协调",
+          "en": "Organized a small group activity or coordinated people"
+        },
+        "unfamiliar_direction": {
+          "zh": "开源社区协作 / 社区运营：很多公开协作项目最缺的是有人组织讨论、安排活动、帮新人融入，这些都不需要写代码。",
+          "en": "Open-source community collaboration / community management: many open projects most need people who organise discussions, plan events and welcome newcomers — none of which requires code."
+        },
+        "real_case": {
+          "zh": {
+            "url": "https://opensource.guide/zh-hans/how-to-contribute/",
+            "title": {
+              "zh": "Open Source Guides（简体中文）：如何为开源做贡献",
+              "en": "Open Source Guides (Simplified Chinese): How to Contribute"
+            },
+            "source_role": "mechanism",
+            "role_note": {
+              "zh": "方法指南：列出组织研讨会、会议、整理问题等非代码贡献。",
+              "en": "Guide listing non-code contributions such as organising workshops, conferences and issues."
+            },
+            "country_or_system": "International/Global"
+          },
+          "en": {
+            "url": "https://opensource.guide/how-to-contribute/",
+            "title": {
+              "zh": "Open Source Guides: How to Contribute to Open Source",
+              "en": "Open Source Guides: How to Contribute to Open Source"
+            },
+            "source_role": "mechanism",
+            "role_note": {
+              "zh": "Guide listing \"Do you like planning events?\" and \"Do you like organizing?\".",
+              "en": "Guide listing \"Do you like planning events?\" and \"Do you like organizing?\"."
+            },
+            "country_or_system": "International/Global"
+          }
+        },
+        "searchable_terms": {
+          "zh": [
+            "开源社区 贡献",
+            "社区运营",
+            "活动策划",
+            "公众参与 组织"
+          ],
+          "en": [
+            "open source community management",
+            "non-code contributions",
+            "event coordination",
+            "community organizing"
+          ]
+        },
+        "micro_experience": {
+          "zh": "3 分钟，只用手机：回想你组织过的一次小活动，在备忘录写四行：目标、谁负责什么、截止时间、当时卡住的地方。",
+          "en": "3 minutes, phone only: recall a small activity you organised and write four lines in your notes: goal, who did what, deadline, and where things got stuck."
+        },
+        "related_card_ids": [
+          "v4-opp-opensource-first",
+          "v4-opp-email-lab"
+        ]
+      },
+      {
+        "id": "edited-wording",
+        "label": {
+          "zh": "帮别人改过文案、PPT 或通知",
+          "en": "Edited someone’s wording, slides, or announcement"
+        },
+        "unfamiliar_direction": {
+          "zh": "技术写作 / 内容设计：专门研究怎么把说明、通知、文档写得让读者一次就看懂。",
+          "en": "Technical writing / content design: a field devoted to making instructions, announcements and documents understandable on first read."
+        },
+        "real_case": {
+          "zh": {
+            "url": "https://zh-style-guide.readthedocs.io/zh-cn/latest/",
+            "title": {
+              "zh": "中文技术文档写作风格指南",
+              "en": "Chinese Technical Documentation Style Guide"
+            },
+            "source_role": "mechanism",
+            "role_note": {
+              "zh": "写作指南：讲语言风格、标题、句子、标点等。",
+              "en": "Writing guide covering style, headings, sentences and punctuation."
+            },
+            "country_or_system": "International/Global (open-source)"
+          },
+          "en": {
+            "url": "https://developers.google.com/tech-writing/one",
+            "title": {
+              "zh": "Google for Developers: Technical Writing One",
+              "en": "Google for Developers: Technical Writing One"
+            },
+            "source_role": "mechanism",
+            "role_note": {
+              "zh": "写作课程：强调清晰、简洁和读者意识。",
+              "en": "Writing course focused on clarity, conciseness and audience awareness."
+            },
+            "country_or_system": "United States (Google) — content is writing-general"
+          }
+        },
+        "searchable_terms": {
+          "zh": [
+            "技术写作",
+            "内容设计",
+            "公文 通知 写作",
+            "风格指南"
+          ],
+          "en": [
+            "technical writing",
+            "content design",
+            "UX writing",
+            "plain language"
+          ]
+        },
+        "micro_experience": {
+          "zh": "3 分钟，只用手机：找一条你收到的通知（班级群、社团、快递都行），把其中一句改得更短、更清楚，保留原意。",
+          "en": "3 minutes, phone only: find an announcement you received (class group, club, delivery notice) and rewrite one sentence to be shorter and clearer while keeping the meaning."
+        },
+        "related_card_ids": [
+          "v41-humanities-museum-label",
+          "v4-opp-opensource-first"
+        ]
+      },
+      {
+        "id": "noticed-detail",
+        "label": {
+          "zh": "总能注意到别人忽略的小细节",
+          "en": "Noticed a tiny detail everyone else walked past"
+        },
+        "unfamiliar_direction": {
+          "zh": "日常设计 / 交互设计：研究门、按钮、标识这些日常物品为什么好用或难用。",
+          "en": "Everyday design / interaction design: studies why everyday things like doors, buttons and signs are easy or hard to use."
+        },
+        "real_case": {
+          "zh": {
+            "url": "https://www.biosmonthly.com/article/8400",
+            "title": {
+              "zh": "BIOS monthly：設計需要心理學（一）唐納．諾曼的使用者中心思維",
+              "en": "BIOS monthly (Traditional Chinese): design needs psychology — Don Norman"
+            },
+            "source_role": "mechanism",
+            "role_note": {
+              "zh": "原理解释：以“门”为例讲诺曼的使用者中心设计原则。",
+              "en": "Mechanism: uses doors to explain Norman’s user-centred design principles."
+            },
+            "country_or_system": "Taiwan (BIOS monthly, Traditional Chinese)"
+          },
+          "en": {
+            "url": "https://ixdf.org/literature/article/your-gateway-to-ux-design-norman-doors",
+            "title": {
+              "zh": "Interaction Design Foundation: Norman Doors",
+              "en": "Interaction Design Foundation: Norman Doors"
+            },
+            "source_role": "mechanism",
+            "role_note": {
+              "zh": "原理解释：解释“诺曼门”、推/拉提示与意符。",
+              "en": "Mechanism: explains Norman doors, push/pull cues and signifiers."
+            },
+            "country_or_system": "International/Global (Interaction Design Foundation)"
+          }
+        },
+        "searchable_terms": {
+          "zh": [
+            "诺曼门",
+            "设计心理学",
+            "交互设计",
+            "无障碍设计",
+            "人因工程"
+          ],
+          "en": [
+            "Norman door",
+            "design of everyday things",
+            "interaction design",
+            "accessibility",
+            "human factors"
+          ]
+        },
+        "micro_experience": {
+          "zh": "3 分钟，只用手机：环顾你现在所在的房间，找一个“让人犹豫了一下才知道怎么用”的东西（门、开关、水龙头、App 按钮），拍下来并写一句它让人犹豫的原因。",
+          "en": "3 minutes, phone only: look around the room you are in and find one thing that makes people hesitate before knowing how to use it (door, switch, tap, app button). Photograph it and write one sentence on why."
+        },
+        "related_card_ids": [
+          "v41-design-norman-doors",
+          "v41-design-transit-map"
+        ]
+      }
+    ],
+    "surprise_entry": {
+      "id": "not-sure-show-me-around",
+      "label": {
+        "zh": "我暂时想不到，带我随便看看",
+        "en": "Not sure yet — show me around"
+      },
+      "behavior": {
+        "zh": "按下面的顺序轮流展示不同领域的首轮卡，人文/语言/设计与自然科学交替出现；每次点“再看一张”换到下一个领域，不记录到服务器。",
+        "en": "Cycles through starter cards from different fields, alternating humanities/language/design with natural sciences; each \"show another\" moves to the next field. Nothing is sent to a server."
+      },
+      "cycle_card_ids": [
+        "v41-design-norman-doors",
+        "v4-cur-bioluminescent-fish",
+        "v41-language-meaning-shift",
+        "v4-cur-penguin-huddle",
+        "v41-design-transit-map",
+        "v4-cross-confounding",
+        "v41-humanities-museum-label",
+        "v4-cur-slime-mold-path",
+        "v4-opp-dorm-prototype",
+        "v4-cross-fourier-sound"
+      ]
+    }
+  }
+}

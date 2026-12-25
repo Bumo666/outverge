@@ -1,0 +1,273 @@
+[
+  {
+    "order": 12,
+    "concept_id": "cur-rocket-staging",
+    "card_id": "v4-cur-rocket-staging",
+    "replaces_legacy_topic": true,
+    "change_type": "必改前提（修正原题把大部分起飞质量归给空箱的错误；NASA 原文明确指出大部分起飞质量是推进剂，烧完后再抛弃变累赘的空级）",
+    "category": "pure_curiosity",
+    "has_practice": false,
+    "non_stem_friendly": true,
+    "question": {
+      "zh": "燃料已经烧完了，为什么还要把那一级火箭扔掉？",
+      "en": "Once the first stage's fuel has burned off, why throw that whole piece of the rocket away?"
+    },
+    "why_worth_looking": {
+      "zh": "起飞时火箭绝大部分重量其实是推进剂；等燃料烧光，原本用来装燃料的巨大空箱和发动机反而成了拖慢后面加速的死重。看完就能懂，不必做任何打卡。",
+      "en": "At liftoff, most of a rocket's weight is propellant—so once that fuel is gone, the huge empty tank and engine become dead weight dragging down every meter per second left to orbit."
+    },
+    "search_terms": { "zh": [], "en": [] },
+    "caveat": {
+      "zh": "纯粹好奇卡：看完觉得有意思就可以直接离开，不设实践任务，也不计入练习完成。",
+      "en": "Pure curiosity card: enjoying the idea is enough—no practice task or completion tracking."
+    },
+    "replacement_log": "Fixed factual premise per Appendix #12: NASA explicitly writes 'Most of the weight of the rocket is the weight of the propellants. As the propellants are burned off during powered ascent, a larger proportion of the weight of the vehicle becomes the near-empty tankage and structure.'",
+    "sources": [
+      {
+        "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/booster-staging-interactive/",
+        "source_name": "NASA — Beginner’s Guide to Aeronautics",
+        "source_language": "en",
+        "access_status": "open_no_login",
+        "where_to_look_first": {
+          "zh": "先读“Rockets”一节的后半段（推进剂占起飞重量大头、烧完后空箱占比变大），再看“Serial Staging”。",
+          "en": "Read the 'Rockets' section (propellant mass vs. near-empty tankage) and 'Serial Staging'."
+        },
+        "region_scope": "global",
+        "verified_date": "2026-12-25",
+        "verification_note": "Verified NASA Glenn Beginner's Guide page ('Booster Staging Interactive'): states payload is a small portion of lift-off weight, most weight is propellants, and discarding near-empty tankage/structure lightens the vehicle to achieve orbital velocity.",
+        "low_bandwidth_fallback": {
+          "zh": "【离线摘要】NASA 航空入门指南解释：对入轨火箭来说，有效载荷只占起飞总重的一小部分，绝大部分重量是推进剂。随着燃料烧完，原本必须做这么大的空燃料箱和结构占剩下重量的比例越来越高；把用完的第一级扔掉（分级），剩下的第二级才推得动自己达到入轨速度。",
+          "en": "[Offline summary] NASA explains that most of a launcher's liftoff weight is propellant. As fuel burns away, the empty tank and structure make up a huge share of what's left—dropping that spent stage lets the smaller upper stage reach orbital velocity."
+        },
+        "role": "primary_both"
+      }
+    ]
+  },
+  {
+    "order": 13,
+    "concept_id": "cur-bioluminescent-fish",
+    "card_id": "v4-cur-bioluminescent-fish",
+    "replaces_legacy_topic": false,
+    "change_type": "保留并把摘要具体结论移到入口（核实 PLOS ONE 摘要：海鱼中 27 次独立演化发光，用于交流、捕食与繁殖，不暗示单一用途）",
+    "category": "pure_curiosity",
+    "has_practice": false,
+    "non_stem_friendly": true,
+    "question": {
+      "zh": "这项研究在海鱼中推断出了 27 次独立演化发光的事件——它们亮起来，都是为了同一件事吗？",
+      "en": "Marine fishes evolved bioluminescence independently at least 27 times—are they all lighting up for the same reason?"
+    },
+    "why_worth_looking": {
+      "zh": "在漆黑的海洋里，自己发光不是某一条鱼的偶然绝技，而是被不同鱼类支系一次又一次“重新发明”出来的工具——用来交流、捕食，也用来寻找伴侣。",
+      "en": "Making your own light in the ocean wasn't a one-off evolutionary fluke—different marine fish lineages reinvented it over and over for communication, feeding, and reproduction."
+    },
+    "search_terms": { "zh": [], "en": [] },
+    "caveat": {
+      "zh": "纯粹好奇卡：研究发现发光在不同鱼类支系中承担交流、捕食、繁殖等多种功能，不暗示所有发光都在解决同一问题。",
+      "en": "Pure curiosity card: bioluminescence serves multiple functions (communication, feeding, reproduction) across lineages—no practice task required."
+    },
+    "sources": [
+      {
+        "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0155154",
+        "source_name": "PLOS ONE (Davis, Sparks & Smith, 2016)",
+        "source_language": "en",
+        "access_status": "open_no_login",
+        "where_to_look_first": {
+          "zh": "直接读“Abstract”全段（不到 180 词），注意 80% 海洋比例、27 次独立演化，以及交流/捕食/繁殖三种用途。",
+          "en": "Read just the 'Abstract' (under 180 words) for the 27 independent evolutionary events and the roles in communication, feeding, and reproduction."
+        },
+        "region_scope": "global",
+        "verified_date": "2026-12-25",
+        "verification_note": "Verified open-access PLOS ONE paper (June 8, 2016): Abstract explicitly states 'We recover 27 independent evolutionary events of bioluminescence, all among marine fish lineages' and cites communication, feeding, and reproduction.",
+        "low_bandwidth_fallback": {
+          "zh": "【离线摘要】2016 年 PLOS ONE 论文分析辐鳍鱼类演化树，发现海鱼独立演化出生物发光至少 27 次（占已知后生动物发光属的 80% 都在海洋里）。不同鱼类发光的用途并不相同：有的用于同伴交流、有的用于捕食诱饵、有的用于繁殖求偶，而且用于交流的支系物种多样性尤为突出。",
+          "en": "[Offline summary] Davis et al. (2016, PLOS ONE) recovered 27 independent evolutions of bioluminescence across marine ray-finned fishes—used variously for communication, feeding, and reproduction, with notably high species richness in lineages using light for communication."
+        },
+        "role": "primary_both"
+      }
+    ]
+  },
+  {
+    "order": 14,
+    "concept_id": "cur-penguin-huddle",
+    "card_id": "v4-cur-penguin-huddle",
+    "replaces_legacy_topic": false,
+    "change_type": "保留并补齐视频入口与免 YouTube 备选（IOPscience 原站自带 Video abstract 与文字摘要，YouTube 标为地区受限增值入口）",
+    "category": "pure_curiosity",
+    "has_practice": false,
+    "non_stem_friendly": true,
+    "question": {
+      "zh": "把目光盯住企鹅群最边缘的一只，下一秒，整个群体哪里会动？",
+      "en": "Fix your eyes on a single penguin at the edge of a huddle—where does the whole crowd move next?"
+    },
+    "why_worth_looking": {
+      "zh": "南极零下 50°C 的大风里，几百只帝企鹅紧紧挤成一团，却没有谁在发号施令。只要有一只稍微挪一小步，就会像堵车车流一样，把一道波传遍整个企鹅群。",
+      "en": "In −50 °C Antarctic winds, hundreds of emperor penguins pack tightly with no leader—yet a tiny shuffle by one bird sends a traffic-like wave rippling through the entire huddle."
+    },
+    "search_terms": { "zh": [], "en": [] },
+    "caveat": {
+      "zh": "纯粹好奇卡：YouTube 视频摘要在部分网络环境可能无法打开，可直接访问 IOPscience 论文原页查看开放摘要与站内 Video abstract。",
+      "en": "Pure curiosity card: if YouTube is unavailable on your network, the open-access IOPscience paper page hosts the abstract and embedded Video abstract directly."
+    },
+    "sources": [
+      {
+        "url": "https://iopscience.iop.org/article/10.1088/1367-2630/15/12/125022",
+        "source_name": "New Journal of Physics (IOPscience Open Access)",
+        "source_language": "en",
+        "access_status": "open_no_login",
+        "where_to_look_first": {
+          "zh": "打开页面后先看“Abstract”旁的“Video abstract / Download video”，再读摘要。",
+          "en": "Look for the 'Video abstract' right beside the Abstract on the open-access article page."
+        },
+        "region_scope": "global",
+        "verified_date": "2026-12-25",
+        "verification_note": "Verified open-access IOPscience HTML (Gerum et al., 2013, New J. Phys. 15 125022): hosts Abstract, 'Download video', and 'Download transcript' directly without login.",
+        "low_bandwidth_fallback": {
+          "zh": "【离线摘要】2013 年《New Journal of Physics》论文发现：帝企鹅在零下 50°C、风速 200 km/h 的南极冬天排成紧密三角晶格抱团取暖。只要任何一只企鹅往前挪一点，就会推着前面、拉着后面跟着挪，像公路车流一样形成传遍全群的“行波”，既让队列更紧实，也让整个企鹅群缓慢移动并与其他小群合并。",
+          "en": "[Offline summary] Gerum et al. (2013, New J. Phys.) modeled emperor penguin huddles like traffic flow: when one bird steps forward, it nudges neighbors ahead and pulls neighbors behind, sending a traveling wave that packs the huddle tighter and shifts the whole group without any leader."
+        },
+        "role": "primary_both"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Yeu90S1PKlE",
+        "source_name": "NewJournalofPhysics (YouTube Video Abstract, 2:38)",
+        "source_language": "en",
+        "access_status": "region_restricted_fallback_needed",
+        "where_to_look_first": {
+          "zh": "全片仅 2 分 38 秒，直接看企鹅群延时镜头里波纹传过群体的画面（若无法打开 YouTube，请用上方 IOPscience 原页）。",
+          "en": "Only 2:38 long—watch the time-lapse of waves passing across the huddle (use the IOPscience link above if YouTube is blocked)."
+        },
+        "region_scope": "global",
+        "verified_date": "2026-12-25",
+        "verification_note": "Verified YouTube video abstract by NewJournalofPhysics (published 2013-12-17, duration 2:38) with full scientific summary in description.",
+        "low_bandwidth_fallback": {
+          "zh": "【免 YouTube 备选】直接打开上方 IOPscience 原页点击 Download video 或阅读文字摘要。",
+          "en": "[No-YouTube fallback] Use the IOPscience article link above for the direct video download and text abstract."
+        },
+        "role": "extension"
+      }
+    ]
+  },
+  {
+    "order": 15,
+    "concept_id": "cur-slime-mold-path",
+    "card_id": "v4-cur-slime-mold-path",
+    "replaces_legacy_topic": true,
+    "change_type": "换首个媒介并补免 YouTube 开放备选（先看中垣俊之分享 + PMC 2023 开放综述，arXiv 数学证明明确分层为进阶）",
+    "category": "pure_curiosity",
+    "has_practice": false,
+    "non_stem_friendly": true,
+    "question": {
+      "zh": "没有大脑也没有地图，一团单细胞黏菌怎么在两堆燕麦之间留下近路？",
+      "en": "With no brain and no map, how does a single-celled slime mold leave behind the shortest path between two piles of oats?"
+    },
+    "why_worth_looking": {
+      "zh": "它先向四面八方铺开管状网络，再让有养分流过的管道变粗、空跑的管道萎缩——不用中央大脑，也能长出近似最优的交通网。",
+      "en": "It spreads tubes everywhere first, thickens the ones carrying nutrients, and lets dead ends wither—finding near-optimal routes with zero central controller."
+    },
+    "search_terms": { "zh": [], "en": [] },
+    "caveat": {
+      "zh": "中垣俊之演讲为科普分享而非数学证明；YouTube 在部分地区不可访问时，可直接阅读免登录的 PMC 开放综述；arXiv 论文仅作数学收敛证明的进阶拓展。",
+      "en": "Nakagaki's talk is an accessible overview rather than a mathematical proof. If YouTube is unavailable, use the open-access PMC review; the arXiv paper is layered as an optional math proof."
+    },
+    "replacement_log": "Layered sources per Appendix #15: promoted Toshiyuki Nakagaki's TEDxSapporo talk (with verified transcript check) as first media, added verified open-access non-YouTube fallback (PMC10770251, 2023 Animal Cognition review, 'Orientation and navigation'), and kept arXiv:1106.0423 explicitly labeled as math-proof extension.",
+    "sources": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10770251/",
+        "source_name": "Animal Cognition — Chris R. Reid (PMC Open Access, 2023)",
+        "source_language": "en",
+        "access_status": "open_no_login",
+        "where_to_look_first": {
+          "zh": "直接跳到“Orientation and navigation”小节（免登录、免 YouTube，全球可直达），看黏菌如何通过铺网+裁剪走通迷宫。",
+          "en": "Jump straight to 'Orientation and navigation' (open access, works without YouTube) on how Physarum builds and prunes exploratory networks."
+        },
+        "region_scope": "global",
+        "verified_date": "2026-12-25",
+        "verification_note": "Verified open-access 2023 review ('Thoughts from the forest floor: a review of cognition in the slime mould Physarum polycephalum', Anim Cogn 26:1783–1797) with exact section '### Orientation and navigation' discussing maze-solving and path optimization.",
+        "low_bandwidth_fallback": {
+          "zh": "【离线摘要】多头绒泡菌（Physarum polycephalum）没有神经系统，却能解迷宫：先铺满迷宫所有通道，一旦两处食物被连上，养分流动最顺畅的最短管道就会不断变粗，其余死胡同和绕远路的管道逐渐收回，最后只留下一条近路。",
+          "en": "[Offline summary] Physarum polycephalum has no brain yet solves mazes: it first floods every corridor, then reinforces tubes carrying strong nutrient flow between food sources while retracting dead ends and longer detours until only a short route remains."
+        },
+        "role": "fallback_open"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=p4C-7ina7-o",
+        "source_name": "TEDxSapporo — Toshiyuki Nakagaki (19:29, 日语演讲含字幕)",
+        "source_language": "ja",
+        "access_status": "region_restricted_fallback_needed",
+        "where_to_look_first": {
+          "zh": "全片 19:29，中段（展示燕麦与迷宫实验处）最直观；演讲语言为日语，可开字幕。若打不开 YouTube，请看上方 PMC 开放综述。",
+          "en": "19:29 Japanese talk with subtitles—jump to the middle section where Nakagaki shows oats in a maze and the railway-network comparison. Use the PMC link above if YouTube is unavailable."
+        },
+        "region_scope": "global",
+        "verified_date": "2026-12-25",
+        "verification_note": "Verified TEDx Talks video (2015-11-06, 19:29) by Hokkaido University Prof. Toshiyuki Nakagaki (2x Ig Nobel laureate); transcript confirms oatmeal feeding, 4-hour maze expansion, and 4-corridor shortest-path pruning.",
+        "low_bandwidth_fallback": {
+          "zh": "【免 YouTube 备选】中垣俊之在演讲中展示：把燕麦放在迷宫两端，约 4 小时后黏菌伸展覆盖四条通路，随后收回多余分支，只留下连接食物的最短管道。详见上方 PMC 开放综述。",
+          "en": "[No-YouTube fallback] In the talk, Nakagaki places oats at two ends of a maze; after ~4 hours the slime mold spans four corridors, then retracts longer branches to keep the shortest tube. See the open PMC review above."
+        },
+        "role": "primary_both"
+      },
+      {
+        "url": "https://arxiv.org/abs/1106.0423",
+        "source_name": "arXiv — Bonifaci, Mehlhorn & Varma (Math Proof Extension)",
+        "source_language": "en",
+        "access_status": "open_no_login",
+        "where_to_look_first": {
+          "zh": "进阶拓展：只读 Abstract，了解数学家如何证明黏菌的管道动力学方程确实收敛到最短路径。",
+          "en": "Optional math extension: read the Abstract to see how theorists proved the slime-mold flow equations converge to the shortest path."
+        },
+        "region_scope": "global",
+        "verified_date": "2026-12-25",
+        "verification_note": "Verified arXiv:1106.0423 ('Physarum Can Compute Shortest Paths', v3 Oct 2011) by Vincenzo Bonifaci, Kurt Mehlhorn, Girish Varma.",
+        "low_bandwidth_fallback": {
+          "zh": "【离线摘要】进阶数学拓展：三位计算机科学家证明，哪怕没有全局地图，遵循黏菌流量反馈方程的网络动力学也会在数学上收敛到最短路径。",
+          "en": "[Offline summary] Math extension: Bonifaci, Mehlhorn, and Varma proved mathematically that the local flow-feedback dynamics of Physarum converge to the shortest path."
+        },
+        "role": "extension"
+      }
+    ]
+  },
+  {
+    "order": 16,
+    "concept_id": "cur-circadian-clock",
+    "card_id": "v4-cur-circadian-clock",
+    "replaces_legacy_topic": false,
+    "change_type": "换成日常问题（直指 Figure 1 人体相位反应曲线，不做健康自测、打卡或关键词任务）",
+    "category": "pure_curiosity",
+    "has_practice": false,
+    "non_stem_friendly": true,
+    "question": {
+      "zh": "既然脑子里已经有一口生物钟，为什么每天还要靠“天亮”来校准？",
+      "en": "If your brain already has an internal clock, why does it still need morning daylight to stay on time?"
+    },
+    "why_worth_looking": {
+      "zh": "人体内部的节律周期并不刚好等于 24 小时，而且同一束光在不同时间照进眼睛，可能把你的生物钟拨快，也可能反而拨慢。",
+      "en": "Your internal pacemaker drifts slightly away from 24 hours—and the exact same bright light can push your clock earlier or later depending on when it hits your eyes."
+    },
+    "search_terms": { "zh": [], "en": [] },
+    "caveat": {
+      "zh": "纯粹好奇卡：如果看不懂专业曲线图，只记住“光在不同时间会把生物钟往相反方向拨”就已经够了；不要求健康自测或作息打卡。",
+      "en": "Pure curiosity card: if the graph looks technical, simply noticing that light shifts your clock in opposite directions at different hours is plenty—no sleep tracking or self-test."
+    },
+    "sources": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3553574/",
+        "source_name": "Dialogues in Clinical Neuroscience (Münch & Bromundt, 2012, PMC)",
+        "source_language": "en",
+        "access_status": "open_no_login",
+        "where_to_look_first": {
+          "zh": "直接看 Figure 1（人体相位反应曲线）：0 线上方代表把生物钟拨早，下方代表拨晚，注意看光照时间点怎么改变方向。",
+          "en": "Look straight at Figure 1 (The human phase response curve): positive values mean phase advances (earlier), negative values mean delays (later)."
+        },
+        "region_scope": "global",
+        "verified_date": "2026-12-25",
+        "verification_note": "Verified open-access PMC3553574 ('Light and chronobiology: implications for health and disease', EPFL Switzerland, 2012): Figure 1 plots the human phase response curve (positive = phase advance, negative = phase delay) with ~0.54-h average delay drift.",
+        "low_bandwidth_fallback": {
+          "zh": "【离线摘要】EPFL 研究者在综述 Figure 1 中展示了人体光照“相位反应曲线”：没有光校准时，人体起搏器平均会轻微向后漂移（约 0.54 小时）；而在深夜照亮光会把节律进一步往后推迟（负值），在早晨照亮光则会把节律往前拨回（正值）。",
+          "en": "[Offline summary] Figure 1 of Münch & Bromundt's review shows the human phase response curve: left uncalibrated, the internal clock tends to drift slightly late; bright light late at night delays it further, while morning light advances it back in sync with the day."
+        },
+        "role": "primary_both"
+      }
+    ]
+  }
+]
