@@ -715,33 +715,38 @@ function TodayView(props: {
   const variant = variants?.[variantKey]?.[lang] ?? variants?.global?.[lang];
   return (
     <section>
-      <p className="framing">{t(lang, "framing")}</p>
-      <button type="button" className="mood-toggle" onClick={props.onMoodOpen} aria-expanded={props.moodOpen}>
-        <span>
-          {t(lang, "moodPrompt")}
-          {props.mood ? <span className="mood-badge">{moodLabel(lang, props.mood)}</span> : null}
-        </span>
-      </button>
-      {props.moodOpen ? (
-        <div className="mood-row">
-          {(["opportunity", "cross", "curiosity", "humanities", "any"] as Mood[]).map((mood) => (
-            <button key={mood} type="button" className="chip" aria-pressed={props.mood === mood} onClick={() => props.onMood(mood)}>
-              {moodLabel(lang, mood)}
-            </button>
-          ))}
-          <button type="button" className="chip" onClick={props.onSkipMood}>
-            {t(lang, "moodSkip")}
-          </button>
-          <button type="button" className="chip" aria-pressed={props.advancedPool} onClick={props.onToggleAdvanced}>
-            {t(lang, "advancedPool")}
+      <article className="card" aria-label={t(lang, "cardRegion")}>
+        <div className="eyebrow-row">
+          <p className="eyebrow">
+            {formatEyebrowDate(lang, props.isoDate)} · {categoryLabel(lang, card.category)}
+          </p>
+          <button
+            type="button"
+            className={`mood-toggle${props.mood && props.mood !== "any" ? " is-filtered" : ""}`}
+            onClick={props.onMoodOpen}
+            aria-expanded={props.moodOpen}
+          >
+            {t(lang, "moodTrigger")}
+            <span className="visually-hidden">
+              {`: ${t(lang, "moodPrompt")}${props.mood ? ` ${moodLabel(lang, props.mood)}` : ""}`}
+            </span>
           </button>
         </div>
-      ) : null}
-
-      <article className="card" aria-label={t(lang, "cardRegion")}>
-        <p className="eyebrow">
-          {formatEyebrowDate(lang, props.isoDate)} · {categoryLabel(lang, card.category)}
-        </p>
+        {props.moodOpen ? (
+          <div className="mood-row">
+            {(["opportunity", "cross", "curiosity", "humanities", "any"] as Mood[]).map((mood) => (
+              <button key={mood} type="button" className="chip" aria-pressed={props.mood === mood} onClick={() => props.onMood(mood)}>
+                {moodLabel(lang, mood)}
+              </button>
+            ))}
+            <button type="button" className="chip" onClick={props.onSkipMood}>
+              {t(lang, "moodSkip")}
+            </button>
+            <button type="button" className="chip" aria-pressed={props.advancedPool} onClick={props.onToggleAdvanced}>
+              {t(lang, "advancedPool")}
+            </button>
+          </div>
+        ) : null}
         <h1 className="question-heading" tabIndex={-1} ref={(node) => { props.cardHeadingRef.current = node; props.headingRef.current = node; }}>
           {card.question[lang]}
         </h1>

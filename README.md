@@ -1,63 +1,79 @@
 # Outverge
 
-**So no one's cognitive boundary has to stop at their background, major, or where they grew up.**
+**AI has made answers more accessible. But what about the questions we never knew we could ask?**
 
 Outverge is a bilingual (English / Chinese), local-first website that shows one unexpected question at a time, with the sources behind it and a small thing you can try on a phone. There is no account, no chatbot, and no paid AI required.
 
-## Live demo
+*So no one's cognitive boundary has to stop at their background, major, or where they grew up.*
 
-- English: https://outverge.apps.grok.bot/?lang=en
-- 中文: https://outverge.apps.grok.bot/?lang=zh
-- A/B control, same card, same language, same region, with a short letter shown first: https://outverge.apps.grok.bot/?entry=letter&lang=en
-- Status: https://outverge.apps.grok.bot/api/status
+**Open it:** [English](https://outverge.apps.grok.bot/?lang=en) · [中文](https://outverge.apps.grok.bot/?lang=zh)
 
-The current public candidate reports `{"ok":true,"mode":"local-first","version":"v4.1.1-candidate"}`.
+## Three cards you can play with
 
-The default first card is a museum-label question: *Why is the small label next to a museum object often easier to understand than a textbook paragraph?*
+Each one is an original interactive diagram that takes about a minute.
 
-## Why it exists
+### Metro map topology
 
-Many students only meet the fields their school, major, or hometown already put in front of them. Outverge is a first look at questions outside that circle.
+Drag a slider to morph a network between its geographic layout and its schematic map, and see what the map gives up so that it is easier to read. The three-line network is illustrative.
 
-Design constraints:
+[Try it in English](https://outverge.apps.grok.bot/?card=v41-design-transit-map&lang=en) · [中文](https://outverge.apps.grok.bot/?card=v41-design-transit-map&lang=zh)
 
-- **Local-first.** Notes and practice marks stay in the browser. The app does not ask you to create an account.
-- **Zero login, zero paid AI.** A visitor can read a card, open a source, and try a small exercise without signing in or paying for a model.
-- **Phone-first, about a minute.** The first screen is meant to be usable on a phone. The two teaching paths are written so they can be finished with a phone alone.
-- **Model-neutral.** Your notes are yours. You can export them as a file and take them elsewhere. The site does not depend on one model provider.
+### Museum interpretation
 
-## What is in v4.1.1
+*Which caption makes you look twice?* Switch between Label A and Label B on the same vintage bus ticket, notice where your eyes go, then write a caption of your own. The ticket is a sample artifact, not a museum holding. This is the default first card.
 
-Verified against the live candidate on 2026-12-25, in a fresh browser context. These are product and engineering checks, not results from student users.
+[Try it in English](https://outverge.apps.grok.bot/?card=v41-humanities-museum-label&lang=en) · [中文](https://outverge.apps.grok.bot/?card=v41-humanities-museum-label&lang=zh)
 
-- **20 bilingual cards:** 19 in the starter pool, plus 1 in an advanced pool (an EEG signal-processing card, kept out of the first rotation).
-- **49 unique URLs** were fetched and checked against the page text, not only the HTTP status. One of those 49 is an old link that appears only in a replacement note, not as a card source.
-- **Source roles are labeled** so a link is not treated as proof just because it opens:
-  - `direct_case` — documents the specific case or study on the card
-  - `similar_case` — a real adjacent case, marked as not proof of the card's own case
-  - `mechanism` — explains the underlying idea, or gives a guide
-  - `site_exercise` — a small observation or practice designed by Outverge, not attributed to an external paper
-- **Explore** (`/explore`) starts from five everyday actions, such as explaining a problem to a classmate or comparing reviews before buying something, plus “Not sure yet — show me around.” It is not a personality or career test.
-- **Two phone-only teaching paths** (`/paths`): a step-cadence calculation that states the assumption of continuous, alternating left and right footfalls; and rewriting a jargon paragraph into a short museum label, including feedback from a real reader and a second revision.
-- **Language, region, and reading comfort are separate settings.** A visitor can open similar entry points from other regions without that choice rewriting the saved region.
-- **Local records** can be added, edited, deleted, cleared, and exported. A public copy of a card or path is kept separate from private notes.
-- **Storage failures degrade instead of blanking the page.** `SecurityError`, `QuotaExceededError`, damaged local data, and a successful read followed by a failed write each show a temporary-save notice, and the visitor can keep going and export from memory.
-- **Moving notes between sites is a file import, not an automatic cross-domain sync.** Browsers isolate `localStorage` by origin. JSON import of earlier exports was verified. In v4.1.1, an older same-origin `outverge.notes` key is also migrated into the new notes store automatically; this was checked for both older shapes (a JSON array and a JSON object), and older practice keys are archived rather than counted as completed cards.
+### Confounding variables
 
-## Engineering and verification
+Students who visit the library more often get higher grades. Make a guess about why, then split the scatter plot into groups and see what happens to the trend. The 24 data points are fictional.
 
-- Next.js (App Router) and React. The status route is statically generated. User data is kept in the browser, not in an account database.
-- Unit tests use Vitest. The repository scripts are typecheck, lint, test, and production build.
-- The live candidate was checked separately with Playwright in a fresh headless Chrome context, against the public URL rather than a local dev build. That run recorded zero console errors, zero uncaught page errors, and zero HTTP 4xx/5xx responses.
-- The product has been built and iterated with Grok Build and Grok Bot. The source in this repository is the v4.1.1 candidate.
+[Try it in English](https://outverge.apps.grok.bot/?card=v4-cross-confounding&lang=en) · [中文](https://outverge.apps.grok.bot/?card=v4-cross-confounding&lang=zh)
 
-## Status and roadmap
+## What else is inside
 
-- **Now:** v4.1.1 is a public candidate. Automated end-to-end checks are done. The three issues found in the v4.1 check were fixed in v4.1.1 and re-checked on the live site with an automated headless browser: same-origin migration of an older notes key now works, the header stays on one line (56px) at 390px and 360px phone widths without clipping the heading, and the storage warning on the records page now sits in the normal page flow and no longer covers the export buttons.
-- **Next:** a silent observation with 3 students, on their own phones, without explaining the product. That session has not happened yet. There are no user counts, testimonials, or study results to report.
-- **Later:** real “what happened afterwards” follow-up, and paths based on interviews with people who have actually taken them. Those interviews have not been collected. No founder story is filled in here.
-- **License:** [MIT](LICENSE).
+- **20 bilingual cards.** 19 are in the starter pool and 1 is in an optional advanced pool. Every source is labeled by role, such as a direct case, a similar case, or a mechanism, so a link is not treated as proof just because it opens.
+- **Mobile-first reading, in English and Chinese.** On the default card, the question, the ticket, and the A/B switch fit on one phone screen. Reading settings cover large text, high contrast, line spacing, and a warm paper tone.
+- **The founder letter.** A [dedicated reading view](https://outverge.apps.grok.bot/letter?lang=en) with section headings and reading progress.
+- **Explore.** Start from an everyday action, such as explaining a problem to a classmate, instead of a personality or career test.
+- **Paths.** Two short exercises that need only a phone: estimating step cadence, and rewriting jargon as a museum label.
 
-## Previous version
+## Your data stays with you
 
-The earlier v3 baseline remains at https://horizon-615b.apps.grok.bot/?lang=en and was left unchanged when v4.1 was published.
+- **No account.** Notes, practice marks, and settings stay in your browser.
+- **Take it with you.** Export your records as Markdown or JSON, or clear them in one step.
+- **Move from an earlier version.** Browsers isolate storage by site, so moving is a file import, not an automatic sync. Export a backup on the old site, then import the `.jsonl` or `.json` file on the Records page.
+- **If storage is blocked or full,** the app shows a notice and keeps working, so you can still export before you leave.
+
+## Run it locally
+
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000.
+
+| Command | What it does |
+|---|---|
+| `npm run typecheck` | Checks TypeScript types |
+| `npm run lint` | Runs ESLint |
+| `npm test` | Runs the Vitest unit tests |
+| `npm run build` | Creates the production build |
+
+## Design and engineering
+
+- Built with Next.js (App Router) and React. Pages are statically generated, and there is no user database.
+- The interface follows [DESIGN.md](DESIGN.md), which records the type, spacing, color, touch-target, and safe-area rules, along with the deliberate exceptions.
+- Built and iterated with Grok Build and Grok Bot.
+
+## Status
+
+- **Now: v4.2.1.** This release tightens the phone first screen, quiets the instructional labels, and clarifies backup migration. The [status endpoint](https://outverge.apps.grok.bot/api/status) reports the deployed version.
+- **Content checks:** the 49 unique URLs in the content pack were checked against the page text, not only the HTTP status. These are product checks, not results from users.
+- **Next:** a silent observation with 3 students on their own phones. It has not happened yet, so there are no user counts, testimonials, or study results to report.
+- **Later:** follow-up on what happened afterwards, and paths based on interviews with people who have taken them. Those interviews have not been collected.
+
+## License
+
+[MIT](LICENSE)

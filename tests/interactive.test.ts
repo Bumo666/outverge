@@ -28,6 +28,7 @@ import {
   setMetroMorph,
   stationPosition,
   toggleMuseumExercise,
+  toggleMuseumHighlight,
   updateMuseumDraft,
 } from "../lib/interactive";
 
@@ -49,17 +50,52 @@ describe("flagship interactive registry", () => {
 });
 
 describe("flagship #1: museum interpretation state & copy", () => {
-  it("reveals when switching to Label B and keeps reveal unlocked when returning to Label A", () => {
+  it("keeps the ticket unhighlighted when switching to Label B until the highlight toggle is tapped", () => {
     const s0 = initialMuseumState();
-    expect(s0).toEqual({ selected: "A", revealed: false, exerciseOpen: false, draft: "" });
+    expect(s0).toEqual({
+      selected: "A",
+      highlightRevealed: false,
+      revealed: false,
+      exerciseOpen: false,
+      draft: "",
+    });
 
+    // Toggling highlight on Label A does nothing
+    expect(toggleMuseumHighlight(s0)).toEqual(s0);
+
+    // Switching to Label B changes only the caption text: no highlight, no explanation yet
     const s1 = selectMuseumLabel(s0, "B");
     expect(s1.selected).toBe("B");
-    expect(s1.revealed).toBe(true);
+    expect(s1.highlightRevealed).toBe(false);
+    expect(s1.revealed).toBe(false);
 
-    const s2 = selectMuseumLabel(s1, "A");
-    expect(s2.selected).toBe("A");
+    // Tapping the highlight button reveals both the callout and the explanation
+    const s2 = toggleMuseumHighlight(s1);
+    expect(s2.selected).toBe("B");
+    expect(s2.highlightRevealed).toBe(true);
     expect(s2.revealed).toBe(true);
+
+    // Re-selecting Label B while already active keeps highlight state intact
+    expect(selectMuseumLabel(s2, "B")).toEqual(s2);
+
+    // Switching back to Label A always hides the highlight while keeping the explanation unlocked
+    const s3 = selectMuseumLabel(s2, "A");
+    expect(s3.selected).toBe("A");
+    expect(s3.highlightRevealed).toBe(false);
+    expect(s3.revealed).toBe(true);
+
+    // Returning to Label B leaves the highlight off until tapped again
+    const s4 = selectMuseumLabel(s3, "B");
+    expect(s4.selected).toBe("B");
+    expect(s4.highlightRevealed).toBe(false);
+    expect(s4.revealed).toBe(true);
+
+    // Toggling highlight on and off on Label B works repeatedly
+    const s5 = toggleMuseumHighlight(s4);
+    expect(s5.highlightRevealed).toBe(true);
+    const s6 = toggleMuseumHighlight(s5);
+    expect(s6.highlightRevealed).toBe(false);
+    expect(s6.revealed).toBe(true);
   });
 
   it("toggles the optional writing exercise and evaluates EN/ZH drafts accurately", () => {
@@ -104,6 +140,8 @@ describe("flagship #1: museum interpretation state & copy", () => {
       expect(loc.zh.trim().length).toBeGreaterThan(0);
       expect(loc.en.trim().length).toBeGreaterThan(0);
     }
+    expect(MUSEUM_COPY.revealBody.en).toContain("Museum Interpretation");
+    expect(MUSEUM_COPY.revealBody.zh).toContain("博物馆展览阐释");
   });
 });
 
@@ -147,6 +185,16 @@ describe("flagship #2: metro map topology geometry & state", () => {
     const outerGeo = dist(westPier.geo, oldGate.geo);
     const outerSchematic = dist(westPier.schematic, oldGate.schematic);
     expect(outerSchematic).toBeLessThan(outerGeo);
+
+    // Line 1 Central -> Market and Market -> East Park have identical schematic spans (56 units each)
+    const market = getMetroStation("market");
+    const eastPark = getMetroStation("east-park");
+    expect(market.schematic.x - central.schematic.x).toBe(56);
+    expect(eastPark.schematic.x - market.schematic.x).toBe(56);
+    expect(METRO_COPY.schematicContrast.en).toContain("0.9 km");
+    expect(METRO_COPY.schematicContrast.en).toContain("4.6 km");
+    expect(METRO_COPY.schematicContrast.zh).toContain("0.9 km");
+    expect(METRO_COPY.schematicContrast.zh).toContain("4.6 km");
   });
 
   it("has complete bilingual labels and explanations for all stations and copy", () => {
@@ -199,6 +247,42 @@ describe("flagship #3: confounding variables state & statistics", () => {
     expect(CONFOUNDING_STATS.steady.meanY - CONFOUNDING_STATS.cram.meanY).toBeGreaterThan(15);
 
     expect(linearRegression([])).toEqual({ slope: 0, intercept: 0, r: 0, meanX: 0, meanY: 0 });
+  });
+
+  it("matches exact data bounds, matched overlap pairs, and scientifically accurate copy", () => {
+    const cram = CONFOUNDING_POINTS.filter((p) => p.group === "cram");
+    const steady = CONFOUNDING_POINTS.filter((p) => p.group === "steady");
+
+    expect(Math.min(...cram.map((p) => p.visits))).toBe(1.2);
+    expect(Math.max(...cram.map((p) => p.visits))).toBe(6.8);
+    expect(Math.min(...steady.map((p) => p.visits))).toBe(5.2);
+    expect(Math.max(...steady.map((p) => p.visits))).toBe(10.8);
+    expect(CONFOUNDING_POINTS.some((p) => p.visits === 6)).toBe(false);
+
+    const c9 = cram.find((p) => p.id === "c9")!;
+    const s1 = steady.find((p) => p.id === "s1")!;
+    expect(c9.visits).toBe(5.2);
+    expect(s1.visits).toBe(5.2);
+    expect(s1.score - c9.score).toBe(18);
+
+    const c12 = cram.find((p) => p.id === "c12")!;
+    const s4 = steady.find((p) => p.id === "s4")!;
+    expect(c12.visits).toBe(6.8);
+    expect(s4.visits).toBe(6.8);
+    expect(s4.score - c12.score).toBe(18);
+
+    for (const entry of Object.values(CONFOUNDING_COPY)) {
+      expect(entry.en).not.toMatch(/\b6\s+visits\b/i);
+      expect(entry.zh).not.toMatch(/6\s*次/);
+      expect(entry.en).not.toMatch(/\b11\b/);
+      expect(entry.zh).not.toContain("11");
+      expect(entry.en).not.toMatch(/\billusion\b/i);
+      expect(entry.en).not.toMatch(/\bapparent\b/i);
+      expect(entry.zh).not.toContain("假象");
+    }
+
+    expect(CONFOUNDING_COPY.kicker.en.toLowerCase()).toContain("fictional");
+    expect(CONFOUNDING_COPY.kicker.zh).toContain("虚构");
   });
 
   it("ships non-empty EN and ZH strings for all confounding copy", () => {

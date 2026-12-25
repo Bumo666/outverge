@@ -293,8 +293,8 @@
       "non_stem_friendly": true,
       "default_first_card": true,
       "question": {
-        "zh": "博物馆墙上那块小小的展签，为什么常常比课本更容易让人看懂一件东西？",
-        "en": "Why is the small label next to a museum object often easier to understand than a textbook paragraph?"
+        "zh": "同一张车票，哪句话让你想再看一眼？",
+        "en": "Which caption makes you look twice?"
       },
       "why_worth_looking": {
         "zh": "展签只有几十个字，却要让站着、周围很吵、第一次看到这件东西的人愿意多看一眼。写展签的人一直在研究：怎么把专业的话换成普通人一眼能懂的话。这件事和你的专业无关——历史、文学、语言、设计、理科都用得上。",
@@ -809,8 +809,8 @@
           "verified_date": "2026-12-25",
           "verification_note": "Verified University of Oxford CEBM page: defines confounding as a distortion modifying an association between exposure and outcome because a third factor is independently associated with both; Figure 1 illustrates 'The principle of confounding'.",
           "low_bandwidth_fallback": {
-            "zh": "【离线摘要】牛津大学 Catalog of Bias 的 Figure 1 画出了一个三角形：混杂因素（Confounder）同时指向“暴露/行为（如去图书馆）”和“结果（如高分）”。当第三因素同时影响两者时，行为和结果之间就会出现看似有关、实则未必有因果的假象。",
-            "en": "[Offline summary] Oxford's Catalog of Bias Figure 1 draws a triangle: a Confounder independently influences both the Exposure (e.g., library visits) and the Outcome (e.g., grades), creating an apparent association even when no direct cause exists."
+            "zh": "【离线摘要】牛津大学 Catalog of Bias 的 Figure 1 画出了一个三角形：混杂因素（Confounder）同时指向“暴露/行为（如去图书馆）”和“结果（如高分）”。当第三因素同时影响两者时，行为和结果可能相关，但这种相关性未必意味着因果关系。",
+            "en": "[Offline summary] Oxford's Catalog of Bias Figure 1 draws a triangle: a Confounder independently influences both the Exposure (e.g., library visits) and the Outcome (e.g., grades), creating an association even when no direct causal link exists."
           },
           "role": "primary_both",
           "source_role": "mechanism",

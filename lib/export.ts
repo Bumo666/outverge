@@ -63,7 +63,7 @@ export function buildJsonExport(
   const byId = new Map(cards.map((card) => [card.card_id, card]));
   const payload: Record<string, unknown> = {
     product: "Outverge",
-    version: "v4.1.1-candidate",
+    version: "v4.2.1",
     exportedAt,
     lang,
     storage: "local-first",

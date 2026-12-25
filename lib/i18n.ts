@@ -20,6 +20,7 @@ export const UI = {
     zh: "有些机会，你可能只是还不知道该搜什么。",
     en: "Some opportunities are only invisible because nobody told you what to search for.",
   },
+  moodTrigger: { zh: "筛选", en: "Filter" },
   moodPrompt: { zh: "今天想看什么？", en: "What are you in the mood for?" },
   moodOpportunity: { zh: "机会发现", en: "Find an opening" },
   moodCross: { zh: "知识跨界", en: "Cross a field" },
@@ -138,8 +139,8 @@ export const UI = {
   },
   degradedExport: { zh: "去记录页导出备份", en: "Export a backup on Records" },
   crossOriginNote: {
-    zh: "浏览器会按域名隔离本地存储；如果你从旧域名（如 horizon-615b）迁移，请先在旧站导出 JSON，再在这里导入。",
-    en: "Browsers isolate local storage by domain. If you are moving from an old domain such as horizon-615b, export JSON there first, then import it here.",
+    zh: "浏览器会按域名隔离本地存储；如果你从旧域名（如 horizon-615b）迁移，请先在旧站导出 JSONL / JSON 备份，再在这里导入。",
+    en: "Browsers isolate local storage by domain. If you are moving from an old domain such as horizon-615b, export a JSONL / JSON backup there first, then import it here.",
   },
   importBackup: { zh: "导入 JSON 或 JSONL 备份 / Import JSON or JSONL backup", en: "Import JSON or JSONL backup / 导入 JSON 或 JSONL 备份" },
   importInvalid: { zh: "无法导入：未找到有效的 JSON 或 JSONL 记录。现有记录没有被改动。", en: "Could not import: no valid JSON or JSONL records found. Existing records were left unchanged." },

@@ -56,9 +56,9 @@ export function ConfoundingChartInteractive({ lang }: { lang: Lang }) {
   const [state, setState] = useState(initialConfoundingState);
   const isSplit = state.revealed && state.viewMode === "split";
 
-  const pooledLine = trendEndpoints(CONFOUNDING_STATS.pooled, 1, 11);
-  const steadyLine = trendEndpoints(CONFOUNDING_STATS.steady, 5, 11);
-  const cramLine = trendEndpoints(CONFOUNDING_STATS.cram, 1, 7);
+  const pooledLine = trendEndpoints(CONFOUNDING_STATS.pooled, 1.2, 10.8);
+  const steadyLine = trendEndpoints(CONFOUNDING_STATS.steady, 5.2, 10.8);
+  const cramLine = trendEndpoints(CONFOUNDING_STATS.cram, 1.2, 6.8);
 
   const replyText =
     state.guess === "causal"
@@ -88,12 +88,12 @@ export function ConfoundingChartInteractive({ lang }: { lang: Lang }) {
             role="img"
             aria-label={isSplit ? CONFOUNDING_COPY.viewSplitBtn[lang] : CONFOUNDING_COPY.pooledLegend[lang]}
           >
-            {/* Overlap callout band (visits 5–7) highlighted when split */}
+            {/* Highlight the shared monthly visit range */}
             {isSplit ? (
               <rect
-                x={xPx(5)}
+                x={xPx(5.2)}
                 y={CHART.top}
-                width={xPx(7) - xPx(5)}
+                width={xPx(6.8) - xPx(5.2)}
                 height={CHART.height - CHART.top - CHART.bottom}
                 className="chart-overlap-band"
               />
@@ -271,6 +271,7 @@ export function ConfoundingChartInteractive({ lang }: { lang: Lang }) {
           <div className="flagship-reveal" aria-live="polite">
             <p className="flagship-reveal-title">{replyText}</p>
             <p className="flagship-reveal-body">{CONFOUNDING_COPY.revealExplanation[lang]}</p>
+            <p className="flagship-subnote confounding-caveat">{CONFOUNDING_COPY.revealCaveat[lang]}</p>
 
             {/* Compact Confounding Triangle matching Oxford Catalogue of Bias Figure 1 */}
             <div className="confounding-triangle-wrap">

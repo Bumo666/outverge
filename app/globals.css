@@ -603,8 +603,7 @@ h1[tabindex="-1"]:focus-visible {
 }
 
 .badge,
-.role-badge,
-.mood-badge {
+.role-badge {
   display: inline-block;
   padding: 2px var(--space-2);
   border: 1px solid var(--border);
@@ -620,20 +619,13 @@ h1[tabindex="-1"]:focus-visible {
   margin: 0 var(--space-2) var(--space-3) 0;
 }
 
-.mood-badge {
-  margin-left: var(--space-2);
-  color: var(--ink);
-}
-
 .muted,
-.framing,
 .role-note,
 .source-look {
   font-size: var(--text-ui);
 }
 
 .muted,
-.framing,
 .role-note {
   color: var(--text-2);
 }
@@ -821,17 +813,34 @@ pre {
 
 /* 7. Today */
 
-.mood-toggle {
+/* The trigger sets the row to touch height; the card's negative margin takes back its slack above the text. */
+.eyebrow-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
-  width: 100%;
-  padding: var(--space-2) var(--space-1) var(--space-2) 0;
+  gap: var(--space-2);
+}
+
+.mood-toggle {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-right: calc(var(--space-2) * -1);
+  padding: 0 var(--space-2);
   border: 0;
-  border-block: 1px solid var(--border);
+  border-radius: var(--radius);
   background: transparent;
-  text-align: left;
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-ui);
+}
+
+.mood-toggle.is-filtered {
+  color: var(--accent);
+  font-weight: 700;
 }
 
 .mood-toggle::after {
@@ -843,11 +852,15 @@ pre {
 }
 
 .card {
-  margin-top: var(--space-6);
+  margin-top: calc(var(--space-3) * -1);
+}
+
+.eyebrow-row + .mood-row {
+  margin-top: var(--space-1);
 }
 
 .eyebrow {
-  margin-bottom: var(--space-2);
+  margin: 0;
   color: var(--text-3);
   font-family: var(--font-ui);
   font-size: var(--text-sm);
@@ -856,6 +869,11 @@ pre {
 
 .question-heading {
   margin-bottom: var(--space-5);
+}
+
+/* Balanced lines split Chinese words in half; filling the line breaks in better places. */
+html[lang="zh"] .question-heading {
+  text-wrap: pretty;
 }
 
 .card > .primary {
@@ -933,12 +951,12 @@ pre {
   margin-bottom: var(--space-2);
 }
 
+/* Quiet on purpose, but always shown: it says the material is a sample. */
 .flagship-tag {
   color: var(--text-3);
   font-size: var(--text-xs);
-  font-weight: 600;
+  font-weight: 400;
   line-height: var(--lh-ui);
-  letter-spacing: 0.01em;
 }
 
 .flagship-prompt {
@@ -1212,10 +1230,10 @@ pre {
 
 .museum-placard-tag {
   margin: 0 0 var(--space-1);
-  color: var(--accent);
+  color: var(--text-3);
   font-family: var(--font-ui);
   font-size: var(--text-xs);
-  font-weight: 600;
+  font-weight: var(--weight-ui);
 }
 
 .museum-placard-quote {
@@ -1225,6 +1243,33 @@ pre {
   font-family: var(--font-read);
   font-size: var(--text-body);
   line-height: var(--lh-body);
+}
+
+.museum-highlight-prompt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.museum-highlight-question {
+  max-width: none;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: var(--lh-ui);
+}
+
+.museum-highlight-btn {
+  min-height: var(--touch);
+}
+
+.museum-highlight-btn[aria-pressed="true"] {
+  border-color: var(--border-strong);
+  background: var(--raised);
+  color: var(--ink);
 }
 
 .flagship-exercise-wrap {
@@ -1424,7 +1469,7 @@ pre {
   margin: 0 0 var(--space-2);
   color: var(--text-3);
   font-size: var(--text-xs);
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .metro-station-chips {
@@ -1477,6 +1522,16 @@ pre {
   font-size: var(--text-sm);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+}
+
+.metro-callout-note {
+  max-width: none;
+  margin: var(--space-2) 0 0;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: var(--lh-ui);
 }
 
 /* Confounding variables scatter plot */
@@ -1646,6 +1701,12 @@ pre {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--raised);
+}
+
+.confounding-caveat {
+  margin: 0 0 var(--space-2);
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--border-strong);
 }
 
 .confounding-triangle {
@@ -2040,6 +2101,15 @@ html:has(dialog.drawer[open]) {
 /* 12. Breakpoints */
 
 @media (max-width: 599px) {
+  /* Keeps the first interaction above the bottom bar on a phone. */
+  .question-heading {
+    margin-bottom: var(--space-4);
+  }
+
+  .flagship-head {
+    margin-bottom: var(--space-1);
+  }
+
   .card > .primary,
   .card > .secondary,
   .panel .primary,

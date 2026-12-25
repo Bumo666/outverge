@@ -23,6 +23,7 @@ export type MuseumLabelChoice = "A" | "B";
 
 export type MuseumState = {
   selected: MuseumLabelChoice;
+  highlightRevealed: boolean;
   revealed: boolean;
   exerciseOpen: boolean;
   draft: string;
@@ -31,6 +32,7 @@ export type MuseumState = {
 export function initialMuseumState(): MuseumState {
   return {
     selected: "A",
+    highlightRevealed: false,
     revealed: false,
     exerciseOpen: false,
     draft: "",
@@ -38,10 +40,21 @@ export function initialMuseumState(): MuseumState {
 }
 
 export function selectMuseumLabel(state: MuseumState, choice: MuseumLabelChoice): MuseumState {
+  if (choice === state.selected) return state;
   return {
     ...state,
     selected: choice,
-    revealed: state.revealed || choice === "B",
+    highlightRevealed: false,
+  };
+}
+
+export function toggleMuseumHighlight(state: MuseumState): MuseumState {
+  if (state.selected !== "B") return state;
+  const nextHighlight = !state.highlightRevealed;
+  return {
+    ...state,
+    highlightRevealed: nextHighlight,
+    revealed: state.revealed || nextHighlight,
   };
 }
 
@@ -128,13 +141,25 @@ export const MUSEUM_COPY = {
     zh: "检票圆孔",
     en: "Punch hole",
   },
+  highlightQuestion: {
+    zh: "读完第二句话，你有没有忍不住回头看一眼车票？",
+    en: "After the second sentence, did your eyes jump back to the ticket?",
+  },
+  highlightShowBtn: {
+    zh: "揭晓高亮",
+    en: "Highlight the punch hole",
+  },
+  highlightHideBtn: {
+    zh: "隐藏高亮",
+    en: "Hide the highlight",
+  },
   revealTitle: {
-    zh: "注意刚才你的视线去哪了吗？",
-    en: "Notice what your eyes just did?",
+    zh: "为什么第二句容易把目光拉回车票？",
+    en: "Why does the second sentence pull you back to the ticket?",
   },
   revealBody: {
-    zh: "展签 A 堆了抽象分类（“经核验”“票务管理制度”），你的视线一直停在文字里。展签 B 先指出一个肉眼可见的痕迹（左边的圆孔），再写出“谁在做什么”（售票员打孔），你的视线立刻跳回了展品本身。这门手艺叫做「博物馆展览阐释」（Museum Interpretation）。",
-    en: "Label A named abstract categories (“validated”, “fare-collection procedures”), so your eyes stayed stuck in the text. Label B pointed to one visible trace (the punch hole) and put a real person in motion (“the conductor punched it”), sending your eyes straight back to the object. That craft has a name: Museum Interpretation.",
+    zh: "展签 A 停留在抽象分类里（“经核验”“票务管理制度”），没有给出车票上可供核对的具体线索；展签 B 先指出一处肉眼可见的痕迹（左边的圆孔），再写出“谁在做什么”（售票员打孔），把注意力重新引向展品本身。这门手艺叫做「博物馆展览阐释」（Museum Interpretation）。",
+    en: "Label A stays in abstract categories (“validated”, “fare-collection procedures”), giving the eye nothing specific on the ticket to check. Label B anchors on one visible trace (the punch hole) and puts a real person in motion (“the conductor punched it”), inviting a viewer to look back at the object itself. That craft has a name: Museum Interpretation.",
   },
   compareBackNote: {
     zh: "切回 A 看看：一旦把“人”和“圆孔”拿掉，车票就退回了背景。",
@@ -221,6 +246,7 @@ export type MetroLine = {
 
 export const METRO_VIEWBOX = { width: 320, height: 210 } as const;
 
+// Geographic coordinates use 25 units per kilometre.
 export const METRO_STATIONS: readonly MetroStation[] = [
   {
     id: "west-pier",
@@ -233,14 +259,14 @@ export const METRO_STATIONS: readonly MetroStation[] = [
     labelDx: -22,
     geoLabelDx: -18,
     labelDy: -13,
-    geoLabelDy: 28,
+    geoLabelDy: -16,
     detail: {
-      zh: "现实里偏向西南，距老城门约 5.2 公里；示意图把它拉平到水平线上，并大幅缩短了这段长度。",
-      en: "In reality it sits southwest, ~5.2 km from Old Gate; the schematic levels it flat and compresses the long outer run.",
+      zh: "现实里偏向西南，距老城门约 4.8 公里；示意图把它拉平到水平线上，并大幅缩短了这段长度。",
+      en: "In reality it sits southwest, ~4.8 km from Old Gate; the schematic levels it flat and compresses the long outer run.",
     },
     distanceCompare: {
-      zh: "真实 ~5.2 km → 示意图压缩为普通一格",
-      en: "Real ~5.2 km → compressed to one standard span",
+      zh: "真实 ~4.8 km → 示意图压缩为较短的一段",
+      en: "Real ~4.8 km → shortened on the schematic",
     },
   },
   {
@@ -252,9 +278,9 @@ export const METRO_STATIONS: readonly MetroStation[] = [
     lines: ["line-1", "line-3"],
     labelAnchor: "end",
     labelDx: -10,
-    geoLabelDx: -25,
+    geoLabelDx: -44,
     labelDy: 19,
-    geoLabelDy: 1,
+    geoLabelDy: -12,
     detail: {
       zh: "1 号线与 3 号线的换乘站。按真实地理它几乎贴着中心站（约 0.8 公里），示意图把两站刻意拉开，让换乘符号清晰可读。",
       en: "Transfer between Lines 1 & 3. Geographically it nearly touches Central (~0.8 km), so the schematic pulls them apart to make the interchange legible.",
@@ -299,8 +325,8 @@ export const METRO_STATIONS: readonly MetroStation[] = [
     labelDy: 19,
     geoLabelDy: 16,
     detail: {
-      zh: "离中心站不到 1 公里，走路 12 分钟就到；但在示意图上，它与东园（约 4.6 公里）看起来几乎一样远。",
-      en: "Less than 1 km from Central (a 12-minute walk), yet on the schematic it looks just as far as East Park (~4.6 km away).",
+      zh: "离中心站不到 1 公里；但在示意图上，它与东园（约 4.6 公里）看起来几乎一样远。",
+      en: "Less than 1 km from Central, yet on the schematic it looks just as far as East Park (~4.6 km away).",
     },
     distanceCompare: {
       zh: "到中心站 ~0.9 km，到东园 ~4.6 km → 图上等距",
@@ -344,8 +370,8 @@ export const METRO_STATIONS: readonly MetroStation[] = [
       en: "Slightly northwest in reality, snapped to a pure 90° vertical—riders care that it is one stop north of Central, not its compass bearing.",
     },
     distanceCompare: {
-      zh: "偏斜 11° → 归整为标准 90° 竖线",
-      en: "Skewed 11° → snapped to a clean 90° vertical",
+      zh: "偏斜 9° → 归整为标准 90° 竖线",
+      en: "Skewed 9° → snapped to a clean 90° vertical",
     },
   },
   {
@@ -358,7 +384,7 @@ export const METRO_STATIONS: readonly MetroStation[] = [
     labelAnchor: "end",
     labelDx: -12,
     geoLabelDx: -14,
-    labelDy: 16,
+    labelDy: 10,
     geoLabelDy: 18,
     detail: {
       zh: "2 号线与 3 号线交汇处。示意图里两条线以整洁的 45° 汇合，让“坐几站、在哪换乘”一目了然。",
@@ -381,12 +407,12 @@ export const METRO_STATIONS: readonly MetroStation[] = [
     labelDy: 4,
     geoLabelDy: 4,
     detail: {
-      zh: "距离河湾约 3.4 公里，示意图中缩短并拉直，节省垂直空间，同时也提醒我们：看示意图别靠长度估算乘车时间。",
-      en: "About 3.4 km south of Riverbend; straightened and shortened on the diagram—which saves space, but means line length no longer predicts travel time.",
+      zh: "距离河湾约 3.0 公里，示意图中缩短并拉直，节省垂直空间，同时也提醒我们：看示意图别靠长度估算乘车时间。",
+      en: "About 3.0 km south of Riverbend; straightened and shortened on the diagram—which saves space, but means line length no longer predicts travel time.",
     },
     distanceCompare: {
-      zh: "真实 ~3.4 km → 垂直对齐，不能当比例尺用",
-      en: "Real ~3.4 km → aligned vertically, not to scale",
+      zh: "真实 ~3.0 km → 垂直对齐，不能当比例尺用",
+      en: "Real ~3.0 km → aligned vertically, not to scale",
     },
   },
   {
@@ -423,12 +449,12 @@ export const METRO_STATIONS: readonly MetroStation[] = [
     labelDy: 4,
     geoLabelDy: 19,
     detail: {
-      zh: "现实中在河湾东南约 5.5 公里；示意图把这段拉成水平 0° 线并向上收拢，避免边缘留出大片空白。",
-      en: "Roughly 5.5 km southeast of Riverbend in real space; flattened to a 0° horizontal so the diagram stays balanced without dead margins.",
+      zh: "现实中在河湾东南约 5.4 公里；示意图把这段拉成水平 0° 线并向上收拢，避免边缘留出大片空白。",
+      en: "Roughly 5.4 km southeast of Riverbend in real space; flattened to a 0° horizontal so the diagram stays balanced without dead margins.",
     },
     distanceCompare: {
-      zh: "真实 ~5.5 km 东南向 → 水平收拢",
-      en: "Real ~5.5 km SE → flattened horizontally",
+      zh: "真实 ~5.4 km 东南向 → 水平收拢",
+      en: "Real ~5.4 km SE → flattened horizontally",
     },
   },
 ];
@@ -459,8 +485,8 @@ export const METRO_LINES: readonly MetroLine[] = [
 
 export const METRO_RIVER_GEO: readonly Point[] = [
   { x: 10, y: 164 },
-  { x: 76, y: 146 },
-  { x: 148, y: 136 },
+  { x: 76, y: 160 },
+  { x: 148, y: 154 },
   { x: 218, y: 154 },
   { x: 310, y: 138 },
 ];
@@ -585,6 +611,14 @@ export const METRO_COPY = {
     zh: "拓扑示意图：所有线路只用 0°/45°/90°，换乘一眼看懂——代价是图上距离不再等于真实路程。",
     en: "Schematic view: every track locks to 0°/45°/90° so transfers pop immediately—at the cost of real distance scale.",
   },
+  geoPrompt: {
+    zh: "如果你要步行去下一站，你会相信这张地图吗？",
+    en: "If you were walking to the next stop, would you trust this map?",
+  },
+  schematicContrast: {
+    zh: "示意图中，「中心站—集市口」与「集市口—东园」看起来一样长，但地理图上的距离分别是约 0.9 km 和 4.6 km，相差约 5 倍。",
+    en: "On the schematic, Central–Market and Market–East Park look equally long; the illustrative real distances are about 0.9 km and 4.6 km—about 5 times as far.",
+  },
   stationPickerLabel: {
     zh: "点选站点查看变形细节",
     en: "Inspect a station",
@@ -605,7 +639,7 @@ export type ConfoundingViewMode = "pooled" | "split";
 
 export type StudentPoint = {
   id: string;
-  visits: number; // library visits per month (illustrative)
+  visits: number; // average monthly library visits (illustrative)
   score: number; // final exam score (illustrative)
   group: ConfoundingGroup;
 };
@@ -614,7 +648,7 @@ export type StudentPoint = {
  * Clearly illustrative fictional dataset (24 sample points) matching card
  * v4-cross-confounding ("library visits vs. exam grades").
  * Pooled trend slopes steeply upward (r > 0.72), while within each study-habit
- * group the slope is essentially flat (~0), making the confounding illusion
+ * group the slope is essentially flat (~0), making the confounding effect
  * visible the instant the hidden 3rd variable is revealed.
  */
 export const CONFOUNDING_POINTS: readonly StudentPoint[] = [
@@ -726,12 +760,12 @@ export const CONFOUNDING_COPY = {
     en: "60-second try · Fictional sample data (n = 24)",
   },
   prompt: {
-    zh: "下图里，每月去图书馆越多的同学，期末分数越高。先凭直觉猜一下，再揭开藏在背后的第三个变量。",
-    en: "In this illustrative sample, students who visit the library more often score higher. Make a quick guess first, then reveal the hidden third variable.",
+    zh: "下图里，月均去图书馆越多的同学，期末分数越高。先凭直觉猜一下，再揭开藏在背后的第三个变量。",
+    en: "In this illustrative sample, students who average more library visits per month score higher. Make a quick guess first, then reveal the hidden third variable.",
   },
   xAxis: {
-    zh: "每月去图书馆次数",
-    en: "Library visits / month",
+    zh: "月均去图书馆次数",
+    en: "Avg. library visits / month",
   },
   yAxis: {
     zh: "期末成绩",
@@ -766,11 +800,11 @@ export const CONFOUNDING_COPY = {
     en: "Not sure—reveal the hidden variable",
   },
   viewPooledBtn: {
-    zh: "合并视角（假象）",
-    en: "Combined (illusion)",
+    zh: "合并观察",
+    en: "Combined view",
   },
   viewSplitBtn: {
-    zh: "按复习习惯拆分",
+    zh: "按复习习惯分组",
     en: "Split by study habit",
   },
   resetBtn: {
@@ -778,20 +812,24 @@ export const CONFOUNDING_COPY = {
     en: "Guess again",
   },
   revealReplyCausal: {
-    zh: "这正是混杂变量最容易骗到人的地方！按「平时复习习惯」拆开后，原本陡峭的上升趋势瞬间变平了。",
-    en: "That's exactly how confounding fools the eye! Once split by study habit, that steep upward trend flattens right out.",
+    zh: "这正是混杂变量最容易引发因果误判的地方：合并后的相关性在这份样本里确实存在，但按「平时复习习惯」拆开后，两条组内趋势线就变平了。",
+    en: "That's the classic confounding trap: the combined correlation is real in this sample, yet once split by study habit, both within-group trend lines flatten out.",
   },
   revealReplyHidden: {
-    zh: "眼光很准！按「平时复习习惯」拆开后，两条组内趋势线几乎是平的——原来的斜率来自把两组混在了一起。",
-    en: "Spot on! Once split by study habit, both within-group trend lines go nearly flat—the apparent slope came from mixing two different groups.",
+    zh: "眼光很准！按「平时复习习惯」拆开后，两条组内趋势线几乎是平的——合并后的上升斜率来自把两组混在了一起。",
+    en: "Spot on! Once split by study habit, both within-group trend lines go nearly flat—the combined upward slope came from mixing two different groups.",
   },
   revealReplyUnsure: {
-    zh: "好问题——看看拆开后的图：同一组里，去 5 次和去 11 次的分数几乎没差。",
-    en: "Good instinct to pause—look at the split chart: inside each group, visiting 5 times or 11 times barely changes the score.",
+    zh: "好问题——看看拆开后的图：在考前突击组里，月均 1.2 次（67 分）和 6.8 次（66 分）几乎没差；在稳步复习组里，5.2 次和 10.8 次都是 86 分。",
+    en: "Good instinct to pause—look at the split chart: within the cramming group, monthly averages of 1.2 visits (67) and 6.8 visits (66) score nearly the same; within the steady-review group, 5.2 and 10.8 visits both score 86.",
   },
   revealExplanation: {
-    zh: "平时稳步复习的同学（●），本身既更愿意去图书馆，也更容易拿高分；靠考前突击的同学（◆），去得少、分数也偏低。注意看横坐标 5–7 次的重叠区：同样去 6 次图书馆，两组相差近 20 分。这就是「混杂变量」（Confounding Variable）。",
-    en: "Students with a steady weekly review habit (●) both visit the library more often and earn higher grades; students who cram at the end (◆) visit less and score lower. Look at the 5–7 visits overlap: two students with the same 6 visits sit nearly 20 points apart. That third driver is a Confounding Variable.",
+    zh: "平时稳步复习的同学（●），本身月均去图书馆更多，也更容易拿高分；靠考前突击的同学（◆），去得少、分数也偏低。注意看两组都出现的月均 5.2 次：考前突击的同学是 68 分，稳步复习的同学是 86 分，相差 18 分。这就是「混杂变量」（Confounding Variable）。",
+    en: "Students with a steady weekly review habit (●) both average more monthly library visits and earn higher grades; students who cram at the end (◆) visit less and score lower. Look at the monthly average of 5.2 visits, which appears in both groups: the cramming student scored 68 and the steady-review student scored 86, an 18-point gap. That third driver is a Confounding Variable.",
+  },
+  revealCaveat: {
+    zh: "这组数据不能证明多去图书馆一定会提分，同样也不能证明去图书馆没有帮助。我们还需要更好的研究设计来回答这个问题。",
+    en: "This dataset cannot prove that more library visits raise grades—nor can it prove that library visits do not help. Answering that requires a stronger study design.",
   },
   pooledMetricLabel: {
     zh: "合并趋势",

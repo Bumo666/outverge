@@ -104,6 +104,11 @@ export function MetroMapInteractive({ lang }: { lang: Lang }) {
     : isSchematic
       ? METRO_COPY.statusSchematic[lang]
       : METRO_COPY.statusMid[lang];
+  const modeCallout = isGeo
+    ? METRO_COPY.geoPrompt[lang]
+    : isSchematic
+      ? METRO_COPY.schematicContrast[lang]
+      : null;
 
   const handleStationSelect = (id: MetroStationId) => {
     setState((prev) => selectMetroStation(prev, id));
@@ -176,14 +181,14 @@ export function MetroMapInteractive({ lang }: { lang: Lang }) {
             {/* Subtle schematic guide grid fading in near schematic mode */}
             <g className="metro-grid" opacity={Number((ratio * 0.45).toFixed(2))} aria-hidden="true">
               <line x1="36" y1="104" x2="286" y2="104" />
-              <line x1="174" y1="24" x2="174" y2="190" />
-              <line x1="144" y1="24" x2="144" y2="190" />
+              <line x1="174" y1="24" x2="174" y2="166" />
+              <line x1="144" y1="50" x2="144" y2="190" />
               <line x1="64" y1="54" x2="174" y2="164" />
             </g>
 
             {/* Stylized river straightening from geographic meander to schematic ribbon */}
             <path d={riverPath} className="metro-river" />
-            <text x="16" y="182" className="metro-river-label">
+            <text x="16" y="191" className="metro-river-label">
               {METRO_COPY.riverLabel[lang]}
             </text>
 
@@ -243,17 +248,17 @@ export function MetroMapInteractive({ lang }: { lang: Lang }) {
             })}
 
             {/* Scale bar in top-right corner; label sits below so the line never crosses text */}
-            <g transform="translate(268, 12)" className="metro-scale" aria-hidden="true">
+            <g transform="translate(262, 12)" className="metro-scale" aria-hidden="true">
               <line
                 x1="0"
                 y1="6"
-                x2="44"
+                x2="50"
                 y2="6"
                 className={`metro-scale-bar${state.morph >= 50 ? " is-invalid" : ""}`}
               />
               <line x1="0" y1="3" x2="0" y2="9" className="metro-scale-tick" />
-              <line x1="44" y1="3" x2="44" y2="9" className="metro-scale-tick" />
-              <text x="44" y="29" textAnchor="end" className="metro-scale-text">
+              <line x1="50" y1="3" x2="50" y2="9" className="metro-scale-tick" />
+              <text x="50" y="29" textAnchor="end" className="metro-scale-text">
                 {state.morph < 50 ? METRO_COPY.scaleReal[lang] : METRO_COPY.scaleDistorted[lang]}
               </text>
             </g>
@@ -270,6 +275,12 @@ export function MetroMapInteractive({ lang }: { lang: Lang }) {
           ))}
         </div>
       </figure>
+
+      {modeCallout ? (
+        <p className="metro-callout-note" aria-live="polite">
+          {modeCallout}
+        </p>
+      ) : null}
 
       <p className="flagship-subnote" aria-live="polite">
         {statusText}

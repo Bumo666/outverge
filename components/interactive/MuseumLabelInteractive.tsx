@@ -7,13 +7,14 @@ import {
   initialMuseumState,
   selectMuseumLabel,
   toggleMuseumExercise,
+  toggleMuseumHighlight,
   updateMuseumDraft,
 } from "@/lib/interactive";
 import type { Lang } from "@/lib/types";
 
 export function MuseumLabelInteractive({ lang }: { lang: Lang }) {
   const [state, setState] = useState(initialMuseumState);
-  const showCallout = state.selected === "B";
+  const showCallout = state.selected === "B" && state.highlightRevealed;
   const draftEval = evaluateMuseumDraft(state.draft, lang);
 
   return (
@@ -97,7 +98,7 @@ export function MuseumLabelInteractive({ lang }: { lang: Lang }) {
               <circle cx="48" cy="96" r="5.5" className="ticket-hole" />
             </g>
 
-            {/* Focus callout when Label B is active; leader routes outside the ticket left edge */}
+            {/* Focus callout only when Label B is active and the user reveals the highlight; leader routes outside the ticket left edge */}
             <g className={`ticket-callout${showCallout ? " is-active" : ""}`} aria-hidden="true">
               <circle cx="48" cy="96" r="10" className="ticket-callout-ring" />
               <polyline points="38,96 18,96 18,28" fill="none" className="ticket-callout-stem" />
@@ -137,7 +138,23 @@ export function MuseumLabelInteractive({ lang }: { lang: Lang }) {
         </p>
       </div>
 
-      {!state.revealed ? (
+      {state.selected === "B" ? (
+        <div className="museum-highlight-prompt">
+          <p className="museum-highlight-question">{MUSEUM_COPY.highlightQuestion[lang]}</p>
+          <button
+            type="button"
+            className="flagship-nudge museum-highlight-btn"
+            aria-pressed={state.highlightRevealed}
+            onClick={() => setState((prev) => toggleMuseumHighlight(prev))}
+          >
+            {state.highlightRevealed
+              ? MUSEUM_COPY.highlightHideBtn[lang]
+              : MUSEUM_COPY.highlightShowBtn[lang]}
+          </button>
+        </div>
+      ) : null}
+
+      {state.selected === "A" && !state.revealed ? (
         <button
           type="button"
           className="flagship-nudge"
@@ -145,7 +162,9 @@ export function MuseumLabelInteractive({ lang }: { lang: Lang }) {
         >
           {MUSEUM_COPY.tapBHint[lang]}
         </button>
-      ) : (
+      ) : null}
+
+      {state.revealed ? (
         <div className="flagship-reveal" aria-live="polite">
           <p className="flagship-reveal-title">{MUSEUM_COPY.revealTitle[lang]}</p>
           <p className="flagship-reveal-body">{MUSEUM_COPY.revealBody[lang]}</p>
@@ -199,7 +218,7 @@ export function MuseumLabelInteractive({ lang }: { lang: Lang }) {
             ) : null}
           </div>
         </div>
-      )}
+      ) : null}
     </section>
   );
 }
