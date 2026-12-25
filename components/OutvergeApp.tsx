@@ -2,34 +2,43 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CopyFallback } from "@/components/CopyFallback";
+import { ArrowRight, Bookmark, BrandMark, Compass, Menu, Route, Sunrise } from "@/components/Icons";
+import { FlagshipInteractiveCard } from "@/components/interactive/FlagshipInteractiveCard";
+import { MenuDrawer, type DrawerMode } from "@/components/MenuDrawer";
+import { LetterBar, ReadingProgress } from "@/components/ReadingProgress";
 import { CARDS, CARD_IDS, CONTENT, dailyCardId, getCard, nextCardId, otherRegionSources, sourceRoleLabel, sourcesForRegion } from "@/lib/catalog";
 import { copyWithFallback, publicCardCopy, publicPathCopy, type PathCopyMode } from "@/lib/copy";
 import { buildJsonExport, buildMarkdownExport, downloadText } from "@/lib/export";
+import { createExploreSession } from "@/lib/exploreSession";
 import { mergeBackup, type ImportSummary } from "@/lib/importBackup";
-import { categoryLabel, formatEyebrowDate, languageName, moodLabel, regionLabel, scopeLabel, t } from "@/lib/i18n";
-import { LETTER_TITLE, letterParagraphs } from "@/lib/letter";
+import { categoryLabel, formatEyebrowDate, languageName, moodLabel, scopeLabel, t } from "@/lib/i18n";
+import { LETTER_TITLE } from "@/lib/letter";
+import { letterBlocks } from "@/lib/letterStructure";
 import { addNote, clearNotes, deleteNote, editNote } from "@/lib/notes";
 import { CADENCE_CPP, FOUNDER_PENDING, skippableStepIds, weekPlan } from "@/lib/paths";
 import { canLogPractice, togglePractice, toggleRevisit } from "@/lib/practice";
-import { buildQuery, parseQuery, resolveA11y, resolveLang, resolveRegion } from "@/lib/resolve";
+import { buildQuery, parseQuery, resolveA11y, resolveLang, resolveLeading, resolveRegion, resolveTone } from "@/lib/resolve";
 import {
   loadState,
   probeLocalStorage,
   readA11y,
   readLang,
+  readLeading,
   readRegion,
+  readTone,
   saveA11y,
   saveLang,
+  saveLeading,
   saveRegion,
   saveState,
+  saveTone,
   wipeLocalData,
   type StorageLike,
   type StoreStatus,
 } from "@/lib/storage";
-import type { A11yMode, Card, Lang, Mood, Region, Source, UserState, ViewId } from "@/lib/types";
+import type { A11yMode, Card, Lang, Leading, Mood, Region, Source, Tone, UserState, ViewId } from "@/lib/types";
 import { DEFAULT_FIRST_CARD_ID } from "@/lib/types";
 import { emptyState } from "@/lib/storage";
-import { REGIONS } from "@/lib/resolve";
 
 type Props = { initialView: ViewId };
 
@@ -58,12 +67,18 @@ function pathForView(view: ViewId) {
   return `/${view}`;
 }
 
-const A11Y_CYCLE: A11yMode[] = ["default", "large-text", "high-contrast"];
+const NAV_ITEMS = [
+  { id: "today", key: "todayNav", Icon: Sunrise },
+  { id: "explore", key: "exploreNav", Icon: Compass },
+  { id: "paths", key: "pathsNav", Icon: Route },
+  { id: "records", key: "recordsNav", Icon: Bookmark },
+] as const;
 
-function a11yPillLabel(mode: A11yMode) {
-  if (mode === "large-text") return "A+";
-  if (mode === "high-contrast") return "Aa";
-  return "A";
+function applyReadingSettings(a11y: A11yMode, leading: Leading, tone: Tone) {
+  const { dataset } = document.documentElement;
+  dataset.a11y = a11y;
+  dataset.leading = leading;
+  dataset.tone = tone;
 }
 
 function revealHeading(el: HTMLHeadingElement | null) {
@@ -81,6 +96,8 @@ export function OutvergeApp({ initialView }: Props) {
   const [lang, setLang] = useState<Lang>("en");
   const [region, setRegion] = useState<Region>("global");
   const [a11y, setA11y] = useState<A11yMode>("default");
+  const [leading, setLeading] = useState<Leading>("standard");
+  const [tone, setTone] = useState<Tone>("default");
   const [view, setView] = useState<ViewId>(initialView);
   const [state, setState] = useState<UserState>(emptyState());
   const [storage, setStorage] = useState<StorageLike | null>(null);
@@ -88,14 +105,12 @@ export function OutvergeApp({ initialView }: Props) {
   const [cardId, setCardId] = useState(DEFAULT_FIRST_CARD_ID);
   const [moodOpen, setMoodOpen] = useState(false);
   const [practiceOpen, setPracticeOpen] = useState(false);
-  const [regionOpen, setRegionOpen] = useState(false);
+  const [drawer, setDrawer] = useState<DrawerMode | null>(null);
   const [copyText, setCopyText] = useState<string | null>(null);
   const [revealedUrl, setRevealedUrl] = useState<string | null>(null);
-  const [eventId, setEventId] = useState<string | null>(null);
-  const [surpriseIndex, setSurpriseIndex] = useState(0);
+  const [session] = useState(createExploreSession);
   const [otherRegionsOpen, setOtherRegionsOpen] = useState(false);
   const [importSummary, setImportSummary] = useState<ImportSummary | null>(null);
-  const [importError, setImportError] = useState("");
   const [clearArmed, setClearArmed] = useState(false);
   const [noteDraft, setNoteDraft] = useState("");
   const [editingNoteId, setEditingNoteId] = useState<string | null>(null);
@@ -108,7 +123,11 @@ export function OutvergeApp({ initialView }: Props) {
   const [isoDate, setIsoDate] = useState("2026-12-25");
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const cardHeadingRef = useRef<HTMLHeadingElement | null>(null);
+  const letterRef = useRef<HTMLElement | null>(null);
+  const drawerTriggerRef = useRef<HTMLElement | null>(null);
   const pendingFocus = useRef<"view" | "card" | null>(null);
+  // Bumped on every navigation, so choosing the view you are already on still moves focus to its heading.
+  const [navCount, setNavCount] = useState(0);
   const [copyNotice, setCopyNotice] = useState("");
 
   const card = getCard(cardId) ?? CARDS[0];
@@ -159,12 +178,16 @@ export function OutvergeApp({ initialView }: Props) {
     });
     const nextRegion = resolveRegion({ urlRegion: query.region, savedRegion: readRegion(probed.storage) });
     const nextA11y = resolveA11y({ urlA11y: query.a11y, savedA11y: readA11y(probed.storage) });
+    const nextLeading = resolveLeading(readLeading(probed.storage));
+    const nextTone = resolveTone(readTone(probed.storage));
     const date = todayIso(query.date);
     const nextCard = dailyCardId(date, !loaded.seenFirstVisit, query.card, loaded.lastCardId);
     const nextView = viewFromLocation(window.location.pathname, query, initialView);
     setLang(nextLang);
     setRegion(nextRegion);
     setA11y(nextA11y);
+    setLeading(nextLeading);
+    setTone(nextTone);
     setIsoDate(date);
     setCardId(nextCard);
     setView(nextView);
@@ -175,13 +198,15 @@ export function OutvergeApp({ initialView }: Props) {
     const saved = saveState(probed.storage, { ...loaded, lastCardId: nextCard, seenFirstVisit: true });
     if (saved.degraded) setStoreStatus(saved);
     document.documentElement.lang = nextLang;
-    document.documentElement.dataset.a11y = nextA11y;
+    applyReadingSettings(nextA11y, nextLeading, nextTone);
     setReady(true);
   }, [initialView]);
 
   useEffect(() => {
     const onPop = () => {
       const query = parseQuery(window.location.search);
+      setDrawer(null);
+      setNavCount((count) => count + 1);
       setView(viewFromLocation(window.location.pathname, query, "today"));
       if (query.lang === "zh" || query.lang === "en") setLang(query.lang);
       const nextRegion = resolveRegion({ urlRegion: query.region });
@@ -197,6 +222,10 @@ export function OutvergeApp({ initialView }: Props) {
   }, []);
 
   useEffect(() => {
+    if (ready) applyReadingSettings(a11y, leading, tone);
+  }, [ready, a11y, leading, tone]);
+
+  useEffect(() => {
     if (!ready) return;
     document.documentElement.lang = lang;
     if (pendingFocus.current === "view" || pendingFocus.current === "card") {
@@ -207,14 +236,34 @@ export function OutvergeApp({ initialView }: Props) {
       pendingFocus.current = null;
       return () => window.cancelAnimationFrame(frame);
     }
-  }, [ready, view, cardId, lang]);
+  }, [ready, view, cardId, lang, navCount]);
+
+  useEffect(() => {
+    if (ready && view === "today") session.remember([cardId]);
+  }, [ready, view, cardId, session]);
 
   const go = (nextView: ViewId) => {
     pendingFocus.current = "view";
+    setNavCount((count) => count + 1);
     setView(nextView);
     setPracticeOpen(false);
     syncUrl(nextView, lang, region, cardId);
     window.scrollTo(0, 0);
+  };
+
+  const openDrawer = (mode: DrawerMode, trigger: HTMLElement) => {
+    drawerTriggerRef.current = trigger;
+    setDrawer(mode);
+  };
+
+  const changeLeading = (next: Leading) => {
+    setLeading(next);
+    if (storage) saveLeading(storage, next);
+  };
+
+  const changeTone = (next: Tone) => {
+    setTone(next);
+    if (storage) saveTone(storage, next);
   };
 
   const changeLang = (next: Lang) => {
@@ -226,7 +275,6 @@ export function OutvergeApp({ initialView }: Props) {
   const changeA11y = (next: A11yMode) => {
     setA11y(next);
     if (storage) saveA11y(storage, next);
-    document.documentElement.dataset.a11y = next;
     const query = parseQuery(window.location.search);
     const params: Record<string, string> = { lang, region, card: cardId, a11y: next };
     if (query.date) params.date = query.date;
@@ -236,7 +284,6 @@ export function OutvergeApp({ initialView }: Props) {
 
   const changeRegion = (next: Region) => {
     setRegion(next);
-    setRegionOpen(false);
     if (storage) saveRegion(storage, next);
     syncUrl(view, lang, next, cardId);
   };
@@ -260,9 +307,16 @@ export function OutvergeApp({ initialView }: Props) {
     }
   };
 
+  const importFile = async (file: File) => {
+    const raw = await file.text().catch(() => "");
+    const result = mergeBackup(state, raw, CARD_IDS);
+    setImportSummary(result.summary);
+    if (result.summary.ok) persist(result.state);
+  };
+
   if (!ready) {
     return (
-      <div className="app-shell">
+      <div className="app-shell" data-view={view}>
         <main className="main">
           <p>{t(lang, "loading")}</p>
         </main>
@@ -271,81 +325,54 @@ export function OutvergeApp({ initialView }: Props) {
   }
 
   return (
-    <div className="app-shell">
+    <div className="app-shell" data-view={view}>
       <a className="skip-link" href="#main">
         {t(lang, "skipToContent")}
       </a>
       <header className="topbar">
         <div className="topbar-inner">
           <a className="brand" href={`/${buildQuery({ lang, region, card: cardId })}`} onClick={(e) => { e.preventDefault(); go("today"); }}>
-            Outverge
+            <BrandMark className="brand-mark" />
+            <span className="brand-name">Outverge</span>
           </a>
-          <button type="button" className="letter-btn" onClick={() => go("letter")} aria-label={t(lang, "letterBtnAria")}>
-            {t(lang, "letterBtn")}
-          </button>
-          <div className="lang-switch" role="group" aria-label={t(lang, "langSwitchAria")}>
-            <button type="button" aria-pressed={lang === "zh"} onClick={() => changeLang("zh")}>
-              中文
-            </button>
-            <button type="button" aria-pressed={lang === "en"} onClick={() => changeLang("en")}>
-              EN
-            </button>
-          </div>
-          <button
-            type="button"
-            className="region-pill"
-            aria-expanded={regionOpen}
-            aria-label={t(lang, "regionAria")}
-            onClick={() => setRegionOpen((open) => !open)}
-          >
-            {regionLabel(lang, region)}
-          </button>
           <nav className="top-nav" aria-label={t(lang, "navAria")}>
-            {(
-              [
-                ["today", "todayNav"],
-                ["explore", "exploreNav"],
-                ["paths", "pathsNav"],
-                ["records", "recordsNav"],
-                ["privacy", "privacyNav"],
-              ] as const
-            ).map(([id, key]) => (
-              <button
-                key={id}
-                type="button"
-                className="nav-link"
-                aria-current={view === id ? "page" : undefined}
-                onClick={() => go(id)}
-              >
+            {NAV_ITEMS.map(({ id, key }) => (
+              <button key={id} type="button" className="nav-link" aria-current={view === id ? "page" : undefined} onClick={() => go(id)}>
                 {t(lang, key)}
               </button>
             ))}
           </nav>
-          <button
-            type="button"
-            className="a11y-pill"
-            aria-label={`${t(lang, "a11yLabel")}: ${a11y === "large-text" ? t(lang, "a11yLarge") : a11y === "high-contrast" ? t(lang, "a11yContrast") : t(lang, "a11yDefault")}`}
-            onClick={() => changeA11y(A11Y_CYCLE[(A11Y_CYCLE.indexOf(a11y) + 1) % A11Y_CYCLE.length])}
-          >
-            {a11yPillLabel(a11y)}
-          </button>
-          {regionOpen ? (
-            <div className="region-sheet" role="dialog" aria-label={t(lang, "regionAria")}>
-              {REGIONS.map((item) => {
-                const option = CONTENT.region_options.find((entry) => entry.id === item);
-                return (
-                  <button key={item} type="button" className="chip region-choice" aria-pressed={region === item} onClick={() => changeRegion(item)}>
-                    <strong>{option?.label[lang] ?? regionLabel(lang, item)}</strong>
-                    <span>{option?.description[lang]}</span>
-                  </button>
-                );
-              })}
-              <button type="button" className="ghost" onClick={() => setRegionOpen(false)}>
-                {t(lang, "sheetClose")}
+          <div className="topbar-actions">
+            {view === "letter" ? (
+              <button
+                type="button"
+                className="aa-btn"
+                aria-label={t(lang, "readingSettingsAria")}
+                aria-haspopup="dialog"
+                aria-expanded={drawer === "reading"}
+                onClick={(event) => openDrawer("reading", event.currentTarget)}
+              >
+                Aa
               </button>
-            </div>
-          ) : null}
+            ) : (
+              <button type="button" className="letter-btn" onClick={() => go("letter")} aria-label={t(lang, "letterBtnAria")}>
+                {t(lang, "letterBtn")}
+              </button>
+            )}
+            <button
+              type="button"
+              className="menu-btn"
+              aria-label={t(lang, "menu")}
+              aria-haspopup="dialog"
+              aria-expanded={drawer === "menu"}
+              onClick={(event) => openDrawer("menu", event.currentTarget)}
+            >
+              <Menu />
+              <span className="menu-label">{t(lang, "menu")}</span>
+            </button>
+          </div>
         </div>
+        {view === "letter" ? <ReadingProgress lang={lang} articleRef={letterRef} /> : null}
       </header>
 
       <main id="main" className="main">
@@ -412,7 +439,7 @@ export function OutvergeApp({ initialView }: Props) {
         ) : null}
 
         {view === "letter" ? (
-          <LetterView lang={lang} headingRef={headingRef} onBack={() => go("today")} />
+          <LetterView lang={lang} headingRef={headingRef} articleRef={letterRef} onBack={() => go("today")} />
         ) : null}
 
         {view === "explore" ? (
@@ -420,13 +447,7 @@ export function OutvergeApp({ initialView }: Props) {
             lang={lang}
             region={region}
             headingRef={headingRef}
-            eventId={eventId}
-            surpriseIndex={surpriseIndex}
-            onEvent={setEventId}
-            onSurprise={() => {
-              setEventId("not-sure-show-me-around");
-              setSurpriseIndex((index) => index + 1);
-            }}
+            session={session}
             onOpenCard={(id) => changeCard(id, state.mood, true)}
             onCopyTerm={(term) => handleCopy(term)}
           />
@@ -466,7 +487,7 @@ export function OutvergeApp({ initialView }: Props) {
             editingNoteText={editingNoteText}
             clearArmed={clearArmed}
             importSummary={importSummary}
-            importError={importError}
+            onPrivacy={() => go("privacy")}
             onNoteDraft={setNoteDraft}
             onAddNote={() => {
               persist(addNote(state, noteDraft, null));
@@ -494,18 +515,7 @@ export function OutvergeApp({ initialView }: Props) {
               setClearArmed(false);
             }}
             onCancelClear={() => setClearArmed(false)}
-            onImportFile={async (file) => {
-              const raw = await file.text();
-              const result = mergeBackup(state, raw, CARD_IDS);
-              if (!result.summary.ok) {
-                setImportError(t(lang, "importInvalid"));
-                setImportSummary(null);
-                return;
-              }
-              setImportError("");
-              setImportSummary(result.summary);
-              persist(result.state);
-            }}
+            onImportFile={importFile}
             onUndo={(id) => {
               const next = { ...state.practice };
               delete next[id];
@@ -551,48 +561,50 @@ export function OutvergeApp({ initialView }: Props) {
             onWipe={() => {
               if (!window.confirm(t(lang, "wipeConfirm"))) return;
               if (storage) wipeLocalData(storage);
+              session.clear();
+              setImportSummary(null);
+              setLeading("standard");
+              setTone("default");
               persist(emptyState());
             }}
             onExport={() => go("records")}
-            importError={importError}
             importSummary={importSummary}
-            onImportFile={async (file) => {
-              const raw = await file.text();
-              const result = mergeBackup(state, raw, CARD_IDS);
-              if (!result.summary.ok) {
-                setImportError(t(lang, "importInvalid"));
-                setImportSummary(null);
-                return;
-              }
-              setImportError("");
-              setImportSummary(result.summary);
-              persist(result.state);
-            }}
+            onImportFile={importFile}
           />
         ) : null}
       </main>
 
-      <nav className="bottom-nav" aria-label={t(lang, "navAria")}>
-        {(
-          [
-            ["today", "todayNav"],
-            ["explore", "exploreNav"],
-            ["paths", "pathsNav"],
-            ["records", "recordsNav"],
-            ["privacy", "privacyNav"],
-          ] as const
-        ).map(([id, key]) => (
-          <button
-            key={id}
-            type="button"
-            className="nav-link"
-            aria-current={view === id ? "page" : undefined}
-            onClick={() => go(id)}
-          >
-            {t(lang, key)}
-          </button>
-        ))}
-      </nav>
+      {view === "letter" ? (
+        <LetterBar lang={lang} articleRef={letterRef} onToday={() => go("today")} />
+      ) : (
+        <nav className="bottom-nav" aria-label={t(lang, "navAria")}>
+          {NAV_ITEMS.map(({ id, key, Icon }) => (
+            <button key={id} type="button" className="nav-link" aria-current={view === id ? "page" : undefined} onClick={() => go(id)}>
+              <Icon className="nav-icon" />
+              <span className="nav-label">{t(lang, key)}</span>
+            </button>
+          ))}
+        </nav>
+      )}
+
+      {drawer ? (
+        <MenuDrawer
+          mode={drawer}
+          lang={lang}
+          region={region}
+          a11y={a11y}
+          leading={leading}
+          tone={tone}
+          triggerRef={drawerTriggerRef}
+          onLang={changeLang}
+          onRegion={changeRegion}
+          onA11y={changeA11y}
+          onLeading={changeLeading}
+          onTone={changeTone}
+          onPrivacy={() => go("privacy")}
+          onClosed={() => setDrawer(null)}
+        />
+      ) : null}
 
       {copyNotice ? <div className="banner" role="status">{copyNotice}</div> : null}
       {copyText ? <CopyFallback lang={lang} text={copyText} onClose={() => setCopyText(null)} /> : null}
@@ -709,7 +721,6 @@ function TodayView(props: {
           {t(lang, "moodPrompt")}
           {props.mood ? <span className="mood-badge">{moodLabel(lang, props.mood)}</span> : null}
         </span>
-        <span aria-hidden="true">{props.moodOpen ? "▴" : "▾"}</span>
       </button>
       {props.moodOpen ? (
         <div className="mood-row">
@@ -734,6 +745,7 @@ function TodayView(props: {
         <h1 className="question-heading" tabIndex={-1} ref={(node) => { props.cardHeadingRef.current = node; props.headingRef.current = node; }}>
           {card.question[lang]}
         </h1>
+        <FlagshipInteractiveCard cardId={card.card_id} lang={lang} />
         <button type="button" className="primary" onClick={props.onStart} aria-expanded={card.has_practice ? props.practiceOpen : undefined}>
           {card.has_practice ? (props.practiceOpen ? t(lang, "hideSteps") : t(lang, "startHere")) : t(lang, "openSource")}
         </button>
@@ -852,26 +864,36 @@ function TodayView(props: {
 function LetterView({
   lang,
   headingRef,
+  articleRef,
   onBack,
 }: {
   lang: Lang;
   headingRef: React.RefObject<HTMLHeadingElement | null>;
+  articleRef: React.RefObject<HTMLElement | null>;
   onBack: () => void;
 }) {
-  const paragraphs = letterParagraphs(lang);
   return (
-    <article className="letter">
-      <button type="button" className="primary back-btn" onClick={onBack}>
-        {t(lang, "backToToday")}
-      </button>
+    <article className="letter" ref={articleRef}>
       <h1 className="page-heading" tabIndex={-1} ref={headingRef}>
         {LETTER_TITLE[lang]}
       </h1>
-      {paragraphs.map((paragraph) => (
-        <p key={paragraph.slice(0, 24) + paragraph.length}>{paragraph}</p>
-      ))}
-      <button type="button" className="primary back-btn" onClick={onBack}>
-        {t(lang, "backToToday")}
+      {letterBlocks(lang).map((block, index) => {
+        const key = `${block.type}-${index}`;
+        if (block.type === "heading") {
+          return (
+            <h2 key={key} className="letter-heading">
+              {block.text}
+            </h2>
+          );
+        }
+        return (
+          <p key={key} className={block.type === "paragraph" ? undefined : `letter-${block.type}`}>
+            {block.text}
+          </p>
+        );
+      })}
+      <button type="button" className="primary letter-cta" onClick={onBack}>
+        {t(lang, "backToToday")} <ArrowRight size={18} />
       </button>
     </article>
   );
@@ -880,28 +902,29 @@ function LetterView({
 function ExploreView({
   lang,
   headingRef,
-  eventId,
-  surpriseIndex,
-  onEvent,
-  onSurprise,
+  session,
   onOpenCard,
   onCopyTerm,
 }: {
   lang: Lang;
   region: Region;
   headingRef: React.RefObject<HTMLHeadingElement | null>;
-  eventId: string | null;
-  surpriseIndex: number;
-  onEvent: (id: string) => void;
-  onSurprise: () => void;
+  session: ReturnType<typeof createExploreSession>;
   onOpenCard: (id: string) => void;
   onCopyTerm: (term: string) => void;
 }) {
+  const [eventId, setEventId] = useState<string | null>(null);
+  const [matches, setMatches] = useState<string[]>([]);
   const explore = CONTENT.explore_v41;
   const event = explore.events.find((item) => item.id === eventId);
   const surprise = eventId === explore.surprise_entry.id;
   const cycle = explore.surprise_entry.cycle_card_ids;
-  const surpriseCard = getCard(cycle[surpriseIndex % cycle.length]);
+  const surpriseCard = getCard(matches[0]);
+  const onSurprise = () => {
+    setEventId(explore.surprise_entry.id);
+    setMatches(session.take(cycle, 1));
+  };
+  const exhausted = lang === "zh" ? "本次浏览已看完这些卡片。试试其他选项。" : "You’ve seen these cards this session. Try another option.";
   const realCase = event?.real_case[lang];
   return (
     <section>
@@ -912,7 +935,10 @@ function ExploreView({
       <p className="muted">{explore.anti_test_notice[lang]}</p>
       <div className="mood-row">
         {explore.events.map((item) => (
-          <button key={item.id} type="button" className="chip" aria-pressed={eventId === item.id} onClick={() => onEvent(item.id)}>
+          <button key={item.id} type="button" className="chip" aria-pressed={eventId === item.id} onClick={() => {
+            setEventId(item.id);
+            setMatches(session.take(item.related_card_ids));
+          }}>
             {item.label[lang]}
           </button>
         ))}
@@ -951,7 +977,8 @@ function ExploreView({
             <strong>{t(lang, "relatedCards")}: </strong>
           </p>
           <div className="mood-row">
-            {event.related_card_ids.map((id) => (
+            {!matches.length && <p role="status">{exhausted}</p>}
+            {matches.map((id) => (
               <button key={id} type="button" className="chip" onClick={() => onOpenCard(id)}>
                 {getCard(id)?.question[lang] ?? id}
               </button>
@@ -959,6 +986,7 @@ function ExploreView({
           </div>
         </div>
       ) : null}
+      {surprise && !surpriseCard && <p role="status">{exhausted}</p>}
       {surprise && surpriseCard ? (
         <div className="ability-result">
           <p>{surpriseCard.question[lang]}</p>
@@ -997,15 +1025,11 @@ function PathsView({
         {t(lang, "pathsHeading")}
       </h1>
       <p>{t(lang, "pathsLead")}</p>
-      <div className="row-actions">
-        <button type="button" className={mode === "two-nights" ? "primary" : "secondary"} onClick={() => onMode("two-nights")}>
+      <div className="segmented">
+        <button type="button" aria-pressed={mode === "two-nights"} onClick={() => onMode("two-nights")}>
           {t(lang, "twoNights")}
         </button>
-        <button
-          type="button"
-          className={mode === "two-evenings-week" ? "primary" : "secondary"}
-          onClick={() => onMode("two-evenings-week")}
-        >
+        <button type="button" aria-pressed={mode === "two-evenings-week"} onClick={() => onMode("two-evenings-week")}>
           {t(lang, "twoEveningsWeek")}
         </button>
       </div>
@@ -1155,6 +1179,42 @@ function PathsView({
   );
 }
 
+function BackupInput({ lang, summary, onFile }: {
+  lang: Lang;
+  summary: ImportSummary | null;
+  onFile: (file: File) => void;
+}) {
+  const zh = lang === "zh";
+  const lines = summary?.invalidLines ?? [];
+  const archived = summary ? summary.practiceSkipped.length + summary.revisitSkipped.length : 0;
+  return (
+    <>
+      <label>
+        {t(lang, "importBackup")}
+        <input
+          type="file"
+          accept=".json,.jsonl,.txt,application/json,application/x-ndjson,application/jsonl,text/plain"
+          onChange={(event) => {
+            const file = event.target.files?.[0];
+            if (file) onFile(file);
+            event.target.value = "";
+          }}
+        />
+      </label>
+      {summary && (
+        <p role={summary.ok ? "status" : "alert"}>
+          {!summary.ok ? t(lang, "importInvalid") : zh
+            ? `导入笔记 ${summary.notesImported} 条，合并重复笔记 ${summary.notesMerged} 条，练习 ${summary.practiceImported} 条，书签 ${summary.revisitImported} 条。归档旧编号 ${archived} 个。`
+            : `Imported ${summary.notesImported} notes, ${summary.practiceImported} practice entries and ${summary.revisitImported} bookmarks. Merged ${summary.notesMerged} duplicate notes. Archived ${archived} legacy IDs.`}
+          {lines.length > 0 && (zh
+            ? ` 跳过 ${lines.length} 行无效记录（行号 ${lines.slice(0, 10).join("、")}${lines.length > 10 ? "…" : ""}）。`
+            : ` Skipped ${lines.length} invalid lines (lines ${lines.slice(0, 10).join(", ")}${lines.length > 10 ? "…" : ""}).`)}
+        </p>
+      )}
+    </>
+  );
+}
+
 function RecordsView({
   lang,
   headingRef,
@@ -1167,7 +1227,7 @@ function RecordsView({
   editingNoteText,
   clearArmed,
   importSummary,
-  importError,
+  onPrivacy,
   onNoteDraft,
   onAddNote,
   onStartEdit,
@@ -1198,7 +1258,7 @@ function RecordsView({
   editingNoteText: string;
   clearArmed: boolean;
   importSummary: ImportSummary | null;
-  importError: string;
+  onPrivacy: () => void;
   onNoteDraft: (value: string) => void;
   onAddNote: () => void;
   onStartEdit: (id: string, text: string) => void;
@@ -1225,6 +1285,9 @@ function RecordsView({
       <h1 className="page-heading" tabIndex={-1} ref={headingRef}>
         {t(lang, "recordsHeading")}
       </h1>
+      <button type="button" className="privacy-link" onClick={onPrivacy}>
+        {t(lang, "privacyLink")}
+      </button>
       <label>
         {t(lang, "notesLabel")}
         <textarea value={noteDraft} placeholder={t(lang, "notesPlaceholder")} onChange={(event) => onNoteDraft(event.target.value)} />
@@ -1266,7 +1329,7 @@ function RecordsView({
       {state.notes.length ? (
         clearArmed ? (
           <div className="row-actions">
-            <button type="button" className="primary" onClick={onConfirmClear}>
+            <button type="button" className="danger" onClick={onConfirmClear}>
               {t(lang, "clearNotesConfirm")}
             </button>
             <button type="button" className="ghost" onClick={onCancelClear}>
@@ -1328,26 +1391,7 @@ function RecordsView({
         </button>
       </div>
       <p className="muted">{t(lang, "crossOriginNote")}</p>
-      <label>
-        {t(lang, "importBackup")}
-        <input
-          type="file"
-          accept="application/json,.json"
-          onChange={(event) => {
-            const file = event.target.files?.[0];
-            if (file) onImportFile(file);
-            event.target.value = "";
-          }}
-        />
-      </label>
-      {importError ? <p role="alert">{importError}</p> : null}
-      {importSummary?.ok ? (
-        <p role="status">
-          {lang === "zh"
-            ? `已导入 ${importSummary.notesImported} 条笔记，合并 ${importSummary.notesMerged} 条；练习 ${importSummary.practiceImported} 条，跳过 ${importSummary.practiceSkipped.length} 条旧编号。浏览器按域名隔离本地存储，跨域不会自动读取旧站数据。`
-            : `Imported ${importSummary.notesImported} notes and merged ${importSummary.notesMerged}; practice ${importSummary.practiceImported}, skipped ${importSummary.practiceSkipped.length} legacy IDs. Browsers isolate storage by origin, so the old site is never read automatically.`}
-        </p>
-      ) : null}
+      <BackupInput lang={lang} summary={importSummary} onFile={onImportFile} />
     </section>
   );
 }
@@ -1357,7 +1401,6 @@ function PrivacyView({
   headingRef,
   onWipe,
   onExport,
-  importError,
   importSummary,
   onImportFile,
 }: {
@@ -1365,7 +1408,6 @@ function PrivacyView({
   headingRef: React.RefObject<HTMLHeadingElement | null>;
   onWipe: () => void;
   onExport: () => void;
-  importError: string;
   importSummary: ImportSummary | null;
   onImportFile: (file: File) => void;
 }) {
@@ -1388,31 +1430,12 @@ function PrivacyView({
         </>
       )}
       <p className="muted">{t(lang, "crossOriginNote")}</p>
-      <label>
-        {t(lang, "importBackup")}
-        <input
-          type="file"
-          accept="application/json,.json"
-          onChange={(event) => {
-            const file = event.target.files?.[0];
-            if (file) onImportFile(file);
-            event.target.value = "";
-          }}
-        />
-      </label>
-      {importError ? <p role="alert">{importError}</p> : null}
-      {importSummary?.ok ? (
-        <p role="status">
-          {lang === "zh"
-            ? `已导入 ${importSummary.notesImported} 条笔记。跨域不会自动迁移。`
-            : `Imported ${importSummary.notesImported} notes. Cross-origin data is never migrated automatically.`}
-        </p>
-      ) : null}
+      <BackupInput lang={lang} summary={importSummary} onFile={onImportFile} />
       <div className="row-actions">
-        <button type="button" className="secondary" onClick={onExport}>
+        <button type="button" className="primary" onClick={onExport}>
           {t(lang, "exportHeading")}
         </button>
-        <button type="button" className="primary" onClick={onWipe}>
+        <button type="button" className="danger" onClick={onWipe}>
           {t(lang, "wipe")}
         </button>
       </div>

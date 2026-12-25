@@ -209,6 +209,7 @@ export function emptyState(): UserState {
     seenFirstVisit: false,
     advancedPool: false,
     archivedLegacy: [],
+    archivedTimes: {},
   };
 }
 
@@ -365,6 +366,7 @@ export function loadState(storage: StorageLike): { state: UserState; status: Sto
   const practice = readJsonField(storage, `${STORAGE_PREFIX}practice`, {}, isPracticeLog);
   const revisit = readJsonField(storage, `${STORAGE_PREFIX}revisit`, {}, isPracticeLog);
   const pathProgress = readJsonField(storage, `${STORAGE_PREFIX}pathProgress`, {}, isPathProgress);
+  const times = readJsonField(storage, `${STORAGE_PREFIX}archivedTimes`, {}, isPracticeLog);
   const archived = readJsonField(storage, `${STORAGE_PREFIX}archivedLegacy`, [], isStringArray);
   const moodRaw = safeGet(storage, `${STORAGE_PREFIX}mood`).value;
   const loaded: UserState = {
@@ -377,9 +379,10 @@ export function loadState(storage: StorageLike): { state: UserState; status: Sto
     seenFirstVisit: safeGet(storage, `${STORAGE_PREFIX}seenFirstVisit`).value === "1",
     advancedPool: safeGet(storage, `${STORAGE_PREFIX}advancedPool`).value === "1",
     archivedLegacy: archived.value,
+    archivedTimes: times.value,
   };
   const migrated = migrateLegacy(storage, loaded);
-  const corrupt = notes.corrupt || practice.corrupt || revisit.corrupt || pathProgress.corrupt || archived.corrupt;
+  const corrupt = notes.corrupt || practice.corrupt || revisit.corrupt || pathProgress.corrupt || archived.corrupt || times.corrupt;
   const readError = notes.reason || practice.reason || revisit.reason;
   let status: StoreStatus;
   if (corrupt) status = okStatus(storage === memoryStorage ? "memory" : "localStorage", "corrupt");
@@ -400,6 +403,7 @@ export function saveState(storage: StorageLike, state: UserState): StoreStatus {
   put(`${STORAGE_PREFIX}practice`, JSON.stringify(state.practice));
   put(`${STORAGE_PREFIX}revisit`, JSON.stringify(state.revisit));
   put(`${STORAGE_PREFIX}pathProgress`, JSON.stringify(state.pathProgress));
+  put(`${STORAGE_PREFIX}archivedTimes`, JSON.stringify(state.archivedTimes));
   put(`${STORAGE_PREFIX}archivedLegacy`, JSON.stringify(state.archivedLegacy));
   if (state.mood) put(`${STORAGE_PREFIX}mood`, state.mood);
   else safeRemove(storage, `${STORAGE_PREFIX}mood`);
@@ -424,6 +428,14 @@ export function saveA11y(storage: StorageLike, a11y: string) {
   safeSet(storage, `${STORAGE_PREFIX}a11y`, a11y);
 }
 
+export function saveLeading(storage: StorageLike, leading: string) {
+  safeSet(storage, `${STORAGE_PREFIX}leading`, leading);
+}
+
+export function saveTone(storage: StorageLike, tone: string) {
+  safeSet(storage, `${STORAGE_PREFIX}tone`, tone);
+}
+
 export function readLang(storage: StorageLike): string | null {
   return safeGet(storage, `${STORAGE_PREFIX}lang`).value ?? memoryStorage.getItem(`${STORAGE_PREFIX}lang`);
 }
@@ -434,6 +446,14 @@ export function readRegion(storage: StorageLike): string | null {
 
 export function readA11y(storage: StorageLike): string | null {
   return safeGet(storage, `${STORAGE_PREFIX}a11y`).value ?? memoryStorage.getItem(`${STORAGE_PREFIX}a11y`);
+}
+
+export function readLeading(storage: StorageLike): string | null {
+  return safeGet(storage, `${STORAGE_PREFIX}leading`).value ?? memoryStorage.getItem(`${STORAGE_PREFIX}leading`);
+}
+
+export function readTone(storage: StorageLike): string | null {
+  return safeGet(storage, `${STORAGE_PREFIX}tone`).value ?? memoryStorage.getItem(`${STORAGE_PREFIX}tone`);
 }
 
 export function wipeLocalData(storage: StorageLike) {

@@ -1,6 +1,8 @@
 export type Lang = "zh" | "en";
 export type Region = "global" | "china" | "uk" | "switzerland" | "france" | "united-states";
 export type A11yMode = "default" | "large-text" | "high-contrast";
+export type Leading = "standard" | "relaxed";
+export type Tone = "default" | "warm";
 export type Category = "opportunity" | "cross_disciplinary" | "pure_curiosity" | "humanities_design";
 export type Mood = "opportunity" | "cross" | "curiosity" | "humanities" | "any";
 export type ViewId = "today" | "letter" | "explore" | "paths" | "records" | "privacy";
@@ -208,6 +210,7 @@ export type UserState = {
   seenFirstVisit: boolean;
   advancedPool: boolean;
   archivedLegacy: string[];
+  archivedTimes: PracticeLog;
 };
 
 export const DEFAULT_FIRST_CARD_ID = "v41-humanities-museum-label";

@@ -83,6 +83,12 @@ export function buildJsonExport(
       at: meta.at,
     }));
   }
+  for (const key of state.archivedLegacy) {
+    const tried = key.startsWith("practice:");
+    if (tried ? !options.includeTried : !options.includeRevisit) continue;
+    const entries = payload[tried ? "tried" : "revisit"] as unknown[];
+    entries.push({ cardId: key.slice(key.indexOf(":") + 1), at: state.archivedTimes[key]?.at, archived: true });
+  }
   return JSON.stringify(payload, null, 2);
 }
 

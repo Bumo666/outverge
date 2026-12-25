@@ -1,4 +1,4 @@
-import type { A11yMode, Lang, Region } from "./types";
+import type { A11yMode, Lang, Leading, Region, Tone } from "./types";
 
 export const LANGS: Lang[] = ["zh", "en"];
 export const REGIONS: Region[] = ["global", "china", "uk", "switzerland", "france", "united-states"];
@@ -65,6 +65,15 @@ export function resolveA11y(input: { urlA11y?: string | null; savedA11y?: string
   if (isA11y(input.urlA11y)) return input.urlA11y;
   if (isA11y(input.savedA11y)) return input.savedA11y;
   return "default";
+}
+
+/** Line spacing and paper tone are device-only preferences, so they have no URL parameter. */
+export function resolveLeading(saved?: string | null): Leading {
+  return saved === "relaxed" ? "relaxed" : "standard";
+}
+
+export function resolveTone(saved?: string | null): Tone {
+  return saved === "warm" ? "warm" : "default";
 }
 
 export function parseQuery(search: string): Record<string, string> {
